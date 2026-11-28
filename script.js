@@ -318,7 +318,8 @@
     const searchCache = new WeakMap();
     function searchable(row) {
       let v = searchCache.get(row);
-      if (v === undefined) { v = normalizeText(JSON.stringify(row.raw) + ' ' + row.name + ' ' + row.category + ' ' + row.rarityVariant); searchCache.set(row, v); }
+      if (v === undefined) { const en = window.I18N && window.I18N.ready ? ' ' + window.I18N.en(row.name) + ' ' + window.I18N.en(row.category) + ' ' + window.I18N.en(row.rarityVariant) + ' ' + window.I18N.en(String(row.effect || '')) : '';
+        v = normalizeText(JSON.stringify(row.raw) + ' ' + row.name + ' ' + row.category + ' ' + row.rarityVariant + en); if (en || !window.I18N) searchCache.set(row, v); }
       return v;
     }
 
@@ -455,9 +456,9 @@ function render() {
       const filtered = filterRows();
       const headers = ['名前','カテゴリ','レアリティ・変異','レベル','レベル倍率','HP（レベル適用）','攻撃力（レベル適用）','確率・出現率','根拠状態','効果'];
       const lines = [headers].concat(filtered.map(row => [row.name,row.category,row.rarityVariant,getLevel(row),'×'+trim(levelMultiplier(getLevel(row))),levelStatText(row,'hp'),levelStatText(row,'power'),row.chance,statusView(row.status).label,row.effect || '']));
-      const csv = '\uFEFF' + lines.map(line => line.map(value => '"' + String(value ?? '').replace(/"/g,'""') + '"').join(',')).join('\r\n');
+      const csv = '\uFEFF' + lines.map(line => line.map(value => '"' + (window.I18N ? window.I18N.tr(String(value ?? '')) : String(value ?? '')).replace(/"/g,'""') + '"').join(',')).join('\r\n');
       const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
-      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'モンコレ図鑑_表示データ.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = window.I18N ? window.I18N.tr('モンコレ図鑑_表示データ.csv') : 'モンコレ図鑑_表示データ.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
     }
 
     function labelFor(key) {

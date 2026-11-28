@@ -195,3 +195,12 @@ html{scroll-behavior:smooth}.jump-pill{background:linear-gradient(135deg,rgba(90
 .rb-dice .rb-gold{color:#ffd34a}.rb-dice .rb-white{color:#f1f5ff}.rb-dice .rb-green{color:#6fe0c0}.rb-dice .rb-blue{color:#6fb7ff}.rb-dice .rb-purple{color:#c79bff}.rb-dice .rb-orange{color:#ffb04a}
 .rb-dice table thead th{text-align:center}
 .rb-dice table tbody th{background:none!important;color:#e8eefb!important;font-size:1.02rem!important;font-weight:800!important;text-align:center!important;letter-spacing:.02em}
+
+/* ===== 言語切り替え（日本語 / English） ===== */
+.lang-switch{display:flex;justify-content:flex-end;gap:0;margin:-24px 0 14px}
+.lang-switch button{border:1px solid var(--line);background:rgba(17,21,34,.78);color:var(--muted);padding:6px 16px;font-size:.88rem;font-weight:800;cursor:pointer;min-height:36px}
+.lang-switch button:first-child{border-radius:999px 0 0 999px}
+.lang-switch button:last-child{border-radius:0 999px 999px 0;border-left:0}
+.lang-switch button.active,.lang-switch button[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#06222a}
+.lang-switch button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html[lang="en"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
