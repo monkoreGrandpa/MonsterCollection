@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="モンコレ（MONSTER COLLECTION）の図鑑サイト。通常80体・伝説10体・幻15レコード・ボス1体のHP・攻撃力・排出確率・固有能力と、レイドボス（タイプ・ゼロ）の難易度別の推奨DPSを検索でき、レベル・凸ごとのステータス計算やキャラ比較もできます。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="モンコレ図鑑">
+  <meta property="og:title" content="モンコレ図鑑｜全キャラのHP・攻撃力・排出確率・能力一覧【MONSTER COLLECTION】">
+  <meta property="og:description" content="通常80体・伝説10体・幻15レコード・ボス1体のHP・攻撃力・排出確率・固有能力を収録。レベル・凸ごとのステータス計算とキャラ比較に対応。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="モンコレ図鑑｜全キャラのHP・攻撃力・排出確率・能力一覧">
+  <meta name="twitter:description" content="MONSTER COLLECTION（モンコレ）の全キャラ図鑑。HP・攻撃力・排出確率・固有能力を検索・比較・レベル計算。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"モンコレ図鑑","alternateName":["MONSTER COLLECTION 図鑑サイト","モンコレ図鑑サイト"],"description":"モンコレ（MONSTER COLLECTION）の全キャラクターのHP・攻撃力・排出確率・固有能力をまとめた図鑑サイト。","inLanguage":"ja","dateModified":"2026-11-28"}</script>
+  <meta name="color-scheme" content="dark">
+  <title>モンコレ図鑑｜全キャラのHP・攻撃力・排出確率・能力一覧【MONSTER COLLECTION】</title>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bg-gradient" aria-hidden="true"></div>
+  <header class="hero shell">
+    <div class="hero-layout">
+      <div>
+        <div class="site-branding">
+          <img class="site-logo" src="images/logo.webp" alt="MONSTER COLLECTION（モンコレ）ロゴ">
+          <h1 class="site-subtitle">モンコレ図鑑サイト</h1>
+        </div>
+        <p class="hero-copy">MONSTER COLLECTION（モンコレ）の図鑑サイトです。通常図鑑80体・伝説10体・幻15レコード・ボス1体のHP・攻撃力・排出確率・固有能力と、レイドボス（タイプ・ゼロ）4難易度の推奨DPS・ボスHP・色別の割合を収録。名前や図鑑番号で検索でき、レベル・凸ごとのステータス計算、最大3体のキャラ比較、お気に入り、CSV出力に対応。スマートフォンでも使えます。</p>
+        <p class="data-note">※ 数値が多少ずれている場合がありますがご了承ください。</p>
+        <div class="hero-meta">
+          <a class="meta-pill jump-pill" href="#catalog-heading">▼ 図鑑を見る</a>
+          <a class="meta-pill jump-pill" href="#ability-heading">▼ 特殊能力キャラ</a>
+          <a class="meta-pill jump-pill" href="#raid-boss-heading">▼ ボス戦を見る</a>
+          <span class="meta-pill">DATA ARCHIVE · 2026.11</span>
+          <span class="meta-pill">キャラ画像106件掲載</span>
+          <span class="meta-pill">比較・お気に入り・CSV対応</span><span class="meta-pill">スマホ・PC対応</span>
+        </div>
+      </div>
+      <div class="hero-showcase" aria-label="注目キャラクター">
+        <article class="hero-monster"><img id="hero-monster-1" alt="キングニドラ"><span>キングニドラ</span></article>
+        <article class="hero-monster"><img id="hero-monster-2" alt="タイプ・ゼロ"><span>タイプ・ゼロ</span></article>
+        <article class="hero-monster"><img id="hero-monster-3" alt="JK（ジュリナ・カワサキ）"><span>JK（ジュリナ・カワサキ）</span></article>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav class="tab-bar" aria-label="表示カテゴリの切り替え">
+      <div class="tab-list" role="tablist">
+        <button type="button" role="tab" id="tab-chars" class="tab-btn active" data-tab-target="chars" aria-selected="true" aria-controls="panel-chars">📖 キャラ図鑑</button>
+        <button type="button" role="tab" id="tab-ability" class="tab-btn" data-tab-target="ability" aria-selected="false" aria-controls="ability-chars" tabindex="-1">✨ 特殊能力キャラ</button>
+        <button type="button" role="tab" id="tab-boss" class="tab-btn" data-tab-target="boss" aria-selected="false" aria-controls="raid-boss" tabindex="-1">⚔️ ボス戦</button>
+      </div>
+    </nav>
+    <section class="summary-grid" data-tab="chars" aria-label="収録件数">
+      <article class="summary-card" style="--accent: var(--cyan)"><small>通常図鑑</small><strong id="normal-count">80</strong><span>基準値・撮影個体値・排出確率</span></article>
+      <article class="summary-card" style="--accent: var(--gold)"><small>伝説</small><strong id="legend-count">10</strong><span>固定確率・限定期間・固有効果</span></article>
+      <article class="summary-card" style="--accent: var(--pink)"><small>幻レコード</small><strong id="phantom-count">15</strong><span>5種 × なし・闇・覚醒</span></article>
+      <article class="summary-card" style="--accent: #c34cff"><small>ボス</small><strong id="boss-count">1</strong><span>ボス戦で確率入手</span></article>
+    </section>
+
+    <section class="rule-grid" data-tab="chars" aria-label="入手方法と倍率">
+      <article class="rule-card">
+        <h2>入手方法・排出ルール</h2>
+        <p><strong>通常：</strong>ロールで入手。<br><strong>伝説：</strong>ロールの固定確率。ニャロウィン系は2026年10月限定。<br><strong>幻：</strong>通常図鑑キャラ1000体の合成時にランダム出現。<br><strong>ボス：</strong>ボス戦で確率入手。</p>
+      </article>
+      <article class="rule-card">
+        <h2>通常キャラの変異倍率</h2>
+        <div class="multiplier-list" id="normal-multipliers"></div>
+      </article>
+      <article class="rule-card">
+        <h2>幻キャラの変異倍率（闇・覚醒）</h2>
+        <div class="multiplier-list" id="phantom-multipliers"></div>
+      </article>
+    </section>
+
+    <!-- RAID-BOSS:START -->
+    <section class="raid-boss" id="raid-boss" data-tab="boss" aria-labelledby="raid-boss-heading">
+      <h2 id="raid-boss-heading">レイドボス（タイプ・ゼロ）の難易度・推奨DPS・ボスHP・色別の割合</h2>
+      <p>モンコレ（MONSTER COLLECTION）のレイドボスの相手はタイプ・ゼロです。初級・中級・上級・最高の4つの難易度から選べ、推奨DPSは初級2,874、中級6,045、上級14,901、最高36,000。どの難易度も勝利するとチケットを1枚もらえます。ボスHPは人数別に載せています。上級は1人1,330,000・2人2,666,650・4人5,339,950、最高は2人7,521,822・4人14,753,400で、ほかの人数・難易度は未提供です。難易度ごとのブルー・グリーン・レッド・ゴールド・レインボーの割合は下のとおりです。</p>
+      <div class="rb-grid">
+        <article class="rb-card lv1">
+          <div class="rb-head"><span class="rb-badge">1</span><h3>初級</h3></div>
+          <dl class="rb-meta"><div><dt>推奨DPS</dt><dd>2,874</dd></div><div><dt>勝利</dt><dd>1枚のチケット</dd></div></dl>
+          <p class="rb-sub">ボスHP（人数別）</p>
+          <ul class="rb-hp"><li><span>4人</span><em class="rb-na">未提供</em></li><li><span>3人</span><em class="rb-na">未提供</em></li><li><span>2人</span><em class="rb-na">未提供</em></li><li><span>1人</span><em class="rb-na">未提供</em></li></ul>
+          <p class="rb-sub">色別の割合</p>
+          <ul class="rb-rates"><li class="rb-row rb-blue"><span class="rb-name">ブルー</span><span class="rb-pct">70%</span><i class="rb-bar" style="--w:70%"></i></li><li class="rb-row rb-green"><span class="rb-name">グリーン</span><span class="rb-pct">23%</span><i class="rb-bar" style="--w:23%"></i></li><li class="rb-row rb-red"><span class="rb-name">レッド</span><span class="rb-pct">6%</span><i class="rb-bar" style="--w:6%"></i></li><li class="rb-row rb-gold"><span class="rb-name">ゴールド</span><span class="rb-pct">0.98%</span><i class="rb-bar" style="--w:0.98%"></i></li><li class="rb-row rb-rainbow"><span class="rb-name">レインボー</span><span class="rb-pct">0.02%</span><i class="rb-bar" style="--w:0.02%"></i></li></ul>
+        </article>
+        <article class="rb-card lv2">
+          <div class="rb-head"><span class="rb-badge">2</span><h3>中級</h3></div>
+          <dl class="rb-meta"><div><dt>推奨DPS</dt><dd>6,045</dd></div><div><dt>勝利</dt><dd>1枚のチケット</dd></div></dl>
+          <p class="rb-sub">ボスHP（人数別）</p>
+          <ul class="rb-hp"><li><span>4人</span><em class="rb-na">未提供</em></li><li><span>3人</span><em class="rb-na">未提供</em></li><li><span>2人</span><em class="rb-na">未提供</em></li><li><span>1人</span><em class="rb-na">未提供</em></li></ul>
+          <p class="rb-sub">色別の割合</p>
+          <ul class="rb-rates"><li class="rb-row rb-blue"><span class="rb-name">ブルー</span><span class="rb-pct">50%</span><i class="rb-bar" style="--w:50%"></i></li><li class="rb-row rb-green"><span class="rb-name">グリーン</span><span class="rb-pct">32%</span><i class="rb-bar" style="--w:32%"></i></li><li class="rb-row rb-red"><span class="rb-name">レッド</span><span class="rb-pct">15.3%</span><i class="rb-bar" style="--w:15.3%"></i></li><li class="rb-row rb-gold"><span class="rb-name">ゴールド</span><span class="rb-pct">2.67%</span><i class="rb-bar" style="--w:2.67%"></i></li><li class="rb-row rb-rainbow"><span class="rb-name">レインボー</span><span class="rb-pct">0.03%</span><i class="rb-bar" style="--w:0.03%"></i></li></ul>
+        </article>
+        <article class="rb-card lv3">
+          <div class="rb-head"><span class="rb-badge">3</span><h3>上級</h3></div>
+          <dl class="rb-meta"><div><dt>推奨DPS</dt><dd>14,901</dd></div><div><dt>勝利</dt><dd>1枚のチケット</dd></div></dl>
+          <p class="rb-sub">ボスHP（人数別）</p>
+          <ul class="rb-hp"><li><span>4人</span><strong>5,339,950</strong></li><li><span>3人</span><em class="rb-na">未提供</em></li><li><span>2人</span><strong>2,666,650</strong></li><li><span>1人</span><strong>1,330,000</strong></li></ul>
+          <p class="rb-sub">色別の割合</p>
+          <ul class="rb-rates"><li class="rb-row rb-blue"><span class="rb-name">ブルー</span><span class="rb-pct">30%</span><i class="rb-bar" style="--w:30%"></i></li><li class="rb-row rb-green"><span class="rb-name">グリーン</span><span class="rb-pct">35%</span><i class="rb-bar" style="--w:35%"></i></li><li class="rb-row rb-red"><span class="rb-name">レッド</span><span class="rb-pct">29.1%</span><i class="rb-bar" style="--w:29.1%"></i></li><li class="rb-row rb-gold"><span class="rb-name">ゴールド</span><span class="rb-pct">5.86%</span><i class="rb-bar" style="--w:5.86%"></i></li><li class="rb-row rb-rainbow"><span class="rb-name">レインボー</span><span class="rb-pct">0.04%</span><i class="rb-bar" style="--w:0.04%"></i></li></ul>
+        </article>
+        <article class="rb-card lv4">
+          <div class="rb-head"><span class="rb-badge">4</span><h3>最高</h3></div>
+          <dl class="rb-meta"><div><dt>推奨DPS</dt><dd>36,000</dd></div><div><dt>勝利</dt><dd>1枚のチケット</dd></div></dl>
+          <p class="rb-sub">ボスHP（人数別）</p>
+          <ul class="rb-hp"><li><span>4人</span><strong>14,753,400</strong></li><li><span>3人</span><em class="rb-na">未提供</em></li><li><span>2人</span><strong>7,521,822</strong></li><li><span>1人</span><em class="rb-na">未提供</em></li></ul>
+          <p class="rb-sub">色別の割合</p>
+          <ul class="rb-rates"><li class="rb-row rb-blue"><span class="rb-name">ブルー</span><span class="rb-pct">10%</span><i class="rb-bar" style="--w:10%"></i></li><li class="rb-row rb-green"><span class="rb-name">グリーン</span><span class="rb-pct">25%</span><i class="rb-bar" style="--w:25%"></i></li><li class="rb-row rb-red"><span class="rb-name">レッド</span><span class="rb-pct">50%</span><i class="rb-bar" style="--w:50%"></i></li><li class="rb-row rb-gold"><span class="rb-name">ゴールド</span><span class="rb-pct">14.95%</span><i class="rb-bar" style="--w:14.95%"></i></li><li class="rb-row rb-rainbow"><span class="rb-name">レインボー</span><span class="rb-pct">0.05%</span><i class="rb-bar" style="--w:0.05%"></i></li></ul>
+        </article>
+      </div>
+      <p class="rb-note">※ ゲームの「ボス戦の難易度を選択」画面の表示をそのまま転記しています。色別の割合は画面に見出しがなく、何の割合か（ドロップ対象など）は未確認です。数値が多少ずれている場合があります。</p>
+    </section>
+    <!-- RAID-BOSS:END -->
+
+    <section class="ability-chars" id="ability-chars" data-tab="ability" aria-labelledby="ability-heading">
+      <h2 id="ability-heading">特殊能力キャラ一覧（固有能力・紹介文・画像）</h2>
+      <p class="ab-lead">モンコレ（MONSTER COLLECTION）で、召喚中のボーナスや攻撃時の追加効果などの固有能力を持つキャラをまとめました。キャラの画像・名前・紹介文を並べています。キャラを押すと、HP・攻撃力・レベルや凸ごとの数値が見られる詳細画面が開きます。</p>
+      <div id="ability-list" class="ab-list" aria-live="polite"></div>
+      <p class="ab-note">※ 能力の文が確認できていないキャラ（通常図鑑キャラ、ゴチャメラ、シャーロットなど）は載せていません。「効果なし」とは断定できないため、確認でき次第追加します。</p>
+    </section>
+
+    <section class="catalog" id="panel-chars" data-tab="chars" aria-labelledby="catalog-heading">
+      <div class="catalog-head">
+        <div class="catalog-title">
+          <h2 id="catalog-heading">モンスター図鑑データ一覧</h2>
+          <span class="result-count" id="result-count" aria-live="polite"></span>
+        </div>
+        <div class="controls">
+          <div class="control search-control"><label for="search">名前・効果・メモを検索</label><div class="search-field-row"><input id="search" type="search" placeholder="名前・番号（例：No.27）・効果で検索" list="name-list" autocomplete="off"><datalist id="name-list"></datalist><button type="button" id="clear-search" class="tool-button clear-search" aria-label="検索文字を消去" title="検索文字を消去">✕ クリア</button></div></div>
+          <div class="control"><label for="category">カテゴリ</label><select id="category"><option value="all">全カテゴリ</option><option value="ノーマル">ノーマル</option><option value="シャイニー">シャイニー</option><option value="漆黒">漆黒</option><option value="レインボー">レインボー</option><option value="伝説">伝説</option><option value="幻・通常">幻・通常</option><option value="幻・闇">幻・闇</option><option value="幻・覚醒">幻・覚醒</option><option value="ボス">ボス</option></select></div>
+          <div class="control"><label for="variant">変異</label><select id="variant"><option value="all">全変異</option><option value="ノーマル">ノーマル</option><option value="シャイニー">シャイニー</option><option value="漆黒">漆黒</option><option value="レインボー">レインボー</option><option value="なし">なし</option><option value="闇">闇</option><option value="覚醒">覚醒</option></select></div>
+          <div class="control"><label for="evidence">根拠状態</label><select id="evidence"><option value="all">確認・計算すべて</option><option value="confirmed">確認済み中心</option><option value="calculated">計算値を含む</option></select></div>
+        </div>
+        <div class="utility-bar">
+          <div class="quick-filters" aria-label="クイック絞り込み">
+            <button type="button" class="quick-chip active" data-quick="all">すべて</button>
+            <button type="button" class="quick-chip" data-quick="伝説">伝説</button>
+            <button type="button" class="quick-chip" data-quick="幻・通常">幻・通常</button>
+            <button type="button" class="quick-chip" data-quick="幻・闇">幻・闇</button>
+            <button type="button" class="quick-chip" data-quick="幻・覚醒">幻・覚醒</button>
+            <button type="button" class="quick-chip" data-quick="ノーマル">ノーマル</button>
+            <button type="button" class="quick-chip" data-quick="シャイニー">シャイニー</button>
+            <button type="button" class="quick-chip" data-quick="漆黒">漆黒</button>
+            <button type="button" class="quick-chip" data-quick="レインボー">レインボー</button>
+            <button type="button" class="quick-chip" data-quick="ボス">ボス</button>
+          </div>
+          <div class="utility-actions">
+            <label class="sort-control">並び替え<select id="sort-order" aria-label="並び替え"><option value="default">おすすめ順</option><option value="name">名前順</option><option value="hp-desc">レベル・凸適用HPが高い順</option><option value="power-desc">レベル・凸適用攻撃力が高い順</option><option value="hp-asc">レベル・凸適用HPが低い順</option><option value="power-asc">レベル・凸適用攻撃力が低い順</option><option value="level-desc">レベルが高い順</option><option value="level-asc">レベルが低い順</option><option value="number">図鑑番号順</option></select></label>
+            <div class="view-switch" role="group" aria-label="表示形式"><button type="button" id="grid-view" class="active" aria-pressed="true">▦ カード</button><button type="button" id="list-view" aria-pressed="false">☷ リスト</button></div>
+            <button type="button" class="tool-button" id="random-monster">⚄ ランダム</button>
+            <button type="button" class="tool-button" id="favorites-toggle" aria-pressed="false">☆ お気に入り</button>
+            <button type="button" class="tool-button" id="reset-filters">条件リセット</button>
+            <button type="button" class="tool-button primary-tool" id="export-csv">CSV出力</button>
+          </div>
+          <details class="tools-fold"><summary>⚙ 設定（文字サイズ・一括・バックアップ）</summary>
+          <div class="size-row" id="size-row"><span>文字サイズ</span><button type="button" data-size="90">小</button><button type="button" data-size="100">標準</button><button type="button" data-size="115">大</button><button type="button" data-size="130">特大</button></div>
+          <div class="convenience-tools" aria-label="一括操作とバックアップ">
+            <div class="bulk-level">
+              <label for="bulk-level-input">表示中の対象に一括レベル設定</label>
+              <input id="bulk-level-input" type="number" min="1" max="150" step="1" value="1" inputmode="numeric">
+              <button type="button" class="input-clear" id="clear-bulk-level" aria-label="一括レベル入力をクリア" title="入力をクリア">×</button>
+              <button type="button" class="tool-button primary-tool" id="apply-bulk-level">一括適用</button>
+              <div class="preset-row" data-target="bulk-level-input"><button type="button" data-set="1">Lv1</button><button type="button" data-set="50">50</button><button type="button" data-set="100">100</button><button type="button" data-set="150">150</button></div>
+              <button type="button" class="tool-button" id="reset-bulk-level">対象のLvを1に戻す</button>
+              <label for="bulk-dupe-input" class="bulk-dupe-label">表示中の対象（伝説・幻）に一括凸設定</label>
+              <input id="bulk-dupe-input" type="number" min="0" max="10" step="1" value="0" inputmode="numeric">
+              <button type="button" class="input-clear" id="clear-bulk-dupe" aria-label="一括凸入力をクリア" title="入力をクリア">×</button>
+              <button type="button" class="tool-button primary-tool" id="apply-bulk-dupe">一括適用</button>
+              <div class="preset-row" data-target="bulk-dupe-input"><button type="button" data-set="0">0凸</button><button type="button" data-set="5">5凸</button><button type="button" data-set="10">10凸</button></div>
+              <button type="button" class="tool-button" id="reset-bulk-dupe">対象の凸を0に戻す</button>
+              <small class="bulk-dupe-hint">凸設定は伝説・幻のみが対象（0〜10凸）</small>
+            </div>
+            <div class="backup-tools"><button type="button" class="tool-button" id="backup-settings">設定をバックアップ</button><button type="button" class="tool-button" id="restore-settings">バックアップを復元</button><input type="file" id="settings-file" accept="application/json,.json" hidden></div>
+            <span class="tool-hint">一括操作は検索・絞り込みに一致する全キャラが対象（ページ外も含む）。バックアップにはレベルとお気に入りを保存します。</span>
+          </div></details>
+        </div>
+        <div class="filter-tags" id="filter-tags" aria-label="現在の絞り込み条件"></div>
+        <div class="active-filter-line"><span id="active-filter-label">全モンスターを表示中</span><span id="favorite-count">お気に入り 0件</span></div>
+      </div>
+      <details class="guide-fold" id="guide-fold"><summary>📖 使い方（検索・比較・レベル計算）と数字の見方</summary>
+        <ul class="guide-list">
+          <li><b>探す</b>：名前・「No.27」のような番号で検索。ボタンやプルダウンで絞り込み。「/」キーで検索欄に移動。</li>
+          <li><b>見る</b>：カードを押すと詳細。詳細では左右スワイプ（PCは←→キー）で前後のモンスターへ。</li>
+          <li><b>育てる</b>：詳細でLv・凸を設定すると HP・攻撃力が計算されます。Lv倍率は1レベルごとに基準値の5%アップ（Lv1＝×1）、凸倍率は1凸ごとに5%アップ（伝説・幻のみ）。</li>
+          <li><b>比べる</b>：カードの「＋比較」で最大3体を比較。いちばん高い値に「▲最高」が付きます。</li>
+          <li><b>変異倍率</b>：ノーマル×1／シャイニー×2／漆黒×4／レインボー×8、幻は 通常×1／闇×1.2／覚醒×1.44（カードのバッジに表示）。</li>
+          <li><b>数字の単位</b>：K＝千、M＝百万、B＝十億。表示はゲームと同じく小数第1位で切り捨てです。</li>
+        </ul></details>
+
+      <section class="recently-viewed" id="recently-viewed" hidden aria-label="最近見たモンスター">
+        <div class="recent-head"><strong>🕘 最近見たモンスター</strong><button type="button" id="clear-recent" class="tool-button">履歴を消去</button></div>
+        <div id="recent-items" class="recent-items"></div>
+      </section>
+      <div class="table-wrap">
+        <div class="gallery" id="catalog-body"></div>
+        <nav class="pagination" id="pagination" aria-label="図鑑ページ"><button type="button" id="page-first" aria-label="最初のページ">«</button><button type="button" id="page-prev">← 前へ</button><span id="page-status">1 / 1</span><label>表示数 <select id="page-size"><option value="24">24件</option><option value="48">48件</option><option value="96">96件</option><option value="all">すべて</option></select></label><button type="button" id="page-next">次へ →</button><button type="button" id="page-last" aria-label="最後のページ">»</button></nav>
+        <div class="empty" id="empty-state" hidden>条件に一致するデータがありません。</div>
+      </div>
+    </section>
+
+    <section class="notes">
+      <article class="note-panel"><h2>HP・攻撃力など数値の読み方</h2><ul id="interpretation-list"></ul></article>
+      <article class="note-panel"><h2>未確定の情報（確認中のデータ）</h2><ul id="gap-list"></ul></article>
+    </section>
+
+
+    <!-- STATIC-DEX:START -->
+    <section class="static-dex" id="static-dex" aria-labelledby="static-dex-heading">
+      <h2 id="static-dex-heading">全キャラのHP・攻撃力・排出確率・能力一覧（テキスト版）</h2>
+      <p>モンコレ（MONSTER COLLECTION）に登場する通常図鑑80体・伝説10体・幻15レコード・ボス1体の、HP・攻撃力・排出確率・固有能力をテキストでまとめた一覧です。伝説はニャロウィン・覚醒ニャロウィン・カボチャイルド・キョンシーナ・ヤマタノコロチ・アヤツリッチ・ミコン・ポンジャ・JK・キングニドラ、ボスはタイプ・ゼロを掲載しています。上の図鑑データ（カード表示）と同じ内容で、キャラ名での検索や文章としての確認にご利用ください。</p>
+      <details class="static-dex-fold">
+        <summary>📚 テキスト一覧を開く（ボス・伝説・幻・通常図鑑の全キャラ）</summary>
+        <p class="static-dex-note">数値はすべてLv1・0凸の値です。レベルは1上がるごとに基準値の5%アップ、凸は1凸ごとに5%アップ（伝説・幻のみ）。通常キャラは変異でHP・攻撃力が シャイニー×2／漆黒×4／レインボー×8、幻は 闇×1.2／覚醒×1.44 になります。数値が多少ずれている場合があります。</p>
+        <h3>ボス</h3>
+        <div class="static-dex-scroll"><table><caption>ボスのHP・攻撃力・能力</caption><thead><tr><th scope="col">名前</th><th scope="col">入手方法</th><th scope="col">HP</th><th scope="col">攻撃力</th><th scope="col">固有能力</th></tr></thead><tbody><tr><td>タイプ・ゼロ</td><td>ボス戦で確率入手</td><td class="num">864M</td><td class="num">43.2M（能力発動時86.4M）</td><td class="eff">自身のHPが50%以下の間、攻撃力が2倍</td></tr></tbody></table></div>
+        <h3>伝説キャラ（10体）</h3>
+        <div class="static-dex-scroll"><table><caption>伝説キャラのHP・攻撃力・出現率・能力</caption><thead><tr><th scope="col">名前</th><th scope="col">ロール出現率</th><th scope="col">提供期間</th><th scope="col">HP</th><th scope="col">攻撃力</th><th scope="col">固有能力</th></tr></thead><tbody><tr><td>ニャロウィン</td><td>確率未提供</td><td>2026-10限定</td><td class="num">3.6M</td><td class="num">182K</td><td class="eff">召喚中：コイン+10%</td></tr><tr><td>覚醒ニャロウィン</td><td>確率未提供</td><td>2026-10限定</td><td class="num">22.5M</td><td class="num">1.1M</td><td class="eff">召喚中：ジェム+10%</td></tr><tr><td>カボチャイルド</td><td>1/10K</td><td>常設</td><td class="num">3.6M</td><td class="num">182K</td><td class="eff">召喚中：エサドロップ率+3%</td></tr><tr><td>キョンシーナ</td><td>1/120K</td><td>常設</td><td class="num">32.4M</td><td class="num">1.6M</td><td class="eff">召喚中：コイン・ジェム+10%</td></tr><tr><td>ヤマタノコロチ</td><td>1/1.2M</td><td>常設</td><td class="num">139.5M</td><td class="num">6.9M（能力発動時13.8M）</td><td class="eff">ボス戦：攻撃時、50%の確率で自身のダメージが2倍！</td></tr><tr><td>アヤツリッチ</td><td>1/1M</td><td>常設</td><td class="num">200.9M</td><td class="num">10M</td><td class="eff">召喚中：高級エサのドロップ率+5%</td></tr><tr><td>ミコン</td><td>1/120K</td><td>常設</td><td class="num">32.4M</td><td class="num">1.617M</td><td class="eff">ミコンとポンジャを同時に召喚すると2体の真の力が解放される</td></tr><tr><td>ポンジャ</td><td>1/120K</td><td>常設</td><td class="num">32.4M</td><td class="num">1.617M</td><td class="eff">ミコンとポンジャを同時に召喚すると2体の真の力が解放される</td></tr><tr><td>JK</td><td>1/950K</td><td>未記録</td><td class="num">167.4M</td><td class="num">8.3M（能力発動時16.6M）</td><td class="eff">通常：敵への初撃ダメージ2倍 ／ ボス：自チーム全員の回避率＋5%</td></tr><tr><td>キングニドラ</td><td>1/2M</td><td>未記録</td><td class="num">416.7M</td><td class="num">20.824M（能力発動時31.2M）</td><td class="eff">攻撃時、30%の確率で自身のダメージが1.5倍！</td></tr></tbody></table></div>
+        <h3>幻キャラ（5種×なし・闇・覚醒の15レコード）</h3>
+        <div class="static-dex-scroll"><table><caption>幻キャラ15レコードのHP・攻撃力・出現率・能力</caption><thead><tr><th scope="col">名前</th><th scope="col">変異</th><th scope="col">倍率</th><th scope="col">出現率（幻の中での選ばれやすさ）</th><th scope="col">HP</th><th scope="col">攻撃力</th><th scope="col">固有能力</th></tr></thead><tbody><tr><td>ゴチャメラ</td><td>なし</td><td>×1</td><td>55%</td><td class="num">587.9K</td><td class="num">29.3K</td><td class="eff">—</td></tr><tr><td>闇ゴチャメラ</td><td>闇</td><td>×1.2</td><td>58%</td><td class="num">705.48K</td><td class="num">35.16K</td><td class="eff">—</td></tr><tr><td>覚醒ゴチャメラ</td><td>覚醒</td><td>×1.44</td><td>60%</td><td class="num">846.576K</td><td class="num">42.192K</td><td class="eff">—</td></tr><tr><td>ドッパー</td><td>なし</td><td>×1</td><td>35%</td><td class="num">3.6M</td><td class="num">182K</td><td class="eff">召喚中：各ボーナス図柄の出現率+3%</td></tr><tr><td>闇ドッパー</td><td>闇</td><td>×1.2</td><td>35%</td><td class="num">4.32M</td><td class="num">218.4K</td><td class="eff">召喚中：各ボーナス図柄の出現率+3%</td></tr><tr><td>覚醒ドッパー</td><td>覚醒</td><td>×1.44</td><td>35%</td><td class="num">5.184M</td><td class="num">262.08K</td><td class="eff">召喚中：各ボーナス図柄の出現率+3%</td></tr><tr><td>シャーロット</td><td>なし</td><td>×1</td><td>8.98%</td><td class="num">22.5M</td><td class="num">1.1M</td><td class="eff">—</td></tr><tr><td>闇シャーロット</td><td>闇</td><td>×1.2</td><td>6.235%</td><td class="num">27M</td><td class="num">1.32M</td><td class="eff">—</td></tr><tr><td>覚醒シャーロット</td><td>覚醒</td><td>×1.44</td><td>4.49%</td><td class="num">32.4M</td><td class="num">1.584M</td><td class="eff">—</td></tr><tr><td>ラブリル</td><td>なし</td><td>×1</td><td>1%</td><td class="num">139.5M</td><td class="num">6.9794M</td><td class="eff">召喚中：30秒ごとに味方全員を最大HPの20%分回復</td></tr><tr><td>闇ラブリル</td><td>闇</td><td>×1.2</td><td>0.75%</td><td class="num">167.4M</td><td class="num">8.3753M</td><td class="eff">召喚中：30秒ごとに味方全員を最大HPの20%分回復</td></tr><tr><td>覚醒ラブリル</td><td>覚醒</td><td>×1.44</td><td>0.5%</td><td class="num">200.88M</td><td class="num">10.0503M</td><td class="eff">召喚中：30秒ごとに味方全員を最大HPの20%分回復</td></tr><tr><td>クビナイト</td><td>なし</td><td>×1</td><td>0.02%</td><td class="num">241.1M</td><td class="num">12M</td><td class="eff">近くの敵を最大3体まで同時に攻撃</td></tr><tr><td>闇クビナイト</td><td>闇</td><td>×1.2</td><td>0.015%</td><td class="num">289.32M</td><td class="num">14.4M</td><td class="eff">近くの敵を最大3体まで同時に攻撃</td></tr><tr><td>覚醒クビナイト</td><td>覚醒</td><td>×1.44</td><td>0.01%</td><td class="num">347.184M</td><td class="num">17.28M</td><td class="eff">近くの敵を最大3体まで同時に攻撃</td></tr></tbody></table></div>
+        <h3>通常図鑑キャラ（80体）</h3>
+        <div class="static-dex-scroll"><table><caption>通常図鑑80体のHP・攻撃力・排出確率（ノーマル基準値）</caption><thead><tr><th scope="col">図鑑番号</th><th scope="col">名前</th><th scope="col">レアリティ</th><th scope="col">排出確率</th><th scope="col">HP（基準値）</th><th scope="col">攻撃力（基準値）</th></tr></thead><tbody><tr><td>No.001</td><td>カピト</td><td>コモン</td><td>1/4</td><td class="num">60</td><td class="num">3</td></tr><tr><td>No.002</td><td>ビジー</td><td>コモン</td><td>1/6</td><td class="num">72</td><td class="num">3.6</td></tr><tr><td>No.003</td><td>チラップ</td><td>コモン</td><td>1/10</td><td class="num">86.4</td><td class="num">4.3</td></tr><tr><td>No.004</td><td>ヴァミル</td><td>コモン</td><td>1/19</td><td class="num">103.6</td><td class="num">5.1</td></tr><tr><td>No.005</td><td>ジャモ</td><td>アンコモン</td><td>1/38</td><td class="num">124.4</td><td class="num">6.2</td></tr><tr><td>No.006</td><td>スヌーリ</td><td>アンコモン</td><td>1/75</td><td class="num">149.2</td><td class="num">7.4</td></tr><tr><td>No.007</td><td>ノクスブー</td><td>アンコモン</td><td>1/300</td><td class="num">179.1</td><td class="num">8.9</td></tr><tr><td>No.008</td><td>モルビ</td><td>アンコモン</td><td>1/1.2K</td><td class="num">214.9</td><td class="num">10.7</td></tr><tr><td>No.009</td><td>ブルーマ</td><td>レア</td><td>1/4.8K</td><td class="num">257.9</td><td class="num">12.8</td></tr><tr><td>No.010</td><td>ミポラ</td><td>レア</td><td>1/19.2K</td><td class="num">309.5</td><td class="num">15.4</td></tr><tr><td>No.011</td><td>グルディン</td><td>レア</td><td>1/76.8K</td><td class="num">371.5</td><td class="num">18.5</td></tr><tr><td>No.012</td><td>モッシェル</td><td>レア</td><td>1/307.2K</td><td class="num">445.8</td><td class="num">22.2</td></tr><tr><td>No.013</td><td>リブル</td><td>ウルトラレア</td><td>1/1.2M</td><td class="num">534.9</td><td class="num">26.7</td></tr><tr><td>No.014</td><td>クライマイト</td><td>ウルトラレア</td><td>1/4.9M</td><td class="num">641.9</td><td class="num">32</td></tr><tr><td>No.015</td><td>ノクスル</td><td>エピック</td><td>1/98.3M</td><td class="num">770.3</td><td class="num">38.5</td></tr><tr><td>No.016</td><td>ラスキー</td><td>ウルトラレア</td><td>1/78.6M</td><td class="num">924.4</td><td class="num">46.2</td></tr><tr><td>No.017</td><td>ノワロン</td><td>エピック</td><td>1/314.5M</td><td class="num">1.1K</td><td class="num">55.4</td></tr><tr><td>No.018</td><td>グラセロス</td><td>エピック</td><td>1/1.2B</td><td class="num">1.3K</td><td class="num">66.5</td></tr><tr><td>No.019</td><td>タンコル</td><td>エピック</td><td>1/5B</td><td class="num">1.5K</td><td class="num">79.8</td></tr><tr><td>No.020</td><td>ウィズロ</td><td>エピック</td><td>1/20.1B</td><td class="num">1.9K</td><td class="num">95.8</td></tr><tr><td>No.021</td><td>メルカ</td><td>伝説</td><td>1/80.5B</td><td class="num">2.3K</td><td class="num">115</td></tr><tr><td>No.022</td><td>ベリン</td><td>伝説</td><td>1/322.1B</td><td class="num">2.7K</td><td class="num">138</td></tr><tr><td>No.023</td><td>ラヴァロン</td><td>伝説</td><td>1/1.2T</td><td class="num">3.3K</td><td class="num">165.6</td></tr><tr><td>No.024</td><td>サブリクス</td><td>伝説</td><td>1/5.1T</td><td class="num">3.9K</td><td class="num">198.7</td></tr><tr><td>No.025</td><td>グリンブル</td><td>ミシック</td><td>1/20.6T</td><td class="num">4.7K</td><td class="num">238.4</td></tr><tr><td>No.026</td><td>ブロントル</td><td>ミシック</td><td>1/82.4T</td><td class="num">5.7K</td><td class="num">286.1</td></tr><tr><td>No.027</td><td>ピリック</td><td>ミシック</td><td>1/329.8T</td><td class="num">6.8K</td><td class="num">343.4</td></tr><tr><td>No.028</td><td>ズンビー</td><td>ミシック</td><td>1/1.3Qa</td><td class="num">8.2K</td><td class="num">412.1</td></tr><tr><td>No.029</td><td>ヴォルモラ</td><td>エキゾチック</td><td>1/5.2Qa</td><td class="num">9.8K</td><td class="num">494.5</td></tr><tr><td>No.030</td><td>クラビッツ</td><td>エキゾチック</td><td>1/21.1Qa</td><td class="num">11.8K</td><td class="num">593.4</td></tr><tr><td>No.031</td><td>ドラムボル</td><td>エキゾチック</td><td>1/84.4Qa</td><td class="num">14.2K</td><td class="num">712.1</td></tr><tr><td>No.032</td><td>グラクモー</td><td>エキゾチック</td><td>1/337.7Qa</td><td class="num">17K</td><td class="num">854.5</td></tr><tr><td>No.033</td><td>リブラスク</td><td>ヴォイド</td><td>1/1.3Qi</td><td class="num">20.5K</td><td class="num">1K</td></tr><tr><td>No.034</td><td>ソルトート</td><td>ヴォイド</td><td>1/5.4Qi</td><td class="num">24.6K</td><td class="num">1.2K</td></tr><tr><td>No.035</td><td>シェルゴン</td><td>ヴォイド</td><td>1/21.6Qi</td><td class="num">29.5K</td><td class="num">1.4K</td></tr><tr><td>No.036</td><td>グラセル</td><td>ヴォイド</td><td>1/86.4Qi</td><td class="num">35.4K</td><td class="num">1.7K</td></tr><tr><td>No.037</td><td>シンダー</td><td>シークレット</td><td>1/345.8Qi</td><td class="num">42.5K</td><td class="num">2.1K</td></tr><tr><td>No.038</td><td>フォスカ</td><td>シークレット</td><td>1/1.3Sx</td><td class="num">51K</td><td class="num">2.5K</td></tr><tr><td>No.039</td><td>ティクレイル</td><td>シークレット</td><td>1/5.5Sx</td><td class="num">61.2K</td><td class="num">3K</td></tr><tr><td>No.040</td><td>ブラヴォクス</td><td>シークレット</td><td>1/22.1Sx</td><td class="num">73.4K</td><td class="num">3.6K</td></tr><tr><td>No.041</td><td>トレヴェン</td><td>ファントム</td><td>1/88.5Sx</td><td class="num">88.1K</td><td class="num">4.4K</td></tr><tr><td>No.042</td><td>オウリス</td><td>ファントム</td><td>1/354.1Sx</td><td class="num">105.8K</td><td class="num">5.2K</td></tr><tr><td>No.043</td><td>プルマイト</td><td>ファントム</td><td>1/1.4Sp</td><td class="num">126.9K</td><td class="num">6.3K</td></tr><tr><td>No.044</td><td>ガルプラ</td><td>ファントム</td><td>1/5.6Sp</td><td class="num">152.3K</td><td class="num">7.6K</td></tr><tr><td>No.045</td><td>ユクル</td><td>ゴッド</td><td>1/22.6Sp</td><td class="num">182.8K</td><td class="num">9.1K</td></tr><tr><td>No.046</td><td>マグジョー</td><td>ゴッド</td><td>1/90.6Sp</td><td class="num">219.4K</td><td class="num">10.9K</td></tr><tr><td>No.047</td><td>カノトラ</td><td>ゴッド</td><td>1/362.6Sp</td><td class="num">263.3K</td><td class="num">13.1K</td></tr><tr><td>No.048</td><td>カクリダー</td><td>ゴッド</td><td>1/1.4Oc</td><td class="num">315.9K</td><td class="num">15.7K</td></tr><tr><td>No.049</td><td>バストルフ</td><td>コズミック</td><td>1/5.8Oc</td><td class="num">379.1K</td><td class="num">18.9K</td></tr><tr><td>No.050</td><td>マグロン</td><td>コズミック</td><td>1/23.2Oc</td><td class="num">455K</td><td class="num">22.7K</td></tr><tr><td>No.051</td><td>ライムホーン</td><td>コズミック</td><td>1/92.8Oc</td><td class="num">546K</td><td class="num">27.3K</td></tr><tr><td>No.052</td><td>ヴェルスコル</td><td>コズミック</td><td>1/371.3Oc</td><td class="num">655.2K</td><td class="num">32.7K</td></tr><tr><td>No.053</td><td>ウィスプラ</td><td>セレスティアル</td><td>1/1.4No</td><td class="num">786.2K</td><td class="num">39.3K</td></tr><tr><td>No.054</td><td>ヴィオルーン</td><td>セレスティアル</td><td>1/5.9No</td><td class="num">943.5K</td><td class="num">47.1K</td></tr><tr><td>No.055</td><td>カヌーガ</td><td>セレスティアル</td><td>1/23.7No</td><td class="num">1.1M</td><td class="num">56.6K</td></tr><tr><td>No.056</td><td>フロスタ</td><td>セレスティアル</td><td>1/95No</td><td class="num">1.3M</td><td class="num">67.9K</td></tr><tr><td>No.057</td><td>ライゾルド</td><td>ギャラクシー</td><td>1/380.2No</td><td class="num">1.6M</td><td class="num">81.5K</td></tr><tr><td>No.058</td><td>ルメロ</td><td>ギャラクシー</td><td>1/1.5Dc</td><td class="num">1.9M</td><td class="num">97.8K</td></tr><tr><td>No.059</td><td>ルージオン</td><td>ギャラクシー</td><td>1/6Dc</td><td class="num">2.3M</td><td class="num">117.3K</td></tr><tr><td>No.060</td><td>ノクティル</td><td>ギャラクシー</td><td>1/24.3Dc</td><td class="num">2.8M</td><td class="num">140.8K</td></tr><tr><td>No.061</td><td>グロヴァルク</td><td>ユニバース</td><td>1/97.3Dc</td><td class="num">3.3M</td><td class="num">169K</td></tr><tr><td>No.062</td><td>メデュリクス</td><td>ユニバース</td><td>1/389.4Dc</td><td class="num">4M</td><td class="num">202.8K</td></tr><tr><td>No.063</td><td>シャルドン</td><td>ユニバース</td><td>1/1.5Ud</td><td class="num">4.8M</td><td class="num">243.4K</td></tr><tr><td>No.064</td><td>ボルドラム</td><td>ユニバース</td><td>1/6.2Ud</td><td class="num">5.8M</td><td class="num">292.1K</td></tr><tr><td>No.065</td><td>ドラクル</td><td>エターナル</td><td>1/24.9Ud</td><td class="num">7M</td><td class="num">350.5K</td></tr><tr><td>No.066</td><td>フロッゴ</td><td>エターナル</td><td>1/99.6Ud</td><td class="num">8.4M</td><td class="num">420.6K</td></tr><tr><td>No.067</td><td>バスティロン</td><td>エターナル</td><td>1/398.7Ud</td><td class="num">10M</td><td class="num">504.7K</td></tr><tr><td>No.068</td><td>パルフォーン</td><td>エターナル</td><td>1/1.5DD</td><td class="num">12.1M</td><td class="num">605.7K</td></tr><tr><td>No.069</td><td>ビーザー</td><td>ディバイン</td><td>1/6.3DD</td><td class="num">14.5M</td><td class="num">726.8K</td></tr><tr><td>No.070</td><td>ダスクリル</td><td>ディバイン</td><td>1/25.5DD</td><td class="num">17.4M</td><td class="num">872.2K</td></tr><tr><td>No.071</td><td>エンバーゴン</td><td>ディバイン</td><td>1/102DD</td><td class="num">20.9M</td><td class="num">1M</td></tr><tr><td>No.072</td><td>ラヌビス</td><td>ディバイン</td><td>1/408.3DD</td><td class="num">25.1M</td><td class="num">1.2M</td></tr><tr><td>No.073</td><td>イーゴルン</td><td>トランセンド</td><td>1/1.6TD</td><td class="num">30.1M</td><td class="num">1.5M</td></tr><tr><td>No.074</td><td>フロゼア</td><td>トランセンド</td><td>1/6.5TD</td><td class="num">36.1M</td><td class="num">1.8M</td></tr><tr><td>No.075</td><td>ドレッドラス</td><td>トランセンド</td><td>1/26.1TD</td><td class="num">43.4M</td><td class="num">2.1M</td></tr><tr><td>No.076</td><td>ルミドラ</td><td>トランセンド</td><td>1/104.5TD</td><td class="num">52M</td><td class="num">2.6M</td></tr><tr><td>No.077</td><td>ボルケルン</td><td>シンギュラリティ</td><td>1/418.1TD</td><td class="num">62.5M</td><td class="num">3.1M</td></tr><tr><td>No.078</td><td>アストラヴァ</td><td>シンギュラリティ</td><td>1/1.6QD</td><td class="num">75M</td><td class="num">3.7M</td></tr><tr><td>No.079</td><td>ルセルヴァン</td><td>シンギュラリティ</td><td>1/6.6QD</td><td class="num">90M</td><td class="num">4.5M</td></tr><tr><td>No.080</td><td>アンブリクス</td><td>オメガ</td><td>1/133.8QD</td><td class="num">108M</td><td class="num">5.4M</td></tr></tbody></table></div>
+      </details>
+    </section>
+    <!-- STATIC-DEX:END -->
+  </main>
+
+  <footer class="shell">図鑑データはJSON、キャラクター画像はWebPで管理しています。<br>※ 数値が多少ずれている場合がありますがご了承ください。</footer>
+  <button type="button" id="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+  <button type="button" id="jump-search" aria-label="検索欄へ移動">🔍</button>
+  <dialog id="lightbox" aria-label="画像の拡大表示"><img id="lightbox-img" alt=""><p>タップで閉じる</p></dialog>
+  <aside class="compare-tray" id="compare-tray" aria-live="polite"><strong>⚖ 比較中</strong><span class="compare-names" id="compare-names">0 / 3体選択</span><button type="button" id="compare-open">比較する</button><button type="button" class="secondary" id="compare-clear">クリア</button></aside>
+  <dialog id="compare-dialog"><div class="compare-head"><div><span class="eyebrow">MONSTER ANALYSIS</span><h2>モンスター比較</h2></div><button type="button" id="compare-close">閉じる ✕</button></div><div id="compare-content"></div></dialog>
+
+  <dialog id="detail-dialog">
+    <div class="dialog-head"><div><span class="badge" id="dialog-category"></span><h2 id="dialog-title"></h2></div><button class="close-button" id="dialog-close" type="button" aria-label="閉じる">×</button><div class="dialog-tools"><button type="button" id="detail-prev" aria-label="前のモンスター">‹ 前</button><span id="detail-pos" aria-live="polite"></span><button type="button" id="detail-next" aria-label="次のモンスター">次 ›</button><button type="button" id="detail-fav" aria-label="お気に入り" aria-pressed="false">☆</button><button type="button" id="detail-compare">＋ 比較</button><button type="button" id="detail-copy">数値コピー</button><button type="button" id="detail-link">リンクコピー</button></div></div>
+    <div class="dialog-body"><p id="detail-rank" class="detail-rank"></p><div id="level-panel-host"></div><div id="level-table-host"></div><div class="dialog-layout"><div class="dialog-art" id="dialog-art"></div><dl class="detail-grid" id="detail-grid"></dl></div><p class="source-note" id="source-note"></p></div>
+  </dialog>
+
+  <!--
+    AGENT NOTE:
+    The complete current dataset is stored in data/characters.json.
+    Read its manifest fields, normal_monsters, legends, phantoms and bosses before inferring missing values. Preserve status,
+    *_status, known_gaps, interpretation_rules, source_image and notes fields.
+    Blank values mean unknown/not supplied unless an explicit status says otherwise.
+  -->
+  
+  
+  <!-- 画像は images/ フォルダのWebPファイル。 -->
+  
+  <section hidden aria-hidden="true" id="gpt-readable-context">
+    <h2>GPT向けデータ読解規則</h2>
+    <p>完全な情報は data/characters.json（manifest相当の項目、normal_monsters、legends、phantoms、bosses、image_paths）にある。画面上のカードは要約表示であり、全項目は詳細ダイアログと data/characters.json を参照すること。</p>
+    <p>未確定値を推測で埋めない。confirmed、calculated、mixed_confirmed_calculatedを区別すること。</p>
+  </section>
+
+  <script>
+    // HTMLファイルを直接開いた（file://）場合、ブラウザの制限で script.js と data/characters.json を読み込めないため、案内を表示する。
+    (function () {
+      if (location.protocol !== 'file:') return;
+      var body = document.getElementById('catalog-body');
+      if (body) body.innerHTML = '<div class="empty muted">このページはHTMLファイルを直接開いた状態では動きません。GitHub Pagesなどで公開するか、このフォルダで簡易サーバー（例：python3 -m http.server）を起動して、表示されたURL（http://localhost:8000/ など）で開いてください。</div>';
+    })();
+  </script>
+  <script type="module" src="script.js"></script>
+
+
+
+
+
+
+
+
+
+\n
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
