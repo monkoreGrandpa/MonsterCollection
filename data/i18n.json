@@ -594,11 +594,11 @@
   "0時、4時、18時、21時": "0:00, 4:00, 18:00 and 21:00",
   "ボスイベント開催時間は": "Boss event times (Japan Time): ",
   "です。": ".",
-  "表示中の対象（伝説・幻・ボス）に一括凸設定": "Set LB for all shown (Legend / Phantom / Boss / Boss)",
-  "凸設定は伝説・幻・ボスのみが対象（0〜10凸）": "LB applies to Legend / Phantom / Boss / Boss only (0–10 LB)",
+  "表示中の対象（伝説・幻・ボス）に一括凸設定": "Set LB for all shown (Legend / Phantom / Boss)",
+  "凸設定は伝説・幻・ボスのみが対象（0〜10凸）": "LB applies to Legend / Phantom / Boss only (0–10 LB)",
   "現在の検索・絞り込みに一致する伝説・幻・ボスの対象がいません。": "No Legend / Phantom / Boss / Boss monsters match the current search / filters.",
-  "：詳細でLv・凸を設定すると HP・攻撃力が計算されます。Lv倍率は1レベルごとに基準値の5%アップ（Lv1＝×1）、凸倍率は1凸ごとに5%アップ（伝説・幻・ボスのみ）。": ": Set Lv and LB (limit break, \"凸\" in Japanese) in the details to calculate HP and attack. The level multiplier adds 5% of the base value per level (Lv1 = ×1); the LB multiplier adds 5% per LB (Legend / Phantom / Boss / Boss only).",
-  "数値はすべてLv1・0凸の値です。レベルは1上がるごとに基準値の5%アップ、凸は1凸ごとに5%アップ（伝説・幻・ボスのみ）。通常キャラは変異でHP・攻撃力が シャイニー×2／漆黒×4／レインボー×8、幻は 闇×1.2／覚醒×1.44 になります。数値が多少ずれている場合があります。": "All values are for Lv1 / 0 LB. Each level adds 5% of the base value, and each LB adds 5% (Legend / Phantom / Boss / Boss only). For regular characters, variants multiply HP and attack by Shiny ×2 / Jet Black ×4 / Rainbow ×8; for Phantoms, Dark ×1.2 / Awakened ×1.44. Some numbers may be slightly off.",
+  "：詳細でLv・凸を設定すると HP・攻撃力が計算されます。Lv倍率は1レベルごとに基準値の5%アップ（Lv1＝×1）、凸倍率は1凸ごとに5%アップ（伝説・幻・ボスのみ）。": ": Set Lv and LB (limit break, \"凸\" in Japanese) in the details to calculate HP and attack. The level multiplier adds 5% of the base value per level (Lv1 = ×1); the LB multiplier adds 5% per LB (Legend / Phantom / Boss only).",
+  "数値はすべてLv1・0凸の値です。レベルは1上がるごとに基準値の5%アップ、凸は1凸ごとに5%アップ（伝説・幻・ボスのみ）。通常キャラは変異でHP・攻撃力が シャイニー×2／漆黒×4／レインボー×8、幻は 闇×1.2／覚醒×1.44 になります。数値が多少ずれている場合があります。": "All values are for Lv1 / 0 LB. Each level adds 5% of the base value, and each LB adds 5% (Legend / Phantom / Boss only). For regular characters, variants multiply HP and attack by Shiny ×2 / Jet Black ×4 / Rainbow ×8; for Phantoms, Dark ×1.2 / Awakened ×1.44. Some numbers may be slightly off.",
   "凸設定は伝説・幻・ボス（タイプ・ゼロ）が対象（0〜10凸）": "LB applies to Legend / Phantom / Boss (Type Zero) (0–10 LB)"
  },
  "patterns": [

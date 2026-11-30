@@ -1163,7 +1163,11 @@ function render() {
     });
     document.getElementById('detail-copy').addEventListener('click', function () {
       const btn = this; const t = id => (document.getElementById(id) || {}).textContent || '';
-      const text = elements.dialogTitle.textContent + '（' + elements.dialogCategory.textContent + '）' + t('level-current-label') + ' HP ' + t('level-hp-result') + ' / 攻撃力 ' + t('level-power-result');
+      // 言語が English のときは、英語の表記（括弧は半角、攻撃力は ATK）でコピーする
+      const isEn = !!(window.I18N && window.I18N.lang === 'en');
+      const text = isEn
+        ? elements.dialogTitle.textContent + ' (' + elements.dialogCategory.textContent + ') ' + t('level-current-label') + ' HP ' + t('level-hp-result') + ' / ATK ' + t('level-power-result')
+        : elements.dialogTitle.textContent + '（' + elements.dialogCategory.textContent + '）' + t('level-current-label') + ' HP ' + t('level-hp-result') + ' / 攻撃力 ' + t('level-power-result');
       const done = ok => { btn.textContent = ok ? '✓ コピー済' : '失敗'; setTimeout(() => { btn.textContent = '数値コピー'; }, 1300); };
       const fallback = () => { try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); done(ok); } catch (_) { done(false); } };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), fallback); else fallback();
