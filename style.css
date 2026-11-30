@@ -297,3 +297,45 @@ html[lang="en"] .site-subtitle{white-space:normal;letter-spacing:.06em;text-inde
 .up-dialog-nav button{min-height:46px;padding:9px 14px !important;font-weight:800}
 .up-dialog-nav span{color:var(--muted);font-weight:800;white-space:nowrap}
 @media(max-width:560px){.up-grid{grid-template-columns:1fr}.up-dialog-nav button{flex:1;font-size:.8rem}.up-dialog-scroll{max-height:50dvh}}
+
+/* ===== 表示崩れの修正 ===== */
+/* アップグレードの表：全体の table{min-width:1040px} を打ち消し、画面幅に収める */
+.up-table,.up-summary{min-width:0 !important;table-layout:auto}
+.up-table th,.up-table td{padding:9px 10px;white-space:nowrap;text-align:right}
+.up-table th:first-child,.up-table td:first-child{text-align:left}
+#upgrade-dialog .up-table td:nth-child(2){white-space:normal;min-width:0}
+.up-summary th[scope="row"] a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.up-summary td,.up-summary th{vertical-align:middle !important}
+.up-summary th[scope="row"]{text-align:left !important}
+/* 詳細画面：×ボタンを右上に固定、スマホでは下から出るシートに */
+#upgrade-dialog .dialog-head{display:flex;flex-direction:row !important;align-items:flex-start;justify-content:space-between;gap:12px}
+#upgrade-dialog .dialog-head>div{flex:1;min-width:0}
+#upgrade-dialog .close-button{flex:0 0 44px;width:44px;min-width:44px;height:44px;padding:0 !important;display:grid;place-items:center;border-radius:12px !important}
+#upgrade-dialog{overflow:hidden}
+#upgrade-dialog[open]{display:flex;flex-direction:column}
+#upgrade-dialog .dialog-body{overflow-y:auto;min-height:0}
+.up-dialog-scroll{overflow-x:auto}
+@media(max-width:700px){
+  #upgrade-dialog{width:100% !important;max-width:none !important;max-height:92dvh;margin:auto 0 0 !important;border-radius:20px 20px 0 0 !important}
+  #upgrade-dialog .up-table{font-size:.82rem}
+  #upgrade-dialog .up-table th,#upgrade-dialog .up-table td{padding:8px 6px}
+  .up-summary{font-size:.8rem}
+  .up-summary th,.up-summary td{padding:7px 6px !important}
+  .up-summary th[scope="row"] img{width:22px;height:22px}
+}
+/* 画面下に固定される部品は、図鑑タブ以外では出さない */
+html[data-active-tab="shop"] .compare-tray,html[data-active-tab="upgrades"] .compare-tray,html[data-active-tab="boss"] .compare-tray{display:none !important}
+/* タブバーの帯の角を丸める */
+.tab-bar{border-radius:0 0 22px 22px}
+@media(max-width:560px){
+  .up-summary th:nth-child(3),.up-summary td:nth-child(3){display:none}
+  .up-summary td:nth-child(4){white-space:normal;line-height:1.35}
+  .up-summary th:nth-child(1),.up-summary td:nth-child(1){padding-right:2px !important}
+}
+
+/* ===== ボスイベント開催時間 ===== */
+.boss-time{margin:0 0 20px;padding:22px 24px;text-align:center;border:3px solid #ffd98a;border-radius:22px;background:linear-gradient(135deg,rgba(255,217,138,.2),rgba(180,92,255,.22)),rgba(8,13,30,.92);box-shadow:0 0 0 4px rgba(255,217,138,.15),0 14px 38px rgba(0,0,0,.4)}
+.boss-time-label{margin:0 0 6px;color:#ffd98a;font-size:1rem;font-weight:900;letter-spacing:.08em}
+.boss-time-main{margin:0;color:#fff;font-size:clamp(1.3rem,4.2vw,2.2rem);font-weight:900;line-height:1.5}
+.boss-time-main strong{color:#7af7ed;text-shadow:0 0 18px rgba(122,247,237,.55);white-space:nowrap}
+@media(max-width:560px){.boss-time{padding:16px 12px;border-radius:18px}.boss-time-main strong{display:block}}

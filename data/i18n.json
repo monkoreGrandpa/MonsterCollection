@@ -588,7 +588,12 @@
   "表を見る ▸": "View table ▸",
   "◀ 前のアップグレード": "◀ Previous",
   "次のアップグレード ▶": "Next ▶",
-  "スキルツリーの9種類のアップグレードについて、レベルごとの効果の変化と必要金額を表にまとめました。1〜9のカード（または上の表の名前）を押すと、詳細画面でLvごとの表が見られます。最大レベルまでの合計金額もわかります。": "Tables of the effect change and cost at each level for the 9 upgrades in the Skill Tree. Tap a card (1–9) or a name in the summary table to open the detail screen with the per-level table. The total cost to reach max level is shown too."
+  "スキルツリーの9種類のアップグレードについて、レベルごとの効果の変化と必要金額を表にまとめました。1〜9のカード（または上の表の名前）を押すと、詳細画面でLvごとの表が見られます。最大レベルまでの合計金額もわかります。": "Tables of the effect change and cost at each level for the 9 upgrades in the Skill Tree. Tap a card (1–9) or a name in the summary table to open the detail screen with the per-level table. The total cost to reach max level is shown too.",
+  "ボスイベントの開催時間": "Boss event schedule",
+  "⏰ ボスイベント開催時間": "⏰ Boss Event Times",
+  "0時、4時、18時、21時": "0:00, 4:00, 18:00 and 21:00",
+  "ボスイベント開催時間は": "Boss event times (Japan Time): ",
+  "です。": "."
  },
  "patterns": [
   [
