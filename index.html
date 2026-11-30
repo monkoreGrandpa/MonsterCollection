@@ -222,13 +222,13 @@
               <button type="button" class="tool-button primary-tool" id="apply-bulk-level">一括適用</button>
               <div class="preset-row" data-target="bulk-level-input"><button type="button" data-set="1">Lv1</button><button type="button" data-set="50">50</button><button type="button" data-set="100">100</button><button type="button" data-set="150">150</button></div>
               <button type="button" class="tool-button" id="reset-bulk-level">対象のLvを1に戻す</button>
-              <label for="bulk-dupe-input" class="bulk-dupe-label">表示中の対象（伝説・幻）に一括凸設定</label>
+              <label for="bulk-dupe-input" class="bulk-dupe-label">表示中の対象（伝説・幻・ボス）に一括凸設定</label>
               <input id="bulk-dupe-input" type="number" min="0" max="10" step="1" value="0" inputmode="numeric">
               <button type="button" class="input-clear" id="clear-bulk-dupe" aria-label="一括凸入力をクリア" title="入力をクリア">×</button>
               <button type="button" class="tool-button primary-tool" id="apply-bulk-dupe">一括適用</button>
               <div class="preset-row" data-target="bulk-dupe-input"><button type="button" data-set="0">0凸</button><button type="button" data-set="5">5凸</button><button type="button" data-set="10">10凸</button></div>
               <button type="button" class="tool-button" id="reset-bulk-dupe">対象の凸を0に戻す</button>
-              <small class="bulk-dupe-hint">凸設定は伝説・幻のみが対象（0〜10凸）</small>
+              <small class="bulk-dupe-hint">凸設定は伝説・幻・ボス（タイプ・ゼロ）が対象（0〜10凸）</small>
             </div>
             <div class="backup-tools"><button type="button" class="tool-button" id="backup-settings">設定をバックアップ</button><button type="button" class="tool-button" id="restore-settings">バックアップを復元</button><input type="file" id="settings-file" accept="application/json,.json" hidden></div>
             <span class="tool-hint">一括操作は検索・絞り込みに一致する全キャラが対象（ページ外も含む）。バックアップにはレベルとお気に入りを保存します。</span>
@@ -241,7 +241,7 @@
         <ul class="guide-list">
           <li><b>探す</b>：名前・「No.27」のような番号で検索。ボタンやプルダウンで絞り込み。「/」キーで検索欄に移動。</li>
           <li><b>見る</b>：カードを押すと詳細。詳細では左右スワイプ（PCは←→キー）で前後のモンスターへ。</li>
-          <li><b>育てる</b>：詳細でLv・凸を設定すると HP・攻撃力が計算されます。Lv倍率は1レベルごとに基準値の5%アップ（Lv1＝×1）、凸倍率は1凸ごとに5%アップ（伝説・幻のみ）。</li>
+          <li><b>育てる</b>：詳細でLv・凸を設定すると HP・攻撃力が計算されます。Lv倍率は1レベルごとに基準値の5%アップ（Lv1＝×1）、凸倍率は1凸ごとに5%アップ（伝説・幻・ボスのみ）。</li>
           <li><b>比べる</b>：カードの「＋比較」で最大3体を比較。いちばん高い値に「▲最高」が付きます。</li>
           <li><b>変異倍率</b>：ノーマル×1／シャイニー×2／漆黒×4／レインボー×8、幻は 通常×1／闇×1.2／覚醒×1.44（カードのバッジに表示）。</li>
           <li><b>数字の単位</b>：K＝千、M＝百万、B＝十億。表示はゲームと同じく小数第1位で切り捨てです。</li>
@@ -270,7 +270,7 @@
       <p>モンコレ（MONSTER COLLECTION）に登場する通常図鑑80体・伝説10体・幻15レコード・ボス1体の、HP・攻撃力・排出確率・固有能力をテキストでまとめた一覧です。伝説はニャロウィン・覚醒ニャロウィン・カボチャイルド・キョンシーナ・ヤマタノコロチ・アヤツリッチ・ミコン・ポンジャ・JK・キングニドラ、ボスはタイプ・ゼロを掲載しています。上の図鑑データ（カード表示）と同じ内容で、キャラ名での検索や文章としての確認にご利用ください。</p>
       <details class="static-dex-fold">
         <summary>📚 テキスト一覧を開く（ボス・伝説・幻・通常図鑑の全キャラ）</summary>
-        <p class="static-dex-note">数値はすべてLv1・0凸の値です。レベルは1上がるごとに基準値の5%アップ、凸は1凸ごとに5%アップ（伝説・幻のみ）。通常キャラは変異でHP・攻撃力が シャイニー×2／漆黒×4／レインボー×8、幻は 闇×1.2／覚醒×1.44 になります。数値が多少ずれている場合があります。</p>
+        <p class="static-dex-note">数値はすべてLv1・0凸の値です。レベルは1上がるごとに基準値の5%アップ、凸は1凸ごとに5%アップ（伝説・幻・ボスのみ）。通常キャラは変異でHP・攻撃力が シャイニー×2／漆黒×4／レインボー×8、幻は 闇×1.2／覚醒×1.44 になります。数値が多少ずれている場合があります。</p>
         <h3>ボス</h3>
         <div class="static-dex-scroll"><table><caption>ボスのHP・攻撃力・能力</caption><thead><tr><th scope="col">名前</th><th scope="col">入手方法</th><th scope="col">HP</th><th scope="col">攻撃力</th><th scope="col">固有能力</th></tr></thead><tbody><tr><td>タイプ・ゼロ</td><td>ボス戦で確率入手</td><td class="num">864M</td><td class="num">43.2M（能力発動時86.4M）</td><td class="eff">自身のHPが50%以下の間、攻撃力が2倍</td></tr></tbody></table></div>
         <h3>伝説キャラ（10体）</h3>

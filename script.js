@@ -375,6 +375,8 @@
     function getLevel(row){ const n=Number(monsterLevels[row.key] ?? 1); return Number.isFinite(n) ? Math.max(1,Math.min(150,Math.floor(n))) : 1; }
     function getDupes(row){ const n=Number(monsterDupes[row.key] ?? 0); return Number.isFinite(n) ? Math.max(0,Math.min(10,Math.floor(n))) : 0; }
     function duplicateMultiplier(dupes){ return 1 + 0.05 * dupes; }
+    // 凸を設定できるキャラ：伝説・幻・ボス（タイプ・ゼロ）
+    function hasDupe(r){ return !!r && (r.category === '伝説' || r.category === 'ボス' || String(r.category).indexOf('幻・') === 0); }
     function levelMultiplier(level){ return 1 + 0.05 * (level - 1); }
     function levelBase(row, field){
       const candidates = field === 'hp' ? [row.raw?.base_hp,row.raw?.hp,row.raw?.captured_hp] : [row.raw?.base_power,row.raw?.power,row.raw?.captured_power];
@@ -382,10 +384,10 @@
       return null;
     }
     function levelStat(row, field, level=getLevel(row)){ const base=levelBase(row,field); return base===null ? null : base*levelMultiplier(level); }
-    // 画面に表示される実際の値（レベル倍率 × 凸倍率[伝説・幻のみ]）。並び替えもこの値を基準にする
+    // 画面に表示される実際の値（レベル倍率 × 凸倍率[伝説・幻・ボスのみ]）。並び替えもこの値を基準にする
     function effectiveStat(row, field){
       const n = levelStat(row, field); if (n === null) return null;
-      const isLegendOrPhantom = row.category === '伝説' || String(row.category).indexOf('幻・') === 0;
+      const isLegendOrPhantom = hasDupe(row);
       return isLegendOrPhantom ? n * duplicateMultiplier(getDupes(row)) : n;
     }
     function levelStatText(row,field,level=getLevel(row)){ const n=levelStat(row,field,level); return n===null ? '未記録' : formatCompact(n); }
@@ -395,7 +397,7 @@
       const multiplier = window.ABILITY_POWER_MULTIPLIERS[row.name] ?? null;
       const base = levelBase(row, 'power');
       if (multiplier === null || base === null) return '';
-      const isLegendOrPhantom = row.category === '伝説' || String(row.category).indexOf('幻・') === 0;
+      const isLegendOrPhantom = hasDupe(row);
       const value = base * levelMultiplier(level) * (isLegendOrPhantom ? duplicateMultiplier(dupes) : 1) * multiplier;
       return '（能力発動時' + formatCompact(value) + '）';
     }
@@ -556,7 +558,7 @@ function render() {
         const imageHtml = image ? '<img src="' + image + '" alt="' + escapeHtml(row.name) + '" loading="lazy" decoding="async">' : '<div class="image-placeholder">画像未提供</div>';
         const favorite = favorites.has(row.key);
         const cardLevel = getLevel(row);
-        const cardIsLegendOrPhantom = row.category === '伝説' || String(row.category).indexOf('幻・') === 0;
+        const cardIsLegendOrPhantom = hasDupe(row);
         const cardDupes = cardIsLegendOrPhantom ? getDupes(row) : 0;
         const cardStatText = function(field){
           const base = levelBase(row, field);
@@ -626,7 +628,7 @@ function render() {
       const detailImage = getImageAsset(row.imageKey || row.key);
       elements.dialogArt.innerHTML = detailImage ? '<img src="' + detailImage + '" alt="' + escapeHtml(row.name) + '">' : '<div class="image-placeholder">画像未提供</div>';
       const currentLevel = getLevel(row);
-      const isLegendOrPhantom = row.category === '伝説' || row.category.indexOf('幻・') === 0;
+      const isLegendOrPhantom = hasDupe(row);
       const currentDupes = isLegendOrPhantom ? getDupes(row) : 0;
       const statText = function(field, level, dupes){
         const base = levelBase(row, field);
@@ -786,7 +788,7 @@ function render() {
     document.getElementById('compare-close').addEventListener('click',()=>document.getElementById('compare-dialog').close());
     document.getElementById('compare-open').addEventListener('click',()=>{
       const chosen=rows.filter(row=>compareSelection.has(row.key));if(chosen.length<2)return;
-      const comparisonStatText=(r,field)=>{const base=levelBase(r,field);if(base===null)return '未記録';const special=r.category==='伝説'||String(r.category).indexOf('幻・')===0;return formatCompact(base*levelMultiplier(getLevel(r))*(special?duplicateMultiplier(getDupes(r)):1));};
+      const comparisonStatText=(r,field)=>{const base=levelBase(r,field);if(base===null)return '未記録';const special=hasDupe(r);return formatCompact(base*levelMultiplier(getLevel(r))*(special?duplicateMultiplier(getDupes(r)):1));};
       const isMP=r=>r.name==='ミコン'||r.name==='ポンジャ';
       const abilityCompareText=r=>isMP(r)?formatCompact(10043392.504930966*levelMultiplier(getLevel(r))*duplicateMultiplier(getDupes(r))):'—';
       const metrics=[['カテゴリ',r=>r.category],['レアリティ・変異',r=>r.rarityVariant],['設定レベル・凸',r=>'Lv.'+getLevel(r)+' ／ '+getDupes(r)+'凸（Lv×'+trim(levelMultiplier(getLevel(r)))+'・凸×'+trim(duplicateMultiplier(getDupes(r)))+'）'],['レベル・凸適用HP',r=>comparisonStatText(r,'hp')],['レベル・凸適用攻撃力',r=>comparisonStatText(r,'power')+(isMP(r)?'（能力発動時 '+abilityCompareText(r)+'）':'')],['能力発動時攻撃力',r=>abilityCompareText(r)],['確率・出現率',r=>r.chance],['根拠状態',r=>statusView(r.status).label],['固有効果',r=>r.effect||'未記録']];
@@ -836,7 +838,7 @@ function render() {
       alert(changed.length+'体を Lv.1 に戻しました。');
     });
 
-    // 一括凸設定：現在の検索・絞り込みに一致する伝説・幻のみが対象
+    // 一括凸設定：現在の検索・絞り込みに一致する伝説・幻・ボスのみが対象
     const bulkDupeInput = document.getElementById('bulk-dupe-input');
     const bulkDupeClear = document.getElementById('clear-bulk-dupe');
     if (bulkDupeClear && bulkDupeInput) {
@@ -847,20 +849,20 @@ function render() {
       const input=document.getElementById('bulk-dupe-input');
       const raw=Number(input.value);
       if(!Number.isFinite(raw)||!Number.isInteger(raw)||raw<0||raw>10){alert('凸数は0〜10の整数で入力してください。');input.focus();return;}
-      const targets=filterRows().filter(row=>row.category==='伝説'||String(row.category).indexOf('幻・')===0);
-      if(!targets.length){alert('現在の検索・絞り込みに一致する伝説・幻の対象がいません。');return;}
-      if(!confirm('現在の検索・絞り込みに一致する伝説・幻 '+targets.length+'体を '+raw+'凸 に変更します。よろしいですか？'))return;
+      const targets=filterRows().filter(row=>hasDupe(row));
+      if(!targets.length){alert('現在の検索・絞り込みに一致する伝説・幻・ボスの対象がいません。');return;}
+      if(!confirm('現在の検索・絞り込みに一致する伝説・幻・ボス '+targets.length+'体を '+raw+'凸 に変更します。よろしいですか？'))return;
       targets.forEach(row=>{monsterDupes[row.key]=raw;});
       try { localStorage.setItem('monster-bestiary-dupes',JSON.stringify(monsterDupes)); } catch (_) {}
       render();
       alert(targets.length+'体を '+raw+'凸 に設定しました。');
     });
     document.getElementById('reset-bulk-dupe').addEventListener('click', function(){
-      const targets=filterRows().filter(row=>row.category==='伝説'||String(row.category).indexOf('幻・')===0);
-      if(!targets.length){alert('現在の検索・絞り込みに一致する伝説・幻の対象がいません。');return;}
+      const targets=filterRows().filter(row=>hasDupe(row));
+      if(!targets.length){alert('現在の検索・絞り込みに一致する伝説・幻・ボスの対象がいません。');return;}
       const changed=targets.filter(row=>getDupes(row)!==0);
       if(!changed.length){alert('対象はすべて0凸です。');return;}
-      if(!confirm('検索・絞り込みに一致する伝説・幻 '+changed.length+'体の凸を0に戻します。よろしいですか？'))return;
+      if(!confirm('検索・絞り込みに一致する伝説・幻・ボス '+changed.length+'体の凸を0に戻します。よろしいですか？'))return;
       changed.forEach(row=>{delete monsterDupes[row.key];});
       try { localStorage.setItem('monster-bestiary-dupes',JSON.stringify(monsterDupes)); } catch (_) {}
       render();
@@ -965,7 +967,7 @@ function render() {
     let levelTableOpen = true; try { levelTableOpen = localStorage.getItem('monster-bestiary-leveltable') !== 'closed'; } catch (_) {}
     function renderLevelTable(row) {
       const host = document.getElementById('level-table-host'); if (!host || !row) return;
-      const special = row.category === '伝説' || String(row.category).indexOf('幻・') === 0;
+      const special = hasDupe(row);
       const liveInt = (id, min, max, fallback) => { const el = document.getElementById(id); if (!el || el.value === '') return fallback; const n = Math.floor(Number(el.value)); return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback; };
       const dupes = special ? liveInt('monster-dupe-input', 0, 10, getDupes(row)) : 0; const dm = special ? duplicateMultiplier(dupes) : 1; const cur = liveInt('monster-level-input', 1, 150, getLevel(row));
       const hpBase = levelBase(row, 'hp'), pwBase = levelBase(row, 'power');
@@ -1031,9 +1033,9 @@ function render() {
     });
     document.getElementById('detail-fav').addEventListener('click', function () { setTimeout(function () { const k = currentDetailKey; if (k) showToast(favorites.has(k) ? '★ お気に入りに追加：' + nameOf(k) : '☆ お気に入りを解除：' + nameOf(k)); }, 0); });
     document.getElementById('detail-compare').addEventListener('click', function () { setTimeout(function () { const k = currentDetailKey; if (!k) return; if (compareSelection.has(k)) showToast('⚖ 比較に追加：' + nameOf(k) + '（' + compareSelection.size + '/3）'); else showToast('比較から外しました：' + nameOf(k)); }, 0); });
-    const isSpecial = r => r.category === '伝説' || String(r.category).indexOf('幻・') === 0;
+    const isSpecial = r => hasDupe(r);
     document.getElementById('apply-bulk-level').addEventListener('click', () => showToast('表示中の' + filterRows().length + '件をLv' + getLevelValue('bulk-level-input') + 'にしました'));
-    document.getElementById('apply-bulk-dupe').addEventListener('click', () => showToast('表示中の伝説・幻 ' + filterRows().filter(isSpecial).length + '件を' + getLevelValue('bulk-dupe-input') + '凸にしました'));
+    document.getElementById('apply-bulk-dupe').addEventListener('click', () => showToast('表示中の伝説・幻・ボス ' + filterRows().filter(isSpecial).length + '件を' + getLevelValue('bulk-dupe-input') + '凸にしました'));
     document.getElementById('reset-bulk-level').addEventListener('click', () => showToast('表示中の対象のLvを1に戻しました'));
     document.getElementById('reset-bulk-dupe').addEventListener('click', () => showToast('表示中の対象の凸を0に戻しました'));
     document.getElementById('export-csv').addEventListener('click', () => showToast('CSVを出力しました（' + filterRows().length + '件）'));
@@ -1093,7 +1095,7 @@ function render() {
     // 比較：HP・攻撃力が最も高い項目を強調
     document.getElementById('compare-open').addEventListener('click', function () {
       const chosen = rows.filter(r => compareSelection.has(r.key)); if (chosen.length < 2) return;
-      const val = (r, f) => { const b = levelBase(r, f); if (b === null) return -1; const sp = r.category === '伝説' || String(r.category).indexOf('幻・') === 0; return b * levelMultiplier(getLevel(r)) * (sp ? duplicateMultiplier(getDupes(r)) : 1); };
+      const val = (r, f) => { const b = levelBase(r, f); if (b === null) return -1; const sp = hasDupe(r); return b * levelMultiplier(getLevel(r)) * (sp ? duplicateMultiplier(getDupes(r)) : 1); };
       [['レベル・凸適用HP', 'hp'], ['レベル・凸適用攻撃力', 'power']].forEach(function (pair) {
         const vals = chosen.map(r => val(r, pair[1])); const max = Math.max.apply(null, vals); if (max <= 0) return;
         const best = vals.map((v, i) => v === max ? i : -1).filter(i => i >= 0); if (best.length === vals.length) return;
