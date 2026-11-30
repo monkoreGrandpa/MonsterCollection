@@ -80,21 +80,50 @@
         });
         let html = '<div class="up-scroll"><table class="up-table up-summary"><thead><tr><th>#</th><th>アップグレード</th><th>最大レベル</th><th>最大時の効果</th><th>合計金額（概算）</th></tr></thead><tbody>';
         ups.forEach(function (x, i) {
-          html += '<tr><td>' + (i + 1) + '</td><th scope="row"><a href="#up-' + esc(x.u.id) + '"><img src="' + esc(x.u.icon) + '" alt="" width="28" height="28" loading="lazy"> ' + esc(x.u.name) + '</a></th>'
+          html += '<tr><td>' + (i + 1) + '</td><th scope="row"><a href="#up-' + esc(x.u.id) + '" data-up-link="' + i + '"><img src="' + esc(x.u.icon) + '" alt="" width="28" height="28" loading="lazy"> ' + esc(x.u.name) + '</a></th>'
             + '<td>Lv.' + x.u.max_level + '</td><td>' + esc(x.u.stat_name) + ' ' + esc(x.u.max_effect) + '</td><td>' + esc(formatCost(x.total)) + '</td></tr>';
         });
         html += '</tbody></table></div>';
+        html += '<div class="up-grid">';
         ups.forEach(function (x, i) {
-          html += '<details class="up-card" id="up-' + esc(x.u.id) + '" open><summary><img src="' + esc(x.u.icon) + '" alt="" width="44" height="42" loading="lazy">'
-            + '<span class="up-title"><strong>' + (i + 1) + '. ' + esc(x.u.name) + '</strong><small>' + esc(x.u.description) + '</small></span>'
-            + '<span class="up-badge">' + esc(x.u.stat_name) + ' ' + esc(x.u.start) + ' → ' + esc(x.u.max_effect) + '</span></summary>'
-            + '<div class="up-scroll"><table class="up-table"><thead><tr><th>レベル</th><th>効果の変化</th><th>必要金額</th><th>累計（概算）</th></tr></thead><tbody>';
-          x.rows.forEach(function (r) {
-            html += '<tr><td>Lv.' + r.lv.level + '</td><td>' + esc(r.lv.from) + ' → ' + esc(r.lv.to) + '</td><td>' + esc(r.lv.cost) + '</td><td>' + esc(formatCost(r.cum)) + '</td></tr>';
-          });
-          html += '</tbody><tfoot><tr><td colspan="3">合計（概算）</td><td>' + esc(formatCost(x.total)) + '</td></tr></tfoot></table></div></details>';
+          html += '<button type="button" class="up-open" data-up="' + i + '"><img src="' + esc(x.u.icon) + '" alt="" width="48" height="46" loading="lazy">'
+            + '<span class="up-title"><strong>' + (i + 1) + '. ' + esc(x.u.name) + '</strong><small>' + esc(x.u.stat_name) + ' ' + esc(x.u.start) + ' → ' + esc(x.u.max_effect) + '</small></span>'
+            + '<span class="up-go">表を見る ▸</span></button>';
         });
+        html += '</div>';
         html += '<p class="up-units">金額の単位：' + esc(data.cost_unit_note) + '</p>';
+        const dlg = document.getElementById('upgrade-dialog');
+        let cur = 0;
+        function openDetail(i) {
+          if (!dlg) return;
+          cur = (i + ups.length) % ups.length;
+          const x = ups[cur];
+          document.getElementById('upgrade-dialog-badge').textContent = (cur + 1) + '番';
+          document.getElementById('upgrade-dialog-title').textContent = x.u.name;
+          document.getElementById('upgrade-dialog-desc').textContent = x.u.description;
+          let t = '<p class="up-badge">' + esc(x.u.stat_name) + ' ' + esc(x.u.start) + ' → ' + esc(x.u.max_effect) + '</p>'
+            + '<div class="up-scroll up-dialog-scroll"><table class="up-table"><thead><tr><th>レベル</th><th>効果の変化</th><th>必要金額</th><th>累計（概算）</th></tr></thead><tbody>';
+          x.rows.forEach(function (r) {
+            t += '<tr><td>Lv.' + r.lv.level + '</td><td>' + esc(r.lv.from) + ' → ' + esc(r.lv.to) + '</td><td>' + esc(r.lv.cost) + '</td><td>' + esc(formatCost(r.cum)) + '</td></tr>';
+          });
+          t += '</tbody><tfoot><tr><td colspan="3">合計（概算）</td><td>' + esc(formatCost(x.total)) + '</td></tr></tfoot></table></div>';
+          document.getElementById('upgrade-dialog-table').innerHTML = t;
+          document.getElementById('upgrade-pos').textContent = (cur + 1) + ' / ' + ups.length;
+          if (!dlg.open) dlg.showModal();
+          const body = dlg.querySelector('.dialog-body'); if (body) body.scrollTop = 0;
+        }
+        root.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-up]'); if (btn) { openDetail(Number(btn.dataset.up)); return; }
+          const link = e.target.closest('.up-summary a[data-up-link]'); if (link) { e.preventDefault(); openDetail(Number(link.dataset.upLink)); }
+        });
+        if (dlg && !dlg.dataset.bound) {
+          dlg.dataset.bound = '1';
+          document.getElementById('upgrade-dialog-close').addEventListener('click', function () { dlg.close(); });
+          dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+          document.getElementById('upgrade-prev').addEventListener('click', function () { dlg._go(-1); });
+          document.getElementById('upgrade-next').addEventListener('click', function () { dlg._go(1); });
+        }
+        if (dlg) dlg._go = function (d) { openDetail(cur + d); };
         root.innerHTML = html;
       }
       fetch('data/upgrades.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })

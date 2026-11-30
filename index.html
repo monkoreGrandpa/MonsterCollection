@@ -155,7 +155,7 @@
 
     <section class="upgrades" id="upgrades" data-tab="upgrades" aria-labelledby="upgrades-heading">
       <h2 id="upgrades-heading">アップグレード一覧（効果の変化と必要金額）</h2>
-      <p class="up-lead">スキルツリーの9種類のアップグレードについて、レベルごとの効果の変化と必要金額を表にまとめました。最大レベルまでの合計金額もわかります。</p>
+      <p class="up-lead">スキルツリーの9種類のアップグレードについて、レベルごとの効果の変化と必要金額を表にまとめました。1〜9のカード（または上の表の名前）を押すと、詳細画面でLvごとの表が見られます。最大レベルまでの合計金額もわかります。</p>
       <div id="upgrade-list" class="up-list" aria-live="polite"><p class="up-loading">読み込み中…</p></div>
       <p class="up-note">※ 画面に表示された金額をそのまま転記しています（現在の所持金は含みません）。累計・合計は、表示値を足した概算です。</p>
     </section>
@@ -282,6 +282,11 @@
   <footer class="shell">図鑑データはJSON、キャラクター画像はWebPで管理しています。<br>※ 数値が多少ずれている場合がありますがご了承ください。</footer>
   <button type="button" id="back-to-top" aria-label="ページ上部へ戻る">↑</button>
   <button type="button" id="jump-search" aria-label="検索欄へ移動">🔍</button>
+  <dialog id="upgrade-dialog" aria-labelledby="upgrade-dialog-title">
+    <div class="dialog-head"><div><span class="badge" id="upgrade-dialog-badge"></span><h2 id="upgrade-dialog-title"></h2><p class="up-dialog-desc" id="upgrade-dialog-desc"></p></div><button class="close-button" id="upgrade-dialog-close" type="button" aria-label="閉じる">×</button></div>
+    <div class="dialog-body"><div id="upgrade-dialog-table"></div>
+      <div class="up-dialog-nav"><button type="button" id="upgrade-prev">◀ 前のアップグレード</button><span id="upgrade-pos"></span><button type="button" id="upgrade-next">次のアップグレード ▶</button></div></div>
+  </dialog>
   <dialog id="lightbox" aria-label="画像の拡大表示"><img id="lightbox-img" alt=""><p>タップで閉じる</p></dialog>
   <aside class="compare-tray" id="compare-tray" aria-live="polite"><strong>⚖ 比較中</strong><span class="compare-names" id="compare-names">0 / 3体選択</span><button type="button" id="compare-open">比較する</button><button type="button" class="secondary" id="compare-clear">クリア</button></aside>
   <dialog id="compare-dialog"><div class="compare-head"><div><span class="eyebrow">MONSTER ANALYSIS</span><h2>モンスター比較</h2></div><button type="button" id="compare-close">閉じる ✕</button></div><div id="compare-content"></div></dialog>

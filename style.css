@@ -278,3 +278,22 @@ html[lang="en"] .site-subtitle{white-space:normal;letter-spacing:.06em;text-inde
 .shop-price{margin:auto 0 0;padding-top:12px}
 .shop-price strong{display:block;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:1.12rem;text-align:center}
 @media(max-width:560px){.shop-grid{grid-template-columns:1fr}.shop-subtabs button{flex:1}}
+
+/* ===== アップグレード：1〜9のカードと詳細画面 ===== */
+.up-card{display:none !important}
+.up-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:18px 0}
+.up-grid .up-open{display:flex !important;align-items:center;gap:12px;width:100%;min-height:76px;padding:12px 14px !important;border:2px solid rgba(160,190,255,.35) !important;border-radius:18px !important;background:linear-gradient(145deg,rgba(24,34,62,.95),rgba(12,18,36,.95)) !important;color:var(--text) !important;text-align:left;cursor:pointer}
+.up-grid .up-open:hover{border-color:#c69aff !important}
+.up-grid .up-open img{flex:0 0 auto;border-radius:10px;object-fit:cover}
+.up-grid .up-title{flex:1;min-width:0;display:flex;flex-direction:column}
+.up-grid .up-title strong{font-size:1rem;line-height:1.35}
+.up-grid .up-title small{color:var(--muted);font-size:.78rem}
+.up-go{flex:0 0 auto;color:var(--cyan);font-size:.8rem;font-weight:900;white-space:nowrap}
+#upgrade-dialog{width:min(760px,calc(100% - 24px))}
+.up-dialog-desc{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+#upgrade-dialog .up-badge{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:999px;background:rgba(61,232,222,.12);border:1px solid rgba(61,232,222,.4);color:var(--cyan);font-weight:800}
+.up-dialog-scroll{max-height:55vh;overflow:auto}
+.up-dialog-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.up-dialog-nav button{min-height:46px;padding:9px 14px !important;font-weight:800}
+.up-dialog-nav span{color:var(--muted);font-weight:800;white-space:nowrap}
+@media(max-width:560px){.up-grid{grid-template-columns:1fr}.up-dialog-nav button{flex:1;font-size:.8rem}.up-dialog-scroll{max-height:50dvh}}
