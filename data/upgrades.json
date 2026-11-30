@@ -1,0 +1,1184 @@
+{
+ "format": "monkore-upgrades-v1",
+ "source": "ゲーム内「スキルツリー」画面の表示を転記（現在の所持金は対象外）。左下のステータス欄はすべて最大レベル時の値。",
+ "currency": "コイン",
+ "cost_unit_note": "K=千、M=百万、B=10億、T=1兆、Qa=1,000兆、Qi=100京、Sx=10垓、Sp=1秭",
+ "upgrades": [
+  {
+   "id": "lucky-roll",
+   "name": "ラッキーロール",
+   "stat_name": "確定ロール短縮",
+   "description": "レア確定ロールまでに必要なロール回数を短縮。",
+   "icon": "images/upgrades/lucky-roll.webp",
+   "start": "-0%",
+   "max_level": 25,
+   "max_effect": "-25%",
+   "levels": [
+    {
+     "level": 1,
+     "from": "-0%",
+     "to": "-1%",
+     "cost": "3K"
+    },
+    {
+     "level": 2,
+     "from": "-1%",
+     "to": "-2%",
+     "cost": "9K"
+    },
+    {
+     "level": 3,
+     "from": "-2%",
+     "to": "-3%",
+     "cost": "27K"
+    },
+    {
+     "level": 4,
+     "from": "-3%",
+     "to": "-4%",
+     "cost": "81K"
+    },
+    {
+     "level": 5,
+     "from": "-4%",
+     "to": "-5%",
+     "cost": "688.5K"
+    },
+    {
+     "level": 6,
+     "from": "-5%",
+     "to": "-6%",
+     "cost": "5.9M"
+    },
+    {
+     "level": 7,
+     "from": "-6%",
+     "to": "-7%",
+     "cost": "49.8M"
+    },
+    {
+     "level": 8,
+     "from": "-7%",
+     "to": "-8%",
+     "cost": "422.9M"
+    },
+    {
+     "level": 9,
+     "from": "-8%",
+     "to": "-9%",
+     "cost": "3.6B"
+    },
+    {
+     "level": 10,
+     "from": "-9%",
+     "to": "-10%",
+     "cost": "30.6B"
+    },
+    {
+     "level": 11,
+     "from": "-10%",
+     "to": "-11%",
+     "cost": "259.7B"
+    },
+    {
+     "level": 12,
+     "from": "-11%",
+     "to": "-12%",
+     "cost": "2.3T"
+    },
+    {
+     "level": 13,
+     "from": "-12%",
+     "to": "-13%",
+     "cost": "18.8T"
+    },
+    {
+     "level": 14,
+     "from": "-13%",
+     "to": "-14%",
+     "cost": "159.5T"
+    },
+    {
+     "level": 15,
+     "from": "-14%",
+     "to": "-15%",
+     "cost": "1.4Qa"
+    },
+    {
+     "level": 16,
+     "from": "-15%",
+     "to": "-16%",
+     "cost": "11.6Qa"
+    },
+    {
+     "level": 17,
+     "from": "-16%",
+     "to": "-17%",
+     "cost": "98Qa"
+    },
+    {
+     "level": 18,
+     "from": "-17%",
+     "to": "-18%",
+     "cost": "832.5Qa"
+    },
+    {
+     "level": 19,
+     "from": "-18%",
+     "to": "-19%",
+     "cost": "7.1Qi"
+    },
+    {
+     "level": 20,
+     "from": "-19%",
+     "to": "-20%",
+     "cost": "60.2Qi"
+    },
+    {
+     "level": 21,
+     "from": "-20%",
+     "to": "-21%",
+     "cost": "511.3Qi"
+    },
+    {
+     "level": 22,
+     "from": "-21%",
+     "to": "-22%",
+     "cost": "4.4Sx"
+    },
+    {
+     "level": 23,
+     "from": "-22%",
+     "to": "-23%",
+     "cost": "37Sx"
+    },
+    {
+     "level": 24,
+     "from": "-23%",
+     "to": "-24%",
+     "cost": "314Sx"
+    },
+    {
+     "level": 25,
+     "from": "-24%",
+     "to": "-25%",
+     "cost": "2.7Sp"
+    }
+   ]
+  },
+  {
+   "id": "roll-speed",
+   "name": "ロール速度",
+   "stat_name": "ロール速度",
+   "description": "ロール速度アップ。",
+   "icon": "images/upgrades/roll-speed.webp",
+   "start": "x1",
+   "max_level": 20,
+   "max_effect": "x2.25",
+   "levels": [
+    {
+     "level": 1,
+     "from": "x1",
+     "to": "x1.05",
+     "cost": "800"
+    },
+    {
+     "level": 2,
+     "from": "x1.05",
+     "to": "x1.1",
+     "cost": "2.4K"
+    },
+    {
+     "level": 3,
+     "from": "x1.1",
+     "to": "x1.15",
+     "cost": "7.2K"
+    },
+    {
+     "level": 4,
+     "from": "x1.15",
+     "to": "x1.2",
+     "cost": "21.6K"
+    },
+    {
+     "level": 5,
+     "from": "x1.2",
+     "to": "x1.25",
+     "cost": "183.6K"
+    },
+    {
+     "level": 6,
+     "from": "x1.25",
+     "to": "x1.3",
+     "cost": "1.6M"
+    },
+    {
+     "level": 7,
+     "from": "x1.3",
+     "to": "x1.35",
+     "cost": "13.3M"
+    },
+    {
+     "level": 8,
+     "from": "x1.35",
+     "to": "x1.4",
+     "cost": "112.8M"
+    },
+    {
+     "level": 9,
+     "from": "x1.4",
+     "to": "x1.45",
+     "cost": "958.5M"
+    },
+    {
+     "level": 10,
+     "from": "x1.45",
+     "to": "x1.5",
+     "cost": "8.2B"
+    },
+    {
+     "level": 11,
+     "from": "x1.5",
+     "to": "x1.58",
+     "cost": "69.3B"
+    },
+    {
+     "level": 12,
+     "from": "x1.58",
+     "to": "x1.65",
+     "cost": "588.6B"
+    },
+    {
+     "level": 13,
+     "from": "x1.65",
+     "to": "x1.72",
+     "cost": "5.1T"
+    },
+    {
+     "level": 14,
+     "from": "x1.72",
+     "to": "x1.8",
+     "cost": "42.6T"
+    },
+    {
+     "level": 15,
+     "from": "x1.8",
+     "to": "x1.88",
+     "cost": "361.5T"
+    },
+    {
+     "level": 16,
+     "from": "x1.88",
+     "to": "x1.95",
+     "cost": "3.1Qa"
+    },
+    {
+     "level": 17,
+     "from": "x1.95",
+     "to": "x2.02",
+     "cost": "26.2Qa"
+    },
+    {
+     "level": 18,
+     "from": "x2.02",
+     "to": "x2.1",
+     "cost": "222Qa"
+    },
+    {
+     "level": 19,
+     "from": "x2.1",
+     "to": "x2.17",
+     "cost": "1.9Qi"
+    },
+    {
+     "level": 20,
+     "from": "x2.17",
+     "to": "x2.25",
+     "cost": "16.1Qi"
+    }
+   ]
+  },
+  {
+   "id": "gem",
+   "name": "ジェム倍率",
+   "stat_name": "ジェム倍率",
+   "description": "ジェム獲得量アップ。",
+   "icon": "images/upgrades/gem.webp",
+   "start": "x1",
+   "max_level": 25,
+   "max_effect": "x4.75",
+   "levels": [
+    {
+     "level": 1,
+     "from": "x1",
+     "to": "x1.15",
+     "cost": "1.5K"
+    },
+    {
+     "level": 2,
+     "from": "x1.15",
+     "to": "x1.3",
+     "cost": "4.5K"
+    },
+    {
+     "level": 3,
+     "from": "x1.3",
+     "to": "x1.45",
+     "cost": "13.5K"
+    },
+    {
+     "level": 4,
+     "from": "x1.45",
+     "to": "x1.6",
+     "cost": "40.5K"
+    },
+    {
+     "level": 5,
+     "from": "x1.6",
+     "to": "x1.75",
+     "cost": "344.3K"
+    },
+    {
+     "level": 6,
+     "from": "x1.75",
+     "to": "x1.9",
+     "cost": "3M"
+    },
+    {
+     "level": 7,
+     "from": "x1.9",
+     "to": "x2.05",
+     "cost": "24.9M"
+    },
+    {
+     "level": 8,
+     "from": "x2.05",
+     "to": "x2.2",
+     "cost": "211.5M"
+    },
+    {
+     "level": 9,
+     "from": "x2.2",
+     "to": "x2.35",
+     "cost": "1.8B"
+    },
+    {
+     "level": 10,
+     "from": "x2.35",
+     "to": "x2.5",
+     "cost": "15.3B"
+    },
+    {
+     "level": 11,
+     "from": "x2.5",
+     "to": "x2.65",
+     "cost": "129.9B"
+    },
+    {
+     "level": 12,
+     "from": "x2.65",
+     "to": "x2.8",
+     "cost": "1.2T"
+    },
+    {
+     "level": 13,
+     "from": "x2.8",
+     "to": "x2.95",
+     "cost": "9.4T"
+    },
+    {
+     "level": 14,
+     "from": "x2.95",
+     "to": "x3.1",
+     "cost": "79.8T"
+    },
+    {
+     "level": 15,
+     "from": "x3.1",
+     "to": "x3.25",
+     "cost": "677.8T"
+    },
+    {
+     "level": 16,
+     "from": "x3.25",
+     "to": "x3.4",
+     "cost": "5.8Qa"
+    },
+    {
+     "level": 17,
+     "from": "x3.4",
+     "to": "x3.55",
+     "cost": "49Qa"
+    },
+    {
+     "level": 18,
+     "from": "x3.55",
+     "to": "x3.7",
+     "cost": "416.3Qa"
+    },
+    {
+     "level": 19,
+     "from": "x3.7",
+     "to": "x3.85",
+     "cost": "3.6Qi"
+    },
+    {
+     "level": 20,
+     "from": "x3.85",
+     "to": "x4",
+     "cost": "30.1Qi"
+    },
+    {
+     "level": 21,
+     "from": "x4",
+     "to": "x4.15",
+     "cost": "255.7Qi"
+    },
+    {
+     "level": 22,
+     "from": "x4.15",
+     "to": "x4.3",
+     "cost": "2.2Sx"
+    },
+    {
+     "level": 23,
+     "from": "x4.3",
+     "to": "x4.45",
+     "cost": "18.5Sx"
+    },
+    {
+     "level": 24,
+     "from": "x4.45",
+     "to": "x4.6",
+     "cost": "157Sx"
+    },
+    {
+     "level": 25,
+     "from": "x4.6",
+     "to": "x4.75",
+     "cost": "1.4Sp"
+    }
+   ]
+  },
+  {
+   "id": "coin",
+   "name": "コイン倍率",
+   "stat_name": "コイン倍率",
+   "description": "コイン獲得量アップ。",
+   "icon": "images/upgrades/coin.webp",
+   "start": "x1",
+   "max_level": 25,
+   "max_effect": "x4.75",
+   "levels": [
+    {
+     "level": 1,
+     "from": "x1",
+     "to": "x1.15",
+     "cost": "1.2K"
+    },
+    {
+     "level": 2,
+     "from": "x1.15",
+     "to": "x1.3",
+     "cost": "3.6K"
+    },
+    {
+     "level": 3,
+     "from": "x1.3",
+     "to": "x1.45",
+     "cost": "10.8K"
+    },
+    {
+     "level": 4,
+     "from": "x1.45",
+     "to": "x1.6",
+     "cost": "32.4K"
+    },
+    {
+     "level": 5,
+     "from": "x1.6",
+     "to": "x1.75",
+     "cost": "275.4K"
+    },
+    {
+     "level": 6,
+     "from": "x1.75",
+     "to": "x1.9",
+     "cost": "2.4M"
+    },
+    {
+     "level": 7,
+     "from": "x1.9",
+     "to": "x2.05",
+     "cost": "19.9M"
+    },
+    {
+     "level": 8,
+     "from": "x2.05",
+     "to": "x2.2",
+     "cost": "169.2M"
+    },
+    {
+     "level": 9,
+     "from": "x2.2",
+     "to": "x2.35",
+     "cost": "1.5B"
+    },
+    {
+     "level": 10,
+     "from": "x2.35",
+     "to": "x2.5",
+     "cost": "12.3B"
+    },
+    {
+     "level": 11,
+     "from": "x2.5",
+     "to": "x2.65",
+     "cost": "103.9B"
+    },
+    {
+     "level": 12,
+     "from": "x2.65",
+     "to": "x2.8",
+     "cost": "882.9B"
+    },
+    {
+     "level": 13,
+     "from": "x2.8",
+     "to": "x2.95",
+     "cost": "7.6T"
+    },
+    {
+     "level": 14,
+     "from": "x2.95",
+     "to": "x3.1",
+     "cost": "63.8T"
+    },
+    {
+     "level": 15,
+     "from": "x3.1",
+     "to": "x3.25",
+     "cost": "542.2T"
+    },
+    {
+     "level": 16,
+     "from": "x3.25",
+     "to": "x3.4",
+     "cost": "4.7Qa"
+    },
+    {
+     "level": 17,
+     "from": "x3.4",
+     "to": "x3.55",
+     "cost": "39.2Qa"
+    },
+    {
+     "level": 18,
+     "from": "x3.55",
+     "to": "x3.7",
+     "cost": "333Qa"
+    },
+    {
+     "level": 19,
+     "from": "x3.7",
+     "to": "x3.85",
+     "cost": "2.9Qi"
+    },
+    {
+     "level": 20,
+     "from": "x3.85",
+     "to": "x4",
+     "cost": "24.1Qi"
+    },
+    {
+     "level": 21,
+     "from": "x4",
+     "to": "x4.15",
+     "cost": "204.5Qi"
+    },
+    {
+     "level": 22,
+     "from": "x4.15",
+     "to": "x4.3",
+     "cost": "1.8Sx"
+    },
+    {
+     "level": 23,
+     "from": "x4.3",
+     "to": "x4.45",
+     "cost": "14.8Sx"
+    },
+    {
+     "level": 24,
+     "from": "x4.45",
+     "to": "x4.6",
+     "cost": "125.6Sx"
+    },
+    {
+     "level": 25,
+     "from": "x4.6",
+     "to": "x4.75",
+     "cost": "1.1Sp"
+    }
+   ]
+  },
+  {
+   "id": "rare-feed",
+   "name": "レアエサ確率",
+   "stat_name": "レアエサ確率",
+   "description": "10倍のXPを持つレアフードの出現率アップ。",
+   "icon": "images/upgrades/rare-feed.webp",
+   "start": "0%",
+   "max_level": 25,
+   "max_effect": "25%",
+   "levels": [
+    {
+     "level": 1,
+     "from": "0%",
+     "to": "1%",
+     "cost": "600"
+    },
+    {
+     "level": 2,
+     "from": "1%",
+     "to": "2%",
+     "cost": "1.8K"
+    },
+    {
+     "level": 3,
+     "from": "2%",
+     "to": "3%",
+     "cost": "5.4K"
+    },
+    {
+     "level": 4,
+     "from": "3%",
+     "to": "4%",
+     "cost": "16.2K"
+    },
+    {
+     "level": 5,
+     "from": "4%",
+     "to": "5%",
+     "cost": "137.7K"
+    },
+    {
+     "level": 6,
+     "from": "5%",
+     "to": "6%",
+     "cost": "1.2M"
+    },
+    {
+     "level": 7,
+     "from": "6%",
+     "to": "7%",
+     "cost": "10M"
+    },
+    {
+     "level": 8,
+     "from": "7%",
+     "to": "8%",
+     "cost": "84.6M"
+    },
+    {
+     "level": 9,
+     "from": "8%",
+     "to": "9%",
+     "cost": "718.9M"
+    },
+    {
+     "level": 10,
+     "from": "9%",
+     "to": "10%",
+     "cost": "6.2B"
+    },
+    {
+     "level": 11,
+     "from": "10%",
+     "to": "11%",
+     "cost": "52B"
+    },
+    {
+     "level": 12,
+     "from": "11%",
+     "to": "12%",
+     "cost": "441.5B"
+    },
+    {
+     "level": 13,
+     "from": "12%",
+     "to": "13%",
+     "cost": "3.8T"
+    },
+    {
+     "level": 14,
+     "from": "13%",
+     "to": "14%",
+     "cost": "31.9T"
+    },
+    {
+     "level": 15,
+     "from": "14%",
+     "to": "15%",
+     "cost": "271.1T"
+    },
+    {
+     "level": 16,
+     "from": "15%",
+     "to": "16%",
+     "cost": "2.4Qa"
+    },
+    {
+     "level": 17,
+     "from": "16%",
+     "to": "17%",
+     "cost": "19.6Qa"
+    },
+    {
+     "level": 18,
+     "from": "17%",
+     "to": "18%",
+     "cost": "166.5Qa"
+    },
+    {
+     "level": 19,
+     "from": "18%",
+     "to": "19%",
+     "cost": "1.5Qi"
+    },
+    {
+     "level": 20,
+     "from": "19%",
+     "to": "20%",
+     "cost": "12.1Qi"
+    },
+    {
+     "level": 21,
+     "from": "20%",
+     "to": "21%",
+     "cost": "102.3Qi"
+    },
+    {
+     "level": 22,
+     "from": "21%",
+     "to": "22%",
+     "cost": "869.1Qi"
+    },
+    {
+     "level": 23,
+     "from": "22%",
+     "to": "23%",
+     "cost": "7.4Sx"
+    },
+    {
+     "level": 24,
+     "from": "23%",
+     "to": "24%",
+     "cost": "62.8Sx"
+    },
+    {
+     "level": 25,
+     "from": "24%",
+     "to": "25%",
+     "cost": "533.8Sx"
+    }
+   ]
+  },
+  {
+   "id": "luck",
+   "name": "幸運倍率",
+   "stat_name": "幸運倍率",
+   "description": "ラック倍率アップ。",
+   "icon": "images/upgrades/luck.webp",
+   "start": "x1",
+   "max_level": 25,
+   "max_effect": "x6",
+   "levels": [
+    {
+     "level": 1,
+     "from": "x1",
+     "to": "x1.2",
+     "cost": "2.5K"
+    },
+    {
+     "level": 2,
+     "from": "x1.2",
+     "to": "x1.4",
+     "cost": "7.5K"
+    },
+    {
+     "level": 3,
+     "from": "x1.4",
+     "to": "x1.6",
+     "cost": "22.5K"
+    },
+    {
+     "level": 4,
+     "from": "x1.6",
+     "to": "x1.8",
+     "cost": "67.5K"
+    },
+    {
+     "level": 5,
+     "from": "x1.8",
+     "to": "x2",
+     "cost": "573.8K"
+    },
+    {
+     "level": 6,
+     "from": "x2",
+     "to": "x2.2",
+     "cost": "4.9M"
+    },
+    {
+     "level": 7,
+     "from": "x2.2",
+     "to": "x2.4",
+     "cost": "41.5M"
+    },
+    {
+     "level": 8,
+     "from": "x2.4",
+     "to": "x2.6",
+     "cost": "352.4M"
+    },
+    {
+     "level": 9,
+     "from": "x2.6",
+     "to": "x2.8",
+     "cost": "3B"
+    },
+    {
+     "level": 10,
+     "from": "x2.8",
+     "to": "x3",
+     "cost": "25.5B"
+    },
+    {
+     "level": 11,
+     "from": "x3",
+     "to": "x3.2",
+     "cost": "216.4B"
+    },
+    {
+     "level": 12,
+     "from": "x3.2",
+     "to": "x3.4",
+     "cost": "1.9T"
+    },
+    {
+     "level": 13,
+     "from": "x3.4",
+     "to": "x3.6",
+     "cost": "15.7T"
+    },
+    {
+     "level": 14,
+     "from": "x3.6",
+     "to": "x3.8",
+     "cost": "132.9T"
+    },
+    {
+     "level": 15,
+     "from": "x3.8",
+     "to": "x4",
+     "cost": "1.2Qa"
+    },
+    {
+     "level": 16,
+     "from": "x4",
+     "to": "x4.2",
+     "cost": "9.7Qa"
+    },
+    {
+     "level": 17,
+     "from": "x4.2",
+     "to": "x4.4",
+     "cost": "81.7Qa"
+    },
+    {
+     "level": 18,
+     "from": "x4.4",
+     "to": "x4.6",
+     "cost": "693.7Qa"
+    },
+    {
+     "level": 19,
+     "from": "x4.6",
+     "to": "x4.8",
+     "cost": "5.9Qi"
+    },
+    {
+     "level": 20,
+     "from": "x4.8",
+     "to": "x5",
+     "cost": "50.2Qi"
+    },
+    {
+     "level": 21,
+     "from": "x5",
+     "to": "x5.2",
+     "cost": "426.1Qi"
+    },
+    {
+     "level": 22,
+     "from": "x5.2",
+     "to": "x5.4",
+     "cost": "3.7Sx"
+    },
+    {
+     "level": 23,
+     "from": "x5.4",
+     "to": "x5.6",
+     "cost": "30.8Sx"
+    },
+    {
+     "level": 24,
+     "from": "x5.6",
+     "to": "x5.8",
+     "cost": "261.7Sx"
+    },
+    {
+     "level": 25,
+     "from": "x5.8",
+     "to": "x6",
+     "cost": "2.3Sp"
+    }
+   ]
+  },
+  {
+   "id": "bonus",
+   "name": "ボーナス確率",
+   "stat_name": "ボーナス確率",
+   "description": "ボーナスシンボル率アップ。",
+   "icon": "images/upgrades/bonus.webp",
+   "start": "12%",
+   "max_level": 25,
+   "max_effect": "15.75%",
+   "levels": [
+    {
+     "level": 1,
+     "from": "12%",
+     "to": "12.15%",
+     "cost": "700"
+    },
+    {
+     "level": 2,
+     "from": "12.15%",
+     "to": "12.3%",
+     "cost": "2.1K"
+    },
+    {
+     "level": 3,
+     "from": "12.3%",
+     "to": "12.45%",
+     "cost": "6.3K"
+    },
+    {
+     "level": 4,
+     "from": "12.45%",
+     "to": "12.6%",
+     "cost": "18.9K"
+    },
+    {
+     "level": 5,
+     "from": "12.6%",
+     "to": "12.75%",
+     "cost": "160.7K"
+    },
+    {
+     "level": 6,
+     "from": "12.75%",
+     "to": "12.9%",
+     "cost": "1.4M"
+    },
+    {
+     "level": 7,
+     "from": "12.9%",
+     "to": "13.05%",
+     "cost": "11.7M"
+    },
+    {
+     "level": 8,
+     "from": "13.05%",
+     "to": "13.2%",
+     "cost": "98.7M"
+    },
+    {
+     "level": 9,
+     "from": "13.2%",
+     "to": "13.35%",
+     "cost": "838.7M"
+    },
+    {
+     "level": 10,
+     "from": "13.35%",
+     "to": "13.5%",
+     "cost": "7.2B"
+    },
+    {
+     "level": 11,
+     "from": "13.5%",
+     "to": "13.65%",
+     "cost": "60.6B"
+    },
+    {
+     "level": 12,
+     "from": "13.65%",
+     "to": "13.8%",
+     "cost": "515.1B"
+    },
+    {
+     "level": 13,
+     "from": "13.8%",
+     "to": "13.95%",
+     "cost": "4.4T"
+    },
+    {
+     "level": 14,
+     "from": "13.95%",
+     "to": "14.1%",
+     "cost": "37.3T"
+    },
+    {
+     "level": 15,
+     "from": "14.1%",
+     "to": "14.25%",
+     "cost": "316.3T"
+    },
+    {
+     "level": 16,
+     "from": "14.25%",
+     "to": "14.4%",
+     "cost": "2.7Qa"
+    },
+    {
+     "level": 17,
+     "from": "14.4%",
+     "to": "14.55%",
+     "cost": "22.9Qa"
+    },
+    {
+     "level": 18,
+     "from": "14.55%",
+     "to": "14.7%",
+     "cost": "194.3Qa"
+    },
+    {
+     "level": 19,
+     "from": "14.7%",
+     "to": "14.85%",
+     "cost": "1.7Qi"
+    },
+    {
+     "level": 20,
+     "from": "14.85%",
+     "to": "15%",
+     "cost": "14.1Qi"
+    },
+    {
+     "level": 21,
+     "from": "15%",
+     "to": "15.15%",
+     "cost": "119.3Qi"
+    },
+    {
+     "level": 22,
+     "from": "15.15%",
+     "to": "15.3%",
+     "cost": "1.1Sx"
+    },
+    {
+     "level": 23,
+     "from": "15.3%",
+     "to": "15.45%",
+     "cost": "8.7Sx"
+    },
+    {
+     "level": 24,
+     "from": "15.45%",
+     "to": "15.6%",
+     "cost": "73.3Sx"
+    },
+    {
+     "level": 25,
+     "from": "15.6%",
+     "to": "15.75%",
+     "cost": "622.7Sx"
+    }
+   ]
+  },
+  {
+   "id": "enemy-count",
+   "name": "敵の出現数",
+   "stat_name": "敵の出現数",
+   "description": "敵の同時出現数＋1。",
+   "icon": "images/upgrades/enemy-count.webp",
+   "start": "3",
+   "max_level": 4,
+   "max_effect": "7",
+   "levels": [
+    {
+     "level": 1,
+     "from": "3",
+     "to": "4",
+     "cost": "2K"
+    },
+    {
+     "level": 2,
+     "from": "4",
+     "to": "5",
+     "cost": "150K"
+    },
+    {
+     "level": 3,
+     "from": "5",
+     "to": "6",
+     "cost": "2B"
+    },
+    {
+     "level": 4,
+     "from": "6",
+     "to": "7",
+     "cost": "500B"
+    }
+   ]
+  },
+  {
+   "id": "summon-slots",
+   "name": "召喚枠数",
+   "stat_name": "召喚枠数",
+   "description": "キャラ召喚上限＋1。",
+   "icon": "images/upgrades/summon-slots.webp",
+   "start": "3",
+   "max_level": 4,
+   "max_effect": "7",
+   "levels": [
+    {
+     "level": 1,
+     "from": "3",
+     "to": "4",
+     "cost": "2K"
+    },
+    {
+     "level": 2,
+     "from": "4",
+     "to": "5",
+     "cost": "150K"
+    },
+    {
+     "level": 3,
+     "from": "5",
+     "to": "6",
+     "cost": "2B"
+    },
+    {
+     "level": 4,
+     "from": "6",
+     "to": "7",
+     "cost": "500B"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "currency": {
+  "name": "ブイバックス",
+  "note": "ブイバックス（V-Bucks）はフォートナイトの通貨です。画面では「○○v」と表示されています。"
+ },
+ "groups": [
+  {
+   "id": "recommend",
+   "name": "オススメ",
+   "items": [
+    {
+     "id": "raid-ticket",
+     "name": "レイドボス挑戦チケット",
+     "desc": "レイドボスに1回挑戦できるチケット。",
+     "price": 500,
+     "kind": "consumable",
+     "icon": "🎫",
+     "accent": "#b45cff"
+    },
+    {
+     "id": "coin-x2",
+     "name": "コイン収入2倍パス",
+     "desc": "獲得コインが永久に2倍。",
+     "price": 250,
+     "kind": "permanent",
+     "icon": "🪙",
+     "accent": "#f0b429"
+    },
+    {
+     "id": "bait-auto",
+     "name": "エサ自動回収パス",
+     "desc": "落ちたエサを永久に自動回収。",
+     "price": 100,
+     "kind": "permanent",
+     "icon": "🧲",
+     "accent": "#35d3f0"
+    },
+    {
+     "id": "bait-drop-x2",
+     "name": "エサドロップ2倍パス",
+     "desc": "エサのドロップ率が永久に2倍。",
+     "price": 400,
+     "kind": "permanent",
+     "icon": "🍩",
+     "accent": "#ff7a3d"
+    },
+    {
+     "id": "pumpkin-5",
+     "name": "カボチャイルド5体パック",
+     "desc": "伝説モンスター「カボチャイルド」を5体獲得できます。",
+     "price": 500,
+     "kind": "pack",
+     "icon": "🎃",
+     "accent": "#3fc055",
+     "per": {
+      "count": 5,
+      "unit": "体"
+     }
+    },
+    {
+     "id": "pumpkin-10",
+     "name": "カボチャイルド10体パック",
+     "desc": "伝説モンスター「カボチャイルド」を10体獲得できます。",
+     "price": 900,
+     "kind": "pack",
+     "icon": "🎃",
+     "accent": "#ff5a5a",
+     "per": {
+      "count": 10,
+      "unit": "体"
+     }
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "name": "その他",
+   "items": [
+    {
+     "id": "speed-x2",
+     "name": "移動速度2倍パス",
+     "desc": "移動速度が永久に2倍。",
+     "price": 200,
+     "kind": "permanent",
+     "icon": "👟",
+     "accent": "#35d3f0"
+    },
+    {
+     "id": "premium-bait",
+     "name": "プレミアムエサパック",
+     "desc": "クッキー・バナナ・ブドウを各10個。",
+     "price": 150,
+     "kind": "pack",
+     "icon": "🍪",
+     "accent": "#b45cff"
+    },
+    {
+     "id": "return-x2",
+     "name": "おかえり報酬2倍パス",
+     "desc": "おかえり報酬のコイン・ジェムが永久に2倍。",
+     "price": 200,
+     "kind": "permanent",
+     "icon": "💎",
+     "accent": "#3fc055"
+    },
+    {
+     "id": "coinpack-10",
+     "name": "コインパック（10分）",
+     "desc": "現在のコイン収入10分ぶんを獲得。",
+     "price": 150,
+     "kind": "pack",
+     "icon": "💰",
+     "accent": "#9b6dff",
+     "per": {
+      "count": 10,
+      "unit": "分"
+     }
+    },
+    {
+     "id": "coinpack-30",
+     "name": "コインパック（30分）",
+     "desc": "現在のコイン収入30分ぶんを獲得。",
+     "price": 300,
+     "kind": "pack",
+     "icon": "💰",
+     "accent": "#9b6dff",
+     "per": {
+      "count": 30,
+      "unit": "分"
+     }
+    },
+    {
+     "id": "coinpack-90",
+     "name": "コインパック（90分）",
+     "desc": "現在のコイン収入90分ぶんを獲得。",
+     "price": 500,
+     "kind": "pack",
+     "icon": "💰",
+     "accent": "#9b6dff",
+     "per": {
+      "count": 90,
+      "unit": "分"
+     }
+    }
+   ]
+  }
+ ],
+ "kinds": {
+  "permanent": "永久パス",
+  "consumable": "消費アイテム",
+  "pack": "パック"
+ }
+}
