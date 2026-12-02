@@ -376,3 +376,34 @@ html[data-active-tab="shop"] .compare-tray,html[data-active-tab="upgrades"] .com
 #compare-tray.compare-tray>strong,#compare-tray.compare-tray .compare-names{margin:0;line-height:1.35}
 #compare-tray.compare-tray button{display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
 @media(max-width:700px){#compare-tray.compare-tray{padding:10px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important}}
+
+/* ===== ボタンの文字が縦に折れる崩れの修正 ===== */
+.view-switch{flex:0 0 auto}
+.view-switch button,.tool-button,.quick-chip,.tab-btn,.shop-subtabs button,.up-dialog-nav button{white-space:nowrap !important;word-break:keep-all}
+.tool-button{min-width:max-content}
+.card-compare,.card-favorite{white-space:nowrap !important}
+.tab-bar .tab-btn{white-space:normal !important;word-break:keep-all;overflow-wrap:anywhere}
+.up-dialog-nav button{white-space:normal !important;word-break:keep-all}
+/* ショップの並べ替え */
+.shop-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:6px 0 18px}
+.shop-toolbar .shop-subtabs{margin:0}
+.shop-sort{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:800}
+.shop-sort select{min-height:44px;padding:8px 12px;border:2px solid rgba(160,190,255,.3);border-radius:12px;background:rgba(8,13,30,.9);color:var(--text);font:inherit;font-weight:800}
+
+/* ===== アップグレードの必要金額計算 ===== */
+.up-calc{margin:0 0 14px;padding:14px;border:1px solid rgba(61,232,222,.4);border-radius:16px;background:rgba(61,232,222,.07)}
+.up-calc-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.up-calc label{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--muted)}
+.up-calc select{min-height:44px;padding:8px 12px;border:2px solid rgba(160,190,255,.35);border-radius:12px;background:rgba(8,13,30,.95);color:var(--text);font:inherit;font-weight:800}
+.up-calc-result{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin:12px 0 0;font-weight:800}
+.up-calc-result strong{color:var(--gold);font-size:1.5rem}
+/* ===== ショップの「買う予定」チェック ===== */
+.shop-pick{margin-top:10px;min-height:44px;width:100%;padding:8px 12px !important;border:2px solid rgba(160,190,255,.35) !important;border-radius:12px !important;background:rgba(255,255,255,.06) !important;color:#dbe5f8 !important;font-weight:800;white-space:nowrap}
+.shop-pick[aria-pressed="true"]{color:#04121a !important;background:linear-gradient(135deg,#7af7ed,#ffd98a) !important;border-color:#fff !important}
+.shop-card.picked{box-shadow:0 0 0 3px rgba(122,247,237,.55)}
+.shop-picks{border-color:rgba(255,217,138,.55) !important}
+.shop-pick-clear{margin-top:8px;min-height:40px;padding:6px 14px !important;border:2px solid rgba(160,190,255,.35) !important;border-radius:999px !important;background:rgba(255,255,255,.06) !important;color:#dbe5f8 !important;font-weight:800}
+.up-calc-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px}
+.up-calc label{flex-direction:column;align-items:stretch;gap:4px;white-space:nowrap;font-size:.85rem}
+.up-calc select{width:100%}
+.up-calc-row>span{padding-bottom:12px;color:var(--muted)}

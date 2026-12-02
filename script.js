@@ -23,6 +23,7 @@
         });
         panels.forEach(function (panel) { panel.classList.toggle('tab-hidden', panel.dataset.tab !== name); });
         document.documentElement.dataset.activeTab = name;
+        try { localStorage.setItem('monster-bestiary-tab', name); } catch (_) {}
       }
       function setHash(name) {
         // 詳細画面のリンク（#m=...）には触らない
@@ -49,6 +50,11 @@
       window.addEventListener('hashchange', function () { applyHash(true); });
       select('chars');
       applyHash(true);
+      // 開き直したときは、前回見ていたタブから始める（URLに #xxx が付いているときはそちらを優先）
+      if (!location.hash) {
+        let saved = null; try { saved = localStorage.getItem('monster-bestiary-tab'); } catch (_) {}
+        if (saved && saved !== 'chars' && tabs.some(function (t) { return t.dataset.tabTarget === saved; })) select(saved);
+      }
     })();
 
 
@@ -107,7 +113,27 @@
             t += '<tr><td>Lv.' + r.lv.level + '</td><td>' + esc(r.lv.from) + ' → ' + esc(r.lv.to) + '</td><td>' + esc(r.lv.cost) + '</td><td>' + esc(formatCost(r.cum)) + '</td></tr>';
           });
           t += '</tbody><tfoot><tr><td colspan="3">合計（概算）</td><td>' + esc(formatCost(x.total)) + '</td></tr></tfoot></table></div>';
+          // 「いまのLv → 目標Lv」の必要金額を計算する（いまのLvは覚えておく）
+          const maxLv = x.rows.length;
+          let saved = {}; try { saved = JSON.parse(localStorage.getItem('monster-bestiary-upcalc') || '{}'); } catch (_) {}
+          const from0 = Math.min(Math.max(parseInt(saved[x.u.id], 10) || 0, 0), maxLv - 1);
+          const opts = function (start, end, sel) { let o = ''; for (let l = start; l <= end; l++) o += '<option value="' + l + '"' + (l === sel ? ' selected' : '') + '>Lv.' + l + '</option>'; return o; };
+          t = '<div class="up-calc"><div class="up-calc-row"><label>いまのレベル <select id="up-from">' + opts(0, maxLv - 1, from0) + '</select></label><span aria-hidden="true">→</span><label>目標レベル <select id="up-to">' + opts(1, maxLv, maxLv) + '</select></label></div><p class="up-calc-result" id="up-calc-result"></p></div>' + t;
           document.getElementById('upgrade-dialog-table').innerHTML = t;
+          const selFrom = document.getElementById('up-from'), selTo = document.getElementById('up-to'), out = document.getElementById('up-calc-result');
+          const cumAt = function (l) { return l <= 0 ? 0 : x.rows[l - 1].cum; };
+          const calc = function () {
+            const f = Number(selFrom.value), to = Number(selTo.value);
+            if (to <= f) { out.innerHTML = '<span>目標レベルは、いまのレベルより上にしてください</span>'; return; }
+            out.innerHTML = '<span>Lv.' + f + ' → Lv.' + to + ' の合計金額（概算）</span><strong>' + esc(formatCost(cumAt(to) - cumAt(f))) + '</strong>';
+          };
+          selFrom.addEventListener('change', function () {
+            try { const o = JSON.parse(localStorage.getItem('monster-bestiary-upcalc') || '{}'); o[x.u.id] = Number(selFrom.value); localStorage.setItem('monster-bestiary-upcalc', JSON.stringify(o)); } catch (_) {}
+            if (Number(selTo.value) <= Number(selFrom.value)) selTo.value = String(Math.min(maxLv, Number(selFrom.value) + 1));
+            calc();
+          });
+          selTo.addEventListener('change', calc);
+          calc();
           document.getElementById('upgrade-pos').textContent = (cur + 1) + ' / ' + ups.length;
           if (!dlg.open) dlg.showModal();
           const body = dlg.querySelector('.dialog-body'); if (body) body.scrollTop = 0;
@@ -124,6 +150,14 @@
           document.getElementById('upgrade-next').addEventListener('click', function () { dlg._go(1); });
         }
         if (dlg) dlg._go = function (d) { openDetail(cur + d); };
+        if (dlg && !dlg.dataset.keys) {
+          dlg.dataset.keys = '1';
+          dlg.addEventListener('keydown', function (e) {
+            if (!dlg.open || e.target.closest('input,textarea,select')) return;
+            if (e.key === 'ArrowLeft') { e.preventDefault(); dlg._go(-1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); dlg._go(1); }
+          });
+        }
         root.innerHTML = html;
       }
       fetch('data/upgrades.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
@@ -140,23 +174,30 @@
       const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
       const vb = function (n) { return Number(n).toLocaleString('en-US') + 'v（ブイバックス）'; };
       const round1 = function (n) { return String(Math.round(n * 10) / 10); };
-      let data = null, current = 'all';
+      let data = null, current = 'all', sortMode = 'default', updateAll = function () {};
+      let picked = []; try { picked = JSON.parse(localStorage.getItem('monster-bestiary-shop-picks') || '[]'); if (!Array.isArray(picked)) picked = []; } catch (_) { picked = []; }
+      function savePicks() { try { localStorage.setItem('monster-bestiary-shop-picks', JSON.stringify(picked)); } catch (_) {} }
       function card(item, kinds) {
         const per = item.per ? '<p class="shop-per">1' + esc(item.per.unit) + 'あたり' + (item.per.unit === '分' ? '約' : '') + esc(vb(round1(item.price / item.per.count))) + '</p>' : '';
-        return '<article class="shop-card kind-' + esc(item.kind) + '" style="--accent:' + esc(item.accent) + '">' +
+        const on = picked.indexOf(item.id) >= 0;
+        return '<article class="shop-card kind-' + esc(item.kind) + (on ? ' picked' : '') + '" style="--accent:' + esc(item.accent) + '">' +
           '<div class="shop-icon" aria-hidden="true">' + esc(item.icon) + '</div>' +
           '<span class="shop-kind">' + esc(kinds[item.kind] || '') + '</span>' +
           '<h4>' + esc(item.name) + '</h4><p class="shop-desc">' + esc(item.desc) + '</p>' + per +
-          '<p class="shop-price"><strong>' + esc(vb(item.price)) + '</strong></p></article>';
+          '<p class="shop-price"><strong>' + esc(vb(item.price)) + '</strong></p>' +
+          '<button type="button" class="shop-pick" data-pick="' + esc(item.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '☑ 買う予定' : '☐ 買う予定') + '</button></article>';
       }
       function render() {
         const groups = data.groups.filter(function (g) { return current === 'all' || g.id === current; });
         let html = '';
         groups.forEach(function (g) {
-          html += '<section class="shop-group"><h3>' + esc(g.name) + '</h3><div class="shop-grid">' + g.items.map(function (i) { return card(i, data.kinds); }).join('') + '</div></section>';
+          const items = g.items.slice();
+          if (sortMode === 'asc') items.sort(function (a, b) { return a.price - b.price; });
+          if (sortMode === 'desc') items.sort(function (a, b) { return b.price - a.price; });
+          html += '<section class="shop-group"><h3>' + esc(g.name) + '</h3><div class="shop-grid">' + items.map(function (i) { return card(i, data.kinds); }).join('') + '</div></section>';
         });
         root.innerHTML = html;
-        Array.from(subtabs.children).forEach(function (b) {
+        Array.from(subtabs.querySelectorAll('button[data-shop-group]')).forEach(function (b) {
           const on = b.dataset.shopGroup === current;
           b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('active', on);
         });
@@ -166,8 +207,16 @@
         const all = [].concat.apply([], d.groups.map(function (g) { return g.items; }));
         const perm = all.filter(function (i) { return i.kind === 'permanent'; });
         const permSum = perm.reduce(function (a, i) { return a + i.price; }, 0);
-        summary.innerHTML = '<div><small>掲載商品</small><strong>' + all.length + '件</strong></div>' +
-          '<div><small>永久パス（' + perm.length + '種）の合計</small><strong>' + esc(vb(permSum)) + '</strong></div>';
+        function updateSummary() {
+          const chosen = all.filter(function (i) { return picked.indexOf(i.id) >= 0; });
+          const sum = chosen.reduce(function (a, i) { return a + i.price; }, 0);
+          summary.innerHTML = '<div><small>掲載商品</small><strong>' + all.length + '件</strong></div>' +
+            '<div><small>永久パス（' + perm.length + '種）の合計</small><strong>' + esc(vb(permSum)) + '</strong></div>' +
+            '<div class="shop-picks"><small>買う予定の商品（' + chosen.length + '個）の合計</small><strong>' + esc(vb(sum)) + '</strong>' +
+            (chosen.length ? '<button type="button" class="shop-pick-clear" id="shop-pick-clear">チェックを全部外す</button>' : '') + '</div>';
+        }
+        updateAll = function () { updateSummary(); render(); };
+        updateSummary();
         subtabs.innerHTML = [{ id: 'all', name: 'すべて' }].concat(d.groups).map(function (g) {
           return '<button type="button" data-shop-group="' + esc(g.id) + '" aria-pressed="false">' + esc(g.name) + '</button>';
         }).join('');
@@ -175,6 +224,18 @@
           const b = e.target.closest('button[data-shop-group]'); if (!b) return;
           current = b.dataset.shopGroup; render();
         });
+        root.addEventListener('click', function (e) {
+          const b = e.target.closest('button[data-pick]'); if (!b) return;
+          const id = b.dataset.pick, k = picked.indexOf(id);
+          if (k >= 0) picked.splice(k, 1); else picked.push(id);
+          savePicks(); updateAll();
+        });
+        summary.addEventListener('click', function (e) {
+          if (!e.target.closest('#shop-pick-clear')) return;
+          picked = []; savePicks(); updateAll();
+        });
+        const sortSel = document.getElementById('shop-sort');
+        if (sortSel) sortSel.addEventListener('change', function () { sortMode = sortSel.value; render(); });
         render();
       }
       fetch('data/shop.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })

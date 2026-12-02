@@ -630,9 +630,27 @@
   "▼ アップグレード": "▼ Upgrades",
   "▼ ショップ": "▼ Shop",
   "HP・攻撃力は、いちばん高いものに「最高」が付きます。": "The highest HP and attack get a \"Best\" tag.",
-  "HP・攻撃力は、いちばん高いものに「最高」が付きます。Lv・凸は、各キャラのカードや詳細で変えられます。": "The highest HP and attack get a \"Best\" tag. Change Lv and LB on each character's card or detail view."
+  "HP・攻撃力は、いちばん高いものに「最高」が付きます。Lv・凸は、各キャラのカードや詳細で変えられます。": "The highest HP and attack get a \"Best\" tag. Change Lv and LB on each character's card or detail view.",
+  "並べ替え": "Sort",
+  "ゲーム内の順": "In-game order",
+  "安い順": "Price: low to high",
+  "高い順": "Price: high to low",
+  "☐ 買う予定": "☐ Plan to buy",
+  "☑ 買う予定": "☑ Plan to buy",
+  "チェックを全部外す": "Clear all checks",
+  "いまのレベル": "Current level",
+  "目標レベル": "Target level",
+  "目標レベルは、いまのレベルより上にしてください": "Set the target level higher than the current level."
  },
  "patterns": [
+  [
+   "^買う予定の商品（(\\d+)個）の合計$",
+   "Total for $1 item(s) marked to buy"
+  ],
+  [
+   "^Lv\\.(\\d+) → Lv\\.(\\d+) の合計金額（概算）$",
+   "Total cost (approx.) Lv.$1 → Lv.$2"
+  ],
   [
    "^(\\d+)番$",
    "No. $1"
