@@ -172,7 +172,7 @@
   "初級": "Beginner",
   "中級": "Intermediate",
   "上級": "Advanced",
-  "最高": "Ultimate",
+  "最高": "Best",
   "推奨DPS": "Recommended DPS",
   "勝利": "Win reward",
   "1枚のチケット": "1 ticket",
@@ -628,7 +628,9 @@
   "MONSTER COLLECTION（モンコレ）の図鑑サイトです。通常図鑑80体・伝説10体・幻15レコード・ボス1体のHP・攻撃力・排出確率・固有能力と、レイドボス（タイプ・ゼロ）4難易度の推奨DPS・ボスHP・色別の割合、サイコロの攻撃倍率、アップグレード表、ショップの商品と価格（ブイバックス）を収録。名前や図鑑番号で検索でき、レベル・凸ごとのステータス計算、最大3体のキャラ比較、お気に入り、CSV出力に対応。スマートフォンでも使えます。": "A database site for MONSTER COLLECTION (Monkore). It covers HP, attack, drop rates and unique abilities for 80 regular dex monsters, 10 Legends, 15 Phantom records and 1 Boss, plus the recommended DPS, boss HP, color ratios and dice attack multipliers for the 4 difficulties of the raid boss (Type-ZERO), plus the upgrade tables and the shop items and prices (in V-Bucks). Search by name or dex number, calculate stats by level and limit break (LB), compare up to 3 characters, save favorites and export CSV. Works on smartphones too.",
   "モンコレ（MONSTER COLLECTION）の図鑑サイト。通常80体・伝説10体・幻15レコード・ボス1体のHP・攻撃力・排出確率・固有能力と、レイドボス（タイプ・ゼロ）の難易度別の推奨DPS、アップグレード表、ショップの価格もまとめています。レベル・凸ごとのステータス計算やキャラ比較もできます。": "A database site for MONSTER COLLECTION (Monkore). Search HP, attack, drop rates and unique abilities for 80 regular dex monsters, 10 Legends, 15 Phantom records and 1 Boss, plus the recommended DPS by difficulty for the raid boss (Type-ZERO), and calculate stats by level and limit break (LB) or compare characters. Upgrade tables and shop prices (V-Bucks) are included too.",
   "▼ アップグレード": "▼ Upgrades",
-  "▼ ショップ": "▼ Shop"
+  "▼ ショップ": "▼ Shop",
+  "HP・攻撃力は、いちばん高いものに「最高」が付きます。": "The highest HP and attack get a \"Best\" tag.",
+  "HP・攻撃力は、いちばん高いものに「最高」が付きます。Lv・凸は、各キャラのカードや詳細で変えられます。": "The highest HP and attack get a \"Best\" tag. Change Lv and LB on each character's card or detail view."
  },
  "patterns": [
   [

@@ -352,3 +352,17 @@ html[data-active-tab="shop"] .compare-tray,html[data-active-tab="upgrades"] .com
 /* ショップの絞り込みボタン：狭い画面で単語の途中で折り返さない */
 .shop-subtabs button{white-space:nowrap;word-break:keep-all}
 @media (max-width:480px){.shop-subtabs{gap:6px}.shop-subtabs button{flex:1 1 auto;padding:9px 12px !important;font-size:.92rem}}
+
+/* ===== 比較ダイアログの整理（表がはみ出さず、数値が読みやすい） ===== */
+#compare-content > div{overflow-x:visible !important}
+.compare-table{width:100% !important;min-width:0 !important;table-layout:fixed !important;border-spacing:6px !important}
+.compare-table th:first-child,.compare-table td:first-child{width:112px !important;font-size:.8rem;line-height:1.35}
+.compare-table th,.compare-table td{padding:9px 8px !important;font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}
+.compare-table td.cmp-num{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
+.compare-table img{height:96px !important;width:100% !important;object-fit:contain}
+.compare-table tr.cmp-key th:first-child{color:#7af7ed}
+.compare-table td.best{background:rgba(255,217,138,.12) !important;border-color:rgba(255,217,138,.55) !important}
+#compare-dialog .best::after{content:"最高";margin-left:6px;padding:1px 7px;border-radius:999px;background:#ffd98a;color:#241a05;font-size:.66rem;font-weight:900;vertical-align:middle;white-space:nowrap}
+.compare-help{margin:0 0 10px;color:#9fb0c9;font-size:.82rem}
+.compare-table .best-mark,.compare-mobile-row .best-mark{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#ffd98a;color:#241a05;font-size:.68rem;font-weight:900;white-space:nowrap;vertical-align:middle}
+@media (max-width:700px){.compare-help{font-size:.76rem}.compare-mobile-row.cmp-key dd{font-size:1rem}}

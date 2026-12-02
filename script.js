@@ -806,15 +806,18 @@ function render() {
       const comparisonStatText=(r,field)=>{const base=levelBase(r,field);if(base===null)return '未記録';const special=hasDupe(r);return formatCompact(base*levelMultiplier(getLevel(r))*(special?duplicateMultiplier(getDupes(r)):1));};
       const isMP=r=>r.name==='ミコン'||r.name==='ポンジャ';
       const abilityCompareText=r=>isMP(r)?formatCompact(DUO_TRUE_ATTACK*levelMultiplier(getLevel(r))*duplicateMultiplier(getDupes(r))):'—';
-      const metrics=[['カテゴリ',r=>r.category],['レアリティ・変異',r=>r.rarityVariant],['設定レベル・凸',r=>'Lv.'+getLevel(r)+' ／ '+getDupes(r)+'凸（Lv×'+trim(levelMultiplier(getLevel(r)))+'・凸×'+trim(duplicateMultiplier(getDupes(r)))+'）'],['レベル・凸適用HP',r=>comparisonStatText(r,'hp')],['レベル・凸適用攻撃力',r=>comparisonStatText(r,'power')+(isMP(r)?'（能力発動時 '+abilityCompareText(r)+'）':'')],['能力発動時攻撃力',r=>abilityCompareText(r)],['確率・出現率',r=>r.chance],['根拠状態',r=>statusView(r.status).label],['固有効果',r=>r.effect||'未記録']];
+      const KEYROWS=['レベル・凸適用HP','レベル・凸適用攻撃力'];
+      const allMetrics=[['設定レベル・凸',r=>'Lv.'+getLevel(r)+' ／ '+getDupes(r)+'凸（Lv×'+trim(levelMultiplier(getLevel(r)))+'・凸×'+trim(duplicateMultiplier(getDupes(r)))+'）'],['レベル・凸適用HP',r=>comparisonStatText(r,'hp')],['レベル・凸適用攻撃力',r=>comparisonStatText(r,'power')+(isMP(r)?'（能力発動時 '+abilityCompareText(r)+'）':'')],['能力発動時攻撃力',r=>abilityCompareText(r)],['固有効果',r=>r.effect||'未記録'],['確率・出現率',r=>r.chance],['カテゴリ',r=>r.category],['レアリティ・変異',r=>r.rarityVariant],['根拠状態',r=>statusView(r.status).label]];
+      // 全員「—」の行（能力発動時攻撃力など）は出さない
+      const metrics=allMetrics.filter(([label,get])=>!(label==='能力発動時攻撃力'&&chosen.every(r=>get(r)==='—')));
       const isMobile=window.matchMedia('(max-width: 700px)').matches;
       if(isMobile){
-        const cards=chosen.map(r=>'<section class="compare-mobile-card"><header class="compare-mobile-monster"><img src="'+(getImageAsset(r.imageKey||r.key)||'')+'" alt=""><strong>'+escapeHtml(r.name)+'</strong></header><dl>'+metrics.map(([label,get])=>'<div class="compare-mobile-row"><dt>'+label+'</dt><dd>'+escapeHtml(get(r))+'</dd></div>').join('')+'</dl></section>').join('');
-        document.getElementById('compare-content').innerHTML='<div class="compare-mobile-list">'+cards+'</div>';
+        const cards=chosen.map(r=>'<section class="compare-mobile-card"><header class="compare-mobile-monster"><img src="'+(getImageAsset(r.imageKey||r.key)||'')+'" alt=""><strong>'+escapeHtml(r.name)+'</strong></header><dl>'+metrics.map(([label,get])=>'<div class="compare-mobile-row'+(KEYROWS.indexOf(label)>=0?' cmp-key':'')+'"><dt>'+label+'</dt><dd>'+escapeHtml(get(r))+'</dd></div>').join('')+'</dl></section>').join('');
+        document.getElementById('compare-content').innerHTML='<p class="compare-help">HP・攻撃力は、いちばん高いものに「最高」が付きます。</p><div class="compare-mobile-list">'+cards+'</div>';
       }else{
         const head='<tr><th>比較項目</th>'+chosen.map(r=>'<th><img src="'+(getImageAsset(r.imageKey||r.key)||'')+'" alt=""><br>'+escapeHtml(r.name)+'</th>').join('')+'</tr>';
-        const body=metrics.map(([label,get])=>'<tr><th>'+label+'</th>'+chosen.map(r=>'<td>'+escapeHtml(get(r))+'</td>').join('')+'</tr>').join('');
-        document.getElementById('compare-content').innerHTML='<div style="overflow-x:auto"><table class="compare-table">'+head+body+'</table></div>';
+        const body=metrics.map(([label,get])=>{const k=KEYROWS.indexOf(label)>=0;return '<tr'+(k?' class="cmp-key"':'')+'><th>'+label+'</th>'+chosen.map(r=>'<td'+(k?' class="cmp-num"':'')+'>'+escapeHtml(get(r))+'</td>').join('')+'</tr>';}).join('');
+        document.getElementById('compare-content').innerHTML='<p class="compare-help">HP・攻撃力は、いちばん高いものに「最高」が付きます。Lv・凸は、各キャラのカードや詳細で変えられます。</p><div><table class="compare-table">'+head+body+'</table></div>';
       }
       const dialog=document.getElementById('compare-dialog');
       if(typeof dialog.showModal==='function') dialog.showModal(); else dialog.setAttribute('open','');
