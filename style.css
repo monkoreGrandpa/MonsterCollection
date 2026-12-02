@@ -370,3 +370,9 @@ html[data-active-tab="shop"] .compare-tray,html[data-active-tab="upgrades"] .com
 /* ===== 「比較中」バーを画面下に固定（スマホで下にずれる不具合の修正） ===== */
 #compare-tray.compare-tray{position:fixed !important;top:auto !important;bottom:calc(10px + env(safe-area-inset-bottom, 0px)) !important}
 @media (max-width:700px){#compare-tray.compare-tray{left:8px !important;right:8px !important;width:auto !important;transform:translateY(160%)}#compare-tray.compare-tray.visible{transform:translateY(0)}}
+
+/* ===== 「比較中」バー：文字が下に寄るのを修正（上下の余白を同じにして縦中央にそろえる） ===== */
+#compare-tray.compare-tray{box-sizing:border-box;padding-top:12px !important;padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px)) !important;align-items:center}
+#compare-tray.compare-tray>strong,#compare-tray.compare-tray .compare-names{margin:0;line-height:1.35}
+#compare-tray.compare-tray button{display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+@media(max-width:700px){#compare-tray.compare-tray{padding:10px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important}}

@@ -1180,7 +1180,9 @@ function render() {
       }
     });
     document.getElementById('detail-copy').addEventListener('click', function () {
-      const btn = this; const t = id => (document.getElementById(id) || {}).textContent || '';
+      const btn = this; const isEnNow = !!(window.I18N && window.I18N.lang === 'en');
+      // English のときは、画面の翻訳反映を待たずに、コピーする文字も必ず英訳を通す（日本語が混ざらないように）
+      const t = id => { const v = (document.getElementById(id) || {}).textContent || ''; return isEnNow && window.I18N.tr ? window.I18N.tr(v) : v; };
       // 言語が English のときは、英語の表記（括弧は半角、攻撃力は ATK）でコピーする
       const isEn = !!(window.I18N && window.I18N.lang === 'en');
       // 凸（限界突破）の数。凸に対応するキャラ（伝説・幻・ボス）だけ、レベルの後ろに付ける
