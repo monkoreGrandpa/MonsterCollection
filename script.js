@@ -13,7 +13,7 @@
       const tabs = Array.from(document.querySelectorAll('[data-tab-target]'));
       const panels = Array.from(document.querySelectorAll('[data-tab]'));
       if (!tabs.length) return;
-      const HASH_TABS = { '#shop': 'shop', '#boss': 'boss', '#raid-boss': 'boss', '#raid-boss-heading': 'boss', '#ability': 'ability', '#ability-chars': 'ability', '#ability-heading': 'ability', '#upgrades': 'upgrades', '#upgrades-heading': 'upgrades', '#chars': 'chars', '#catalog-heading': 'chars' };
+      const HASH_TABS = { '#shop': 'shop', '#shop-heading': 'shop', '#boss': 'boss', '#raid-boss': 'boss', '#raid-boss-heading': 'boss', '#ability': 'ability', '#ability-chars': 'ability', '#ability-heading': 'ability', '#upgrades': 'upgrades', '#upgrades-heading': 'upgrades', '#chars': 'chars', '#catalog-heading': 'chars' };
       function select(name) {
         tabs.forEach(function (tab) {
           const on = tab.dataset.tabTarget === name;
@@ -204,6 +204,14 @@
     // キャラ画像は images/ フォルダのWebPファイルを参照（キー → ファイルパス）
     const IMAGE_PATHS = DATA.image_paths || {};
     function getImageAsset(key) { return IMAGE_PATHS[key] || ''; }
+    // 特性の詳細（data/characters.json の trait_details。幻は変異（闇・覚醒）も基本キャラの内容を使う）
+    function traitDetailsFor(row) {
+      const map = (DATA && DATA.trait_details) || {};
+      return map[(row.raw && row.raw.base_name) || row.name] || [];
+    }
+    // ミコン＋ポンジャを同時に召喚したときの「真の力」のLv1・0凸のステータス
+    const DUO_TRUE_HP = 200900000;
+    const DUO_TRUE_ATTACK = 10049000;
     const elements = {
       body: document.getElementById('catalog-body'),
       search: document.getElementById('search'),
@@ -636,7 +644,7 @@ function render() {
         return formatCompact(base * levelMultiplier(level) * (isLegendOrPhantom ? duplicateMultiplier(dupes) : 1));
       };
       const isMiconPonja = row.name === 'ミコン' || row.name === 'ポンジャ';
-      const abilityPowerText = function(level, dupes){ return formatCompact(10043392.504930966 * levelMultiplier(level) * (isLegendOrPhantom ? duplicateMultiplier(dupes) : 1)); };
+      const abilityPowerText = function(level, dupes){ return formatCompact(DUO_TRUE_ATTACK * levelMultiplier(level) * (isLegendOrPhantom ? duplicateMultiplier(dupes) : 1)); };
       const duoStoreKey = 'monster-bestiary-duo-independent-settings';
       let duoSettings = {};
       try { duoSettings = JSON.parse(localStorage.getItem(duoStoreKey) || '{}') || {}; } catch (_) { duoSettings = {}; }
@@ -656,11 +664,11 @@ function render() {
           const dupeInput = document.getElementById('duo-' + member + '-dupes');
           if (levelInput && document.activeElement !== levelInput) levelInput.value = String(setting.level);
           if (dupeInput && document.activeElement !== dupeInput) dupeInput.value = String(setting.dupes);
-          const value = formatCompact(10043392.504930966 * levelMultiplier(setting.level) * duplicateMultiplier(setting.dupes));
+          const value = formatCompact(DUO_TRUE_ATTACK * levelMultiplier(setting.level) * duplicateMultiplier(setting.dupes));
           const hp = document.getElementById('duo-' + member + '-hp');
           const power = document.getElementById('duo-' + member + '-power');
           const multiplier = document.getElementById('duo-' + member + '-multiplier');
-          if (hp) hp.innerHTML = formatCompact(200900000 * levelMultiplier(setting.level) * duplicateMultiplier(setting.dupes)) + ' <span class="duo-estimated-label">(推定)</span>';
+          if (hp) hp.innerHTML = formatCompact(DUO_TRUE_HP * levelMultiplier(setting.level) * duplicateMultiplier(setting.dupes)) + ' <span class="duo-estimated-label">(推定)</span>';
           if (power) power.textContent = value;
           if (multiplier) multiplier.textContent = 'Lv倍率 ×' + trim(levelMultiplier(setting.level)) + ' ／ 凸倍率 ×' + trim(duplicateMultiplier(setting.dupes));
         });
@@ -714,7 +722,7 @@ function render() {
       if (isMiconPonja) {
         elements.levelPanelHost.insertAdjacentHTML('beforeend',
           '<section class="duo-feature"><button type="button" id="micon-ponja-duo-toggle" class="duo-toggle" aria-expanded="false" aria-controls="micon-ponja-duo-panel">二人そろった時のステータスを見る</button>' +
-          '<div id="micon-ponja-duo-panel" class="duo-panel" hidden><p class="duo-caption">二人を同時に編成した場合の個別ステータス</p><div class="duo-stats-grid"><article class="duo-member" data-duo-member="micon"><b>ミコン</b><label for="duo-micon-level">レベル（1〜150）</label><div class="duo-input-row"><input id="duo-micon-level" class="duo-number" type="number" min="1" max="150" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-micon-level" aria-label="miconのレベル入力をクリア" title="入力をクリア">×</button></div><label for="duo-micon-dupes">凸数（0〜10）</label><div class="duo-input-row"><input id="duo-micon-dupes" class="duo-number" type="number" min="0" max="10" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-micon-dupes" aria-label="miconの凸数入力をクリア" title="入力をクリア">×</button></div><div class="duo-result"><span>HP</span><strong id="duo-micon-hp">200.9M <span class="duo-estimated-label">(推定)</span></strong><span>攻撃力</span><strong id="duo-micon-power">10M</strong></div><small id="duo-micon-multiplier"></small></article><article class="duo-member" data-duo-member="ponja"><b>ポンジャ</b><label for="duo-ponja-level">レベル（1〜150）</label><div class="duo-input-row"><input id="duo-ponja-level" class="duo-number" type="number" min="1" max="150" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-ponja-level" aria-label="ponjaのレベル入力をクリア" title="入力をクリア">×</button></div><label for="duo-ponja-dupes">凸数（0〜10）</label><div class="duo-input-row"><input id="duo-ponja-dupes" class="duo-number" type="number" min="0" max="10" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-ponja-dupes" aria-label="ponjaの凸数入力をクリア" title="入力をクリア">×</button></div><div class="duo-result"><span>HP</span><strong id="duo-ponja-hp">200.9M <span class="duo-estimated-label">(推定)</span></strong><span>攻撃力</span><strong id="duo-ponja-power">10M</strong></div><small id="duo-ponja-multiplier"></small></article></div><small>HPはアヤツリッチと同じ200.9Mを基準にした推定値です。攻撃力の基準値は二人とも10M。レベル倍率と凸倍率は各キャラ別に計算します。</small></div></section>');
+          '<div id="micon-ponja-duo-panel" class="duo-panel" hidden><p class="duo-caption">二人を同時に編成した場合の個別ステータス</p><div class="duo-stats-grid"><article class="duo-member" data-duo-member="micon"><b>ミコン</b><label for="duo-micon-level">レベル（1〜150）</label><div class="duo-input-row"><input id="duo-micon-level" class="duo-number" type="number" min="1" max="150" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-micon-level" aria-label="miconのレベル入力をクリア" title="入力をクリア">×</button></div><label for="duo-micon-dupes">凸数（0〜10）</label><div class="duo-input-row"><input id="duo-micon-dupes" class="duo-number" type="number" min="0" max="10" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-micon-dupes" aria-label="miconの凸数入力をクリア" title="入力をクリア">×</button></div><div class="duo-result"><span>HP</span><strong id="duo-micon-hp">200.9M <span class="duo-estimated-label">(推定)</span></strong><span>攻撃力</span><strong id="duo-micon-power">10M</strong></div><small id="duo-micon-multiplier"></small></article><article class="duo-member" data-duo-member="ponja"><b>ポンジャ</b><label for="duo-ponja-level">レベル（1〜150）</label><div class="duo-input-row"><input id="duo-ponja-level" class="duo-number" type="number" min="1" max="150" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-ponja-level" aria-label="ponjaのレベル入力をクリア" title="入力をクリア">×</button></div><label for="duo-ponja-dupes">凸数（0〜10）</label><div class="duo-input-row"><input id="duo-ponja-dupes" class="duo-number" type="number" min="0" max="10" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-ponja-dupes" aria-label="ponjaの凸数入力をクリア" title="入力をクリア">×</button></div><div class="duo-result"><span>HP</span><strong id="duo-ponja-hp">200.9M <span class="duo-estimated-label">(推定)</span></strong><span>攻撃力</span><strong id="duo-ponja-power">10M</strong></div><small id="duo-ponja-multiplier"></small></article></div><small>HPはアヤツリッチと同じ200.9Mを基準にした推定値です。攻撃力の基準値は二人とも10.049M。レベル倍率と凸倍率は各キャラ別に計算します。</small></div></section>');
         const duoToggle = document.getElementById('micon-ponja-duo-toggle');
         const duoPanel = document.getElementById('micon-ponja-duo-panel');
         duoToggle.addEventListener('click', function(){
@@ -740,6 +748,13 @@ function render() {
       }).map(function (entry) {
         return '<div class="detail-item"><dt>' + escapeHtml(labelFor(entry[0])) + '</dt><dd>' + escapeHtml(valueFor(entry[0], entry[1])) + '</dd></div>';
       }).join('');
+      const traitHost = document.getElementById('trait-detail-host');
+      if (traitHost) {
+        const traits = traitDetailsFor(row);
+        traitHost.innerHTML = traits.length
+          ? '<section class="trait-detail"><h3>特性の詳細</h3><ul>' + traits.map(function (line) { return '<li>' + escapeHtml(line) + '</li>'; }).join('') + '</ul></section>'
+          : '';
+      }
       const source = row.raw.source_image || '出典画像パスなし';
       const notes = row.raw.notes ? '／' + row.raw.notes : '';
       elements.sourceNote.textContent = '出典: ' + source + notes;
@@ -790,7 +805,7 @@ function render() {
       const chosen=rows.filter(row=>compareSelection.has(row.key));if(chosen.length<2)return;
       const comparisonStatText=(r,field)=>{const base=levelBase(r,field);if(base===null)return '未記録';const special=hasDupe(r);return formatCompact(base*levelMultiplier(getLevel(r))*(special?duplicateMultiplier(getDupes(r)):1));};
       const isMP=r=>r.name==='ミコン'||r.name==='ポンジャ';
-      const abilityCompareText=r=>isMP(r)?formatCompact(10043392.504930966*levelMultiplier(getLevel(r))*duplicateMultiplier(getDupes(r))):'—';
+      const abilityCompareText=r=>isMP(r)?formatCompact(DUO_TRUE_ATTACK*levelMultiplier(getLevel(r))*duplicateMultiplier(getDupes(r))):'—';
       const metrics=[['カテゴリ',r=>r.category],['レアリティ・変異',r=>r.rarityVariant],['設定レベル・凸',r=>'Lv.'+getLevel(r)+' ／ '+getDupes(r)+'凸（Lv×'+trim(levelMultiplier(getLevel(r)))+'・凸×'+trim(duplicateMultiplier(getDupes(r)))+'）'],['レベル・凸適用HP',r=>comparisonStatText(r,'hp')],['レベル・凸適用攻撃力',r=>comparisonStatText(r,'power')+(isMP(r)?'（能力発動時 '+abilityCompareText(r)+'）':'')],['能力発動時攻撃力',r=>abilityCompareText(r)],['確率・出現率',r=>r.chance],['根拠状態',r=>statusView(r.status).label],['固有効果',r=>r.effect||'未記録']];
       const isMobile=window.matchMedia('(max-width: 700px)').matches;
       if(isMobile){
@@ -974,7 +989,7 @@ function render() {
       const isDuo = row.name === 'ミコン' || row.name === 'ポンジャ';
       const abMul = (window.ABILITY_POWER_MULTIPLIERS || {})[row.name] ?? null;
       const hasAbility = isDuo || (abMul !== null && pwBase !== null);
-      const abilityAt = lv => isDuo ? 10043392.504930966 * levelMultiplier(lv) * dm : pwBase * levelMultiplier(lv) * dm * abMul;
+      const abilityAt = lv => isDuo ? DUO_TRUE_ATTACK * levelMultiplier(lv) * dm : pwBase * levelMultiplier(lv) * dm * abMul;
       const levels = [1, 10, 25, 50, 75, 100, 125, 150]; if (levels.indexOf(cur) < 0) levels.push(cur); levels.sort((a, b) => a - b);
       const cell = (base, lv) => base === null ? '未記録' : formatCompact(base * levelMultiplier(lv) * dm);
       const rowsHtml = levels.map(lv => '<tr data-lv="' + lv + '"' + (lv === cur ? ' class="cur"' : '') + ' tabindex="0"><th scope="row">Lv.' + lv + (lv === cur ? ' <small>現在</small>' : '') + '</th><td>' + escapeHtml(cell(hpBase, lv)) + '</td><td>' + escapeHtml(cell(pwBase, lv)) + '</td>' + (hasAbility ? '<td>' + escapeHtml(formatCompact(abilityAt(lv))) + '</td>' : '') + '</tr>').join('');
@@ -1165,9 +1180,13 @@ function render() {
       const btn = this; const t = id => (document.getElementById(id) || {}).textContent || '';
       // 言語が English のときは、英語の表記（括弧は半角、攻撃力は ATK）でコピーする
       const isEn = !!(window.I18N && window.I18N.lang === 'en');
+      // 凸（限界突破）の数。凸に対応するキャラ（伝説・幻・ボス）だけ、レベルの後ろに付ける
+      const row = rows.find(r => r.key === currentDetailKey);
+      const dupes = row && hasDupe(row) ? getDupes(row) : null;
+      const levelLabel = t('level-current-label') + (dupes === null ? '' : isEn ? ' / ' + dupes + ' LB' : '・' + dupes + '凸');
       const text = isEn
-        ? elements.dialogTitle.textContent + ' (' + elements.dialogCategory.textContent + ') ' + t('level-current-label') + ' HP ' + t('level-hp-result') + ' / ATK ' + t('level-power-result')
-        : elements.dialogTitle.textContent + '（' + elements.dialogCategory.textContent + '）' + t('level-current-label') + ' HP ' + t('level-hp-result') + ' / 攻撃力 ' + t('level-power-result');
+        ? elements.dialogTitle.textContent + ' (' + elements.dialogCategory.textContent + ') ' + levelLabel + ' HP ' + t('level-hp-result') + ' / ATK ' + t('level-power-result')
+        : elements.dialogTitle.textContent + '（' + elements.dialogCategory.textContent + '）' + levelLabel + ' HP ' + t('level-hp-result') + ' / 攻撃力 ' + t('level-power-result');
       const done = ok => { btn.textContent = ok ? '✓ コピー済' : '失敗'; setTimeout(() => { btn.textContent = '数値コピー'; }, 1300); };
       const fallback = () => { try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); done(ok); } catch (_) { done(false); } };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), fallback); else fallback();
@@ -1238,6 +1257,7 @@ function render() {
             '<span class="ab-art">' + (image ? '<img src="' + image + '" alt="' + escapeHtml(row.name) + '" loading="lazy">' : '<span class="image-placeholder">画像未提供</span>') + '</span>' +
             '<span class="ab-body"><span class="ab-head"><strong class="ab-name">' + escapeHtml(row.name) + '</strong><span class="badge ' + categoryClass(row.category) + '">' + escapeHtml(group.title === '幻キャラ' ? '幻' : row.category) + '</span></span>' +
             '<span class="ab-intro">' + escapeHtml(introText(row)) + '</span>' +
+            '<span class="ab-detail"><span class="ab-detail-title">特性の詳細</span>' + traitDetailsFor(row).map(function (line) { return '<span class="ab-detail-item">' + escapeHtml(line) + '</span>'; }).join('') + '</span>' +
             '<span class="ab-more">詳細を見る →</span></span></button>';
         }).join('') + '</div>';
       }).join('');

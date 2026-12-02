@@ -339,3 +339,16 @@ html[data-active-tab="shop"] .compare-tray,html[data-active-tab="upgrades"] .com
 .boss-time-main{margin:0;color:#fff;font-size:clamp(1.3rem,4.2vw,2.2rem);font-weight:900;line-height:1.5}
 .boss-time-main strong{color:#7af7ed;text-shadow:0 0 18px rgba(122,247,237,.55);white-space:nowrap}
 @media(max-width:560px){.boss-time{padding:16px 12px;border-radius:18px}.boss-time-main strong{display:block}}
+
+/* === trait-detail（特性の詳細） === */
+.trait-detail{margin:0 0 14px;padding:12px 14px;border:1px solid rgba(61,232,222,.35);border-radius:14px;background:rgba(61,232,222,.06)}
+.trait-detail h3{margin:0 0 8px;font-size:.98rem;color:#3de8de;text-shadow:none}
+.trait-detail ul{margin:0;padding-left:1.2em;color:#dbe5f5;font-size:.9rem;line-height:1.75}
+.ab-detail{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:10px;background:rgba(61,232,222,.07);border:1px solid rgba(61,232,222,.22)}
+.ab-detail-title{color:#3de8de;font-size:.8rem;font-weight:800;letter-spacing:.04em}
+.ab-detail-item{position:relative;padding-left:1em;color:#dbe5f5;font-size:.82rem;line-height:1.65}
+.ab-detail-item::before{content:"•";position:absolute;left:0;color:#3de8de}
+
+/* ショップの絞り込みボタン：狭い画面で単語の途中で折り返さない */
+.shop-subtabs button{white-space:nowrap;word-break:keep-all}
+@media (max-width:480px){.shop-subtabs{gap:6px}.shop-subtabs button{flex:1 1 auto;padding:9px 12px !important;font-size:.92rem}}
