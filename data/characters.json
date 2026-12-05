@@ -6,11 +6,11 @@
  "purpose": "画面表示と、GPTなどのエージェントがJSONから現時点の全情報・根拠・未確定事項を把握するためのデータファイル。",
  "totals": {
   "normal_monsters": 80,
-  "legends": 10,
+  "legends": 11,
   "phantom_records": 15,
   "phantom_base_species": 5,
   "variant_rules": 7,
-  "monster_records_total": 106,
+  "monster_records_total": 107,
   "bosses": 1
  },
  "acquisition_rules": {
@@ -38,7 +38,8 @@
   "レイドボス（ボス戦）の色別の割合（ブルー〜レインボー）は、ゲーム画面に見出しがなく、何の割合か（ドロップ対象など）は未確認。表示のまま転記している。",
   "ニャロウィンと覚醒ニャロウィンの2026年10月中のロール確率は未提供。",
   "空欄の固有効果・重複可否は未確認であり、「効果なし」と断定しない。ただし effect_status=no_effect_displayed は詳細画面に能力文が表示されなかったことを示す。",
-  "JK・キングニドラの出現率・能力はユーザー提供情報を反映。画像はユーザー提供画像を反映済み。"
+  "JK・キングニドラの出現率・能力はユーザー提供情報を反映。画像はユーザー提供画像を反映済み。",
+  "ニャンタクロース（伝説）の画像は未提供。入手方法（ロールかどうか）も未記録。"
  ],
  "provenance": {
   "normal_monsters": "図鑑スクリーンショットを個別確認したCSV。",
@@ -102,7 +103,7 @@
  "image_assets": {
   "embedded_character_images": 106,
   "format": "WebP image files in the images/ folder (referenced by image_paths)",
-  "coverage": "通常80体・伝説10体・幻15レコード・ボス1体の画像を images/ フォルダに収録。JK・キングニドラ・タイプ・ゼロはユーザー提供画像を追加。"
+  "coverage": "通常80体・伝説10体（ニャンタクロースは画像未提供）・幻15レコード・ボス1体の画像を images/ フォルダに収録。JK・キングニドラ・タイプ・ゼロはユーザー提供画像を追加。"
  },
  "normal_monsters": [
   {
@@ -1735,6 +1736,25 @@
    "status": "confirmed",
    "source_image": "uploaded/ニドラ.png",
    "notes": "monnkore.xlsx の伝説データ欄より読み込み。Lv1。ユーザー提供の出現率・能力を反映。 / ユーザー提供画像を反映 / 2026-12：基礎ステータスを更新（攻撃力 旧20.824M → 20.837M）",
+   "category": "伝説"
+  },
+  {
+   "id": 11,
+   "name": "ニャンタクロース",
+   "rarity": "伝説",
+   "acquisition_method": "未記録",
+   "availability": "クリスマス限定",
+   "odds_display": "1/150K",
+   "odds_denominator": 150000,
+   "hp": 46700000,
+   "hp_display": "46.7M",
+   "power": 2300000,
+   "power_display": "2.3M",
+   "effect": "ボス戦に編成して勝利すると、金チケットの入手率が1.2倍、虹チケットの入手率が1.5倍",
+   "duplicate_stackable": "false",
+   "status": "confirmed",
+   "source_image": "uploaded/image.png",
+   "notes": "ユーザー提供のステータス画面（Lv1）を反映。クリスマス限定。能力は重複不可。画像は未提供。",
    "category": "伝説"
   }
  ],
