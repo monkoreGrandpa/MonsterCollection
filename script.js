@@ -13,7 +13,7 @@
       const tabs = Array.from(document.querySelectorAll('[data-tab-target]'));
       const panels = Array.from(document.querySelectorAll('[data-tab]'));
       if (!tabs.length) return;
-      const TAB_HINTS = {"chars": "キャラ図鑑：HP・攻撃力・出現率を調べられます。名前で検索して、レベルや凸を入れると計算後のステータスが出ます。", "ability": "特殊能力キャラ：固有能力を持つキャラ（伝説・幻・ボス）を、能力の内容つきで一覧できます。", "boss": "ボス戦：ボスイベントの開催時間と、レイドボスの難易度ごとの推奨DPS・ボスHPを見られます。", "upgrades": "アップグレード：1〜9のカードを押すと、レベルごとの効果と必要金額の表が開きます。いまのレベルから目標までの金額も計算できます。", "shop": "ショップ：ブイバックス（フォートナイトの通貨）で買える商品の価格です。「買う予定」にチェックすると合計が出ます。"};
+      const TAB_HINTS = {"chars": "キャラ図鑑：HP・攻撃力・出現率を調べられます。名前で検索して、レベルや凸を入れると計算後のステータスが出ます。", "ability": "特殊能力キャラ：固有能力を持つキャラ（伝説・幻・ボス）を、能力の内容つきで一覧できます。", "boss": "ボス戦：ボスイベントの開催時間と、レイドボスの難易度ごとの推奨DPS・ボスHPを見られます。", "upgrades": "アップグレード：1〜9のカードを押すと、レベルごとの効果と必要金額の表が開きます。いまのレベルから目標までの金額も計算できます。", "shop": "ショップ：ブイバックスで買える商品の価格です。「買う予定」にチェックすると合計が出ます。"};
     const HASH_TABS = { '#shop': 'shop', '#shop-heading': 'shop', '#boss': 'boss', '#raid-boss': 'boss', '#raid-boss-heading': 'boss', '#ability': 'ability', '#ability-chars': 'ability', '#ability-heading': 'ability', '#upgrades': 'upgrades', '#upgrades-heading': 'upgrades', '#chars': 'chars', '#catalog-heading': 'chars' };
       function select(name) {
         tabs.forEach(function (tab) {
@@ -21,6 +21,7 @@
           tab.setAttribute('aria-selected', on ? 'true' : 'false');
           tab.classList.toggle('active', on);
           tab.tabIndex = on ? 0 : -1;
+          if (on) { try { tab.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (_) {} }
         });
         panels.forEach(function (panel) { panel.classList.toggle('tab-hidden', panel.dataset.tab !== name); });
         document.documentElement.dataset.activeTab = name;
