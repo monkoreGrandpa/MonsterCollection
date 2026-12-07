@@ -60,7 +60,7 @@
         <p class="data-note">※ 数値が多少ずれている場合がありますがご了承ください。</p>
         <div class="hero-meta">
           <span class="meta-pill">DATA ARCHIVE · 2026.11</span>
-          <span class="meta-pill">キャラ画像106件掲載</span>
+          <span class="meta-pill">キャラ画像107件掲載</span>
           <span class="meta-pill">比較・お気に入り・CSV対応</span><span class="meta-pill">スマホ・PC対応</span>
         </div>
       </div>
@@ -73,6 +73,10 @@
   </header>
 
   <main class="shell">
+    <section class="changelog" id="changelog" aria-labelledby="changelog-heading">
+      <h2 id="changelog-heading">📢 更新内容</h2>
+      <div id="changelog-body"><p class="cl-loading">読み込み中…</p></div>
+    </section>
     <nav class="tab-bar" aria-label="表示カテゴリの切り替え">
       <div class="tab-list" role="tablist">
         <button type="button" role="tab" id="tab-chars" class="tab-btn active" data-tab-target="chars" aria-selected="true" aria-controls="panel-chars">📖 キャラ図鑑</button>
@@ -114,37 +118,39 @@
     <!-- RAID-BOSS:START -->
     <section class="raid-boss" id="raid-boss" data-tab="boss" aria-labelledby="raid-boss-heading">
       <h2 id="raid-boss-heading">レイドボス（タイプ・ゼロ）の難易度・推奨DPS・ボスHP・色別の割合</h2>
-      <p>モンコレ（MONSTER COLLECTION）のレイドボスの相手はタイプ・ゼロです。初級・中級・上級・最高の4つの難易度から選べ、推奨DPSは初級2,874、中級6,045、上級14,901、最高36,000。どの難易度も勝利するとチケットを1枚もらえます。ボスHPは人数別に載せています。初級は1人147,000・3人441,000、中級は1人390,000・2人780,000・3人1,170,000、上級は1人1,330,000・2人2,666,650・3人4,003,300・4人5,339,950、最高は1人4,060,200・2人7,521,822・3人11,063,844・4人14,753,400で、ほかの人数・難易度は未提供です。難易度ごとのブルー・グリーン・レッド・ゴールド・レインボーの割合は下のとおりです。</p>
+      <p>モンコレ（MONSTER COLLECTION）のレイドボスの相手はタイプ・ゼロです。初級・中級・上級・最高の4つの難易度から選べ、推奨DPSは初級2,874、中級6,045、上級14,901、最高36,000。どの難易度も勝利するとチケットを1枚もらえます。ボスHPは人数別に載せています。初級は1人147,000・2人294,000・3人441,000、中級は1人390,000・2人780,000・3人1,170,000、上級は1人1,330,000・2人2,666,650・3人4,003,300・4人5,339,950、最高は1人4,060,200・2人7,521,822・3人11,063,844・4人14,753,400で、ほかの人数・難易度は未提供です。難易度ごとのブルー・グリーン・レッド・ゴールド・レインボーの割合は下のとおりです。</p>
+      <div class="rb-countdown" id="rb-countdown" hidden></div>
+      <p class="rb-timenote">⏱ 倒すまでの目安は「ボスHP ÷ 推奨DPS」の計算値です。実際の戦闘時間とは異なります。</p>
       <div class="rb-grid">
         <article class="rb-card lv1">
           <div class="rb-head"><span class="rb-badge">1</span><h3>初級</h3></div>
           <dl class="rb-meta"><div><dt>推奨DPS</dt><dd>2,874</dd></div><div><dt>勝利</dt><dd>1枚のチケット</dd></div></dl>
-          <p class="rb-sub">ボスHP（人数別）</p>
-          <ul class="rb-hp"><li><span>4人</span><em class="rb-na">未提供</em></li><li><span>3人</span><strong>441,000</strong></li><li><span>2人</span><em class="rb-na">未提供</em></li><li><span>1人</span><strong>147,000</strong></li></ul>
+          <p class="rb-sub">ボスHP（人数別）と倒すまでの目安</p>
+          <ul class="rb-hp"><li><span>4人</span><em class="rb-na">未提供</em></li><li><span>3人</span><strong>441,000</strong><small class="rb-time">約2分33秒</small></li><li><span>2人</span><strong>294,000</strong><small class="rb-time">約1分42秒</small></li><li><span>1人</span><strong>147,000</strong><small class="rb-time">約51秒</small></li></ul>
           <p class="rb-sub">色別の割合</p>
           <ul class="rb-rates"><li class="rb-row rb-blue"><span class="rb-name">ブルー</span><span class="rb-pct">70%</span><i class="rb-bar" style="--w:70%"></i></li><li class="rb-row rb-green"><span class="rb-name">グリーン</span><span class="rb-pct">23%</span><i class="rb-bar" style="--w:23%"></i></li><li class="rb-row rb-red"><span class="rb-name">レッド</span><span class="rb-pct">6%</span><i class="rb-bar" style="--w:6%"></i></li><li class="rb-row rb-gold"><span class="rb-name">ゴールド</span><span class="rb-pct">0.98%</span><i class="rb-bar" style="--w:0.98%"></i></li><li class="rb-row rb-rainbow"><span class="rb-name">レインボー</span><span class="rb-pct">0.02%</span><i class="rb-bar" style="--w:0.02%"></i></li></ul>
         </article>
         <article class="rb-card lv2">
           <div class="rb-head"><span class="rb-badge">2</span><h3>中級</h3></div>
           <dl class="rb-meta"><div><dt>推奨DPS</dt><dd>6,045</dd></div><div><dt>勝利</dt><dd>1枚のチケット</dd></div></dl>
-          <p class="rb-sub">ボスHP（人数別）</p>
-          <ul class="rb-hp"><li><span>4人</span><em class="rb-na">未提供</em></li><li><span>3人</span><strong>1,170,000</strong></li><li><span>2人</span><strong>780,000</strong></li><li><span>1人</span><strong>390,000</strong></li></ul>
+          <p class="rb-sub">ボスHP（人数別）と倒すまでの目安</p>
+          <ul class="rb-hp"><li><span>4人</span><em class="rb-na">未提供</em></li><li><span>3人</span><strong>1,170,000</strong><small class="rb-time">約3分14秒</small></li><li><span>2人</span><strong>780,000</strong><small class="rb-time">約2分9秒</small></li><li><span>1人</span><strong>390,000</strong><small class="rb-time">約1分5秒</small></li></ul>
           <p class="rb-sub">色別の割合</p>
           <ul class="rb-rates"><li class="rb-row rb-blue"><span class="rb-name">ブルー</span><span class="rb-pct">50%</span><i class="rb-bar" style="--w:50%"></i></li><li class="rb-row rb-green"><span class="rb-name">グリーン</span><span class="rb-pct">32%</span><i class="rb-bar" style="--w:32%"></i></li><li class="rb-row rb-red"><span class="rb-name">レッド</span><span class="rb-pct">15.3%</span><i class="rb-bar" style="--w:15.3%"></i></li><li class="rb-row rb-gold"><span class="rb-name">ゴールド</span><span class="rb-pct">2.67%</span><i class="rb-bar" style="--w:2.67%"></i></li><li class="rb-row rb-rainbow"><span class="rb-name">レインボー</span><span class="rb-pct">0.03%</span><i class="rb-bar" style="--w:0.03%"></i></li></ul>
         </article>
         <article class="rb-card lv3">
           <div class="rb-head"><span class="rb-badge">3</span><h3>上級</h3></div>
           <dl class="rb-meta"><div><dt>推奨DPS</dt><dd>14,901</dd></div><div><dt>勝利</dt><dd>1枚のチケット</dd></div></dl>
-          <p class="rb-sub">ボスHP（人数別）</p>
-          <ul class="rb-hp"><li><span>4人</span><strong>5,339,950</strong></li><li><span>3人</span><strong>4,003,300</strong></li><li><span>2人</span><strong>2,666,650</strong></li><li><span>1人</span><strong>1,330,000</strong></li></ul>
+          <p class="rb-sub">ボスHP（人数別）と倒すまでの目安</p>
+          <ul class="rb-hp"><li><span>4人</span><strong>5,339,950</strong><small class="rb-time">約5分58秒</small></li><li><span>3人</span><strong>4,003,300</strong><small class="rb-time">約4分29秒</small></li><li><span>2人</span><strong>2,666,650</strong><small class="rb-time">約2分59秒</small></li><li><span>1人</span><strong>1,330,000</strong><small class="rb-time">約1分29秒</small></li></ul>
           <p class="rb-sub">色別の割合</p>
           <ul class="rb-rates"><li class="rb-row rb-blue"><span class="rb-name">ブルー</span><span class="rb-pct">30%</span><i class="rb-bar" style="--w:30%"></i></li><li class="rb-row rb-green"><span class="rb-name">グリーン</span><span class="rb-pct">35%</span><i class="rb-bar" style="--w:35%"></i></li><li class="rb-row rb-red"><span class="rb-name">レッド</span><span class="rb-pct">29.1%</span><i class="rb-bar" style="--w:29.1%"></i></li><li class="rb-row rb-gold"><span class="rb-name">ゴールド</span><span class="rb-pct">5.86%</span><i class="rb-bar" style="--w:5.86%"></i></li><li class="rb-row rb-rainbow"><span class="rb-name">レインボー</span><span class="rb-pct">0.04%</span><i class="rb-bar" style="--w:0.04%"></i></li></ul>
         </article>
         <article class="rb-card lv4">
           <div class="rb-head"><span class="rb-badge">4</span><h3>最高</h3></div>
           <dl class="rb-meta"><div><dt>推奨DPS</dt><dd>36,000</dd></div><div><dt>勝利</dt><dd>1枚のチケット</dd></div></dl>
-          <p class="rb-sub">ボスHP（人数別）</p>
-          <ul class="rb-hp"><li><span>4人</span><strong>14,753,400</strong></li><li><span>3人</span><strong>11,063,844</strong></li><li><span>2人</span><strong>7,521,822</strong></li><li><span>1人</span><strong>4,060,200</strong></li></ul>
+          <p class="rb-sub">ボスHP（人数別）と倒すまでの目安</p>
+          <ul class="rb-hp"><li><span>4人</span><strong>14,753,400</strong><small class="rb-time">約6分50秒</small></li><li><span>3人</span><strong>11,063,844</strong><small class="rb-time">約5分7秒</small></li><li><span>2人</span><strong>7,521,822</strong><small class="rb-time">約3分29秒</small></li><li><span>1人</span><strong>4,060,200</strong><small class="rb-time">約1分53秒</small></li></ul>
           <p class="rb-sub">色別の割合</p>
           <ul class="rb-rates"><li class="rb-row rb-blue"><span class="rb-name">ブルー</span><span class="rb-pct">10%</span><i class="rb-bar" style="--w:10%"></i></li><li class="rb-row rb-green"><span class="rb-name">グリーン</span><span class="rb-pct">25%</span><i class="rb-bar" style="--w:25%"></i></li><li class="rb-row rb-red"><span class="rb-name">レッド</span><span class="rb-pct">50%</span><i class="rb-bar" style="--w:50%"></i></li><li class="rb-row rb-gold"><span class="rb-name">ゴールド</span><span class="rb-pct">14.95%</span><i class="rb-bar" style="--w:14.95%"></i></li><li class="rb-row rb-rainbow"><span class="rb-name">レインボー</span><span class="rb-pct">0.05%</span><i class="rb-bar" style="--w:0.05%"></i></li></ul>
         </article>
@@ -242,7 +248,7 @@
           <li><b>探す</b>：名前・「No.27」のような番号で検索。ボタンやプルダウンで絞り込み。「/」キーで検索欄に移動。</li>
           <li><b>見る</b>：カードを押すと詳細。詳細では左右スワイプ（PCは←→キー）で前後のモンスターへ。</li>
           <li><b>育てる</b>：詳細でLv・凸を設定すると HP・攻撃力が計算されます。Lv倍率は1レベルごとに基準値の5%アップ（Lv1＝×1）、凸倍率は1凸ごとに5%アップ（伝説・幻・ボスのみ）。</li>
-          <li><b>比べる</b>：カードの「＋比較」で最大3体を比較。いちばん高い値に「▲最高」が付きます。</li>
+          <li><b>比べる</b>：カードの「＋比較」で最大3体を比較。いちばん高い値に「最高」が付きます。</li>
           <li><b>変異倍率</b>：ノーマル×1／シャイニー×2／漆黒×4／レインボー×8、幻は 通常×1／闇×1.2／覚醒×1.44（カードのバッジに表示）。</li>
           <li><b>数字の単位</b>：K＝千、M＝百万、B＝十億。表示はゲームと同じく小数第1位で切り捨てです。</li>
         </ul></details>
@@ -327,6 +333,7 @@
     })();
   </script>
   <script src="i18n.js"></script>
+  <script src="snow.js" defer></script>
   <script type="module" src="script.js"></script>
 
 

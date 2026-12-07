@@ -78,13 +78,16 @@ for L in R['levels']: assert abs(sum(float(p) for _,p in L['rates'])-100)<1e-6,(
 cards=''
 for L in R['levels']:
     hp=L.get('hp',{})
-    hprows=''.join(f'<li><span>{n}人</span>'+(f'<strong>{hp[str(n)]}</strong>' if str(n) in hp else '<em class="rb-na">未提供</em>')+'</li>' for n in R['players'])
+    def tm(hpstr,dps):
+        sec=round(int(hpstr.replace(',',''))/int(str(dps).replace(',','')))
+        return f'約{sec}秒' if sec<60 else (f'約{sec//60}分' if sec%60==0 else f'約{sec//60}分{sec%60}秒')
+    hprows=''.join(f'<li><span>{n}人</span>'+(f'<strong>{hp[str(n)]}</strong><small class="rb-time">{tm(hp[str(n)],L["dps"])}</small>' if str(n) in hp else '<em class="rb-na">未提供</em>')+'</li>' for n in R['players'])
     rows=''.join(f'<li class="rb-row rb-{CK[c]}"><span class="rb-name">{e(c)}</span><span class="rb-pct">{p}%</span><i class="rb-bar" style="--w:{p}%"></i></li>' for c,p in L['rates'])
     cards+=f'''
         <article class="rb-card {L['cls']}">
           <div class="rb-head"><span class="rb-badge">{L['n']}</span><h3>{e(L['name'])}</h3></div>
           <dl class="rb-meta"><div><dt>推奨DPS</dt><dd>{L['dps']}</dd></div><div><dt>勝利</dt><dd>{e(L['win'])}</dd></div></dl>
-          <p class="rb-sub">ボスHP（人数別）</p>
+          <p class="rb-sub">ボスHP（人数別）と倒すまでの目安</p>
           <ul class="rb-hp">{hprows}</ul>
           <p class="rb-sub">色別の割合</p>
           <ul class="rb-rates">{rows}</ul>
@@ -108,6 +111,8 @@ raid=f'''<!-- RAID-BOSS:START -->
     <section class="raid-boss" id="raid-boss" data-tab="boss" aria-labelledby="raid-boss-heading">
       <h2 id="raid-boss-heading">レイドボス（{e(R['opponent'])}）の難易度・推奨DPS・ボスHP・色別の割合</h2>
       <p>モンコレ（MONSTER COLLECTION）のレイドボスの相手は{e(R['opponent'])}です。初級・中級・上級・最高の{len(lv)}つの難易度から選べ、推奨DPSは{dps}。どの難易度も勝利するとチケットを1枚もらえます。{hptext}難易度ごとのブルー・グリーン・レッド・ゴールド・レインボーの割合は下のとおりです。</p>
+      <div class="rb-countdown" id="rb-countdown" hidden></div>
+      <p class="rb-timenote">⏱ 倒すまでの目安は「ボスHP ÷ 推奨DPS」の計算値です。実際の戦闘時間とは異なります。</p>
       <div class="rb-grid">{cards}
       </div>{dice_html}
       <p class="rb-note">※ ゲームの「ボス戦の難易度を選択」画面の表示をそのまま転記しています。色別の割合は画面に見出しがなく、何の割合か（ドロップ対象など）は未確認です。数値が多少ずれている場合があります。</p>

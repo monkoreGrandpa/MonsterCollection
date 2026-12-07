@@ -245,6 +245,49 @@
         .then(init).catch(function () { root.innerHTML = '<p class="up-loading">ショップのデータを読み込めませんでした。ページを再読み込みしてください。</p>'; });
     })();
 
+    // ===== 更新内容（data/changelog.json） =====
+    (function () {
+      var body = document.getElementById('changelog-body');
+      if (!body) return;
+      function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      fetch('data/changelog.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
+        var list = (d.entries || []);
+        var head = document.getElementById('changelog-heading');
+        if (head && list[0] && list[0].version) head.insertAdjacentHTML('beforeend', ' <small class="cl-latest">最新 <span translate="no">' + esc(list[0].version) + '</span></small>');
+        body.innerHTML = list.map(function (e, i) {
+          var items = (e.items || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+          return '<details class="cl-entry"' + (i === 0 ? ' open' : '') + '><summary>' + (e.version ? '<span class="cl-ver" translate="no">' + esc(e.version) + '</span>' : '') + '<span class="cl-date">' + esc(e.date) + '</span>' +
+            (i === 0 ? '<span class="cl-new">NEW</span>' : '') + '<span class="cl-title">' + esc(e.title) + '</span></summary><ul>' + items + '</ul></details>';
+        }).join('');
+      }).catch(function () { body.innerHTML = '<p class="cl-loading">更新内容を読み込めませんでした。</p>'; });
+    })();
+
+    // ===== 次のボス戦までの残り時間（data/raid.json の next_start） =====
+    (function () {
+      var box = document.getElementById('rb-countdown');
+      if (!box) return;
+      fetch('data/raid.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+        var end = d.next_start ? Date.parse(d.next_start) : NaN;
+        if (isNaN(end)) return;   // 開始日時が未設定なら表示しない
+        box.hidden = false;
+        box.innerHTML = '<span class="cd-label">⏳ 次のボス戦まで あと</span><span class="cd-time">' +
+          '<span class="cd-unit"><b translate="no" data-u="d">0</b><small>日</small></span>' +
+          '<span class="cd-unit"><b translate="no" data-u="h">0</b><small>時間</small></span>' +
+          '<span class="cd-unit"><b translate="no" data-u="m">0</b><small>分</small></span>' +
+          '<span class="cd-unit"><b translate="no" data-u="s">0</b><small>秒</small></span></span>';
+        var timer;
+        function tick() {
+          var ms = end - Date.now();
+          if (ms <= 0) { box.classList.add('cd-over'); box.innerHTML = '<span class="cd-label">🔥 ボス戦が始まりました</span>'; clearInterval(timer); return; }
+          var s = Math.floor(ms / 1000);
+          var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+          box.classList.toggle('cd-soon', ms < 86400000);
+          Object.keys(v).forEach(function (k) { var el = box.querySelector('[data-u="' + k + '"]'); if (el) el.textContent = String(v[k]); });
+        }
+        tick(); timer = setInterval(tick, 1000);
+      }).catch(function () {});
+    })();
+
     // ===== データ読み込み（data/characters.json） =====
     // モンスターのデータは script.js には書かず、data/characters.json で管理しています。
     function showDataLoadError(error) {
@@ -268,7 +311,7 @@
     // キャラ画像は images/ フォルダのWebPファイルを参照（キー → ファイルパス）
     const IMAGE_PATHS = DATA.image_paths || {};
     function getImageAsset(key) { return IMAGE_PATHS[key] || ''; }
-    // 特性の詳細（data/characters.json の trait_details。幻は変異（闇・覚醒）も基本キャラの内容を使う）
+    // 能力の詳細（data/characters.json の trait_details。幻は変異（闇・覚醒）も基本キャラの内容を使う）
     function traitDetailsFor(row) {
       const map = (DATA && DATA.trait_details) || {};
       return map[(row.raw && row.raw.base_name) || row.name] || [];
@@ -816,7 +859,7 @@ function render() {
       if (traitHost) {
         const traits = traitDetailsFor(row);
         traitHost.innerHTML = traits.length
-          ? '<section class="trait-detail"><h3>特性の詳細</h3><ul>' + traits.map(function (line) { return '<li>' + escapeHtml(line) + '</li>'; }).join('') + '</ul></section>'
+          ? '<section class="trait-detail"><h3>能力の詳細</h3><ul>' + traits.map(function (line) { return '<li>' + escapeHtml(line) + '</li>'; }).join('') + '</ul></section>'
           : '';
       }
       const source = row.raw.source_image || '出典画像パスなし';
@@ -1326,7 +1369,7 @@ function render() {
             '<span class="ab-art">' + (image ? '<img src="' + image + '" alt="' + escapeHtml(row.name) + '" loading="lazy">' : '<span class="image-placeholder">画像未提供</span>') + '</span>' +
             '<span class="ab-body"><span class="ab-head"><strong class="ab-name">' + escapeHtml(row.name) + '</strong><span class="badge ' + categoryClass(row.category) + '">' + escapeHtml(group.title === '幻キャラ' ? '幻' : row.category) + '</span></span>' +
             '<span class="ab-intro">' + escapeHtml(introText(row)) + '</span>' +
-            '<span class="ab-detail"><span class="ab-detail-title">特性の詳細</span>' + traitDetailsFor(row).map(function (line) { return '<span class="ab-detail-item">' + escapeHtml(line) + '</span>'; }).join('') + '</span>' +
+            '<span class="ab-detail"><span class="ab-detail-title">能力の詳細</span>' + traitDetailsFor(row).map(function (line) { return '<span class="ab-detail-item">' + escapeHtml(line) + '</span>'; }).join('') + '</span>' +
             '<span class="ab-more">詳細を見る →</span></span></button>';
         }).join('') + '</div>';
       }).join('');
