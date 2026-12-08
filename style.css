@@ -485,3 +485,27 @@ html,body{overflow-x:clip !important;overflow-y:visible !important}
 .cl-entry ul{margin:0 0 10px !important}
 .cl-ver,.cl-new{border-radius:999px !important}
 @media (max-width:700px){.changelog{margin:22px 4px 20px !important;padding:16px 12px 8px !important;border-radius:26px !important}.cl-entry{padding:2px 12px !important;border-radius:18px}}
+
+/* ===== 次のボス戦までの時計 ===== */
+.boss-clock{margin:16px auto 0;padding:14px 12px 12px;max-width:520px;border-radius:24px;background:rgba(5,9,22,.55);border:1px solid rgba(122,247,237,.35)}
+.boss-clock p{margin:0}
+.bc-label{color:#ffd98a;font-weight:900;font-size:.98rem}
+.bc-digits{margin:4px 0 2px !important;font-size:clamp(2.4rem,11vw,3.8rem);font-weight:900;line-height:1.15;letter-spacing:.04em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(122,247,237,.55)}
+.boss-clock.bc-soon .bc-digits{color:#ff9d9d;text-shadow:0 0 22px rgba(255,120,120,.6)}
+.bc-next{color:#b9c7dc;font-size:.9rem}
+.bc-slots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.bc-slots li{padding:4px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#b9c7dc;font-size:.88rem;font-weight:800;font-variant-numeric:tabular-nums}
+.bc-slots li.bc-on{background:#7af7ed;border-color:#7af7ed;color:#06222a}
+
+/* ===== 色別の割合：ニャンタクロース発動時 ===== */
+.rb-pct{white-space:nowrap}
+.rb-arrow{font-style:normal;color:#9fb0c9;font-weight:700}
+.rb-nyan{font-weight:800;color:#c9d4e8}
+.rb-nyan.rb-up{color:#ffd98a;text-shadow:0 0 10px rgba(255,217,138,.35)}
+.rb-nyannote{margin:6px 0 10px;padding:8px 12px;border-radius:14px;background:rgba(255,217,138,.1);border:1px solid rgba(255,217,138,.35);color:#f3e6c4;font-size:.86rem;line-height:1.6}
+.rb-name{white-space:nowrap}
+@media (max-width:560px){.rb-grid{grid-template-columns:1fr !important}.rb-meta div,.rb-hp li{flex-wrap:wrap}}
+html[lang="en"] #compare-dialog .best::after{content:"Best"}
+.rb-nyan.rb-down{color:#9fd3ff}
+.rb-est{margin-left:5px;padding:0 6px;border-radius:999px;border:1px solid rgba(159,211,255,.5);color:#9fd3ff;font-size:.62rem;font-weight:800;vertical-align:middle;white-space:nowrap}
+.rb-nyannote strong{color:#fff}

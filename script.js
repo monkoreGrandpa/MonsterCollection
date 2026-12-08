@@ -262,30 +262,32 @@
       }).catch(function () { body.innerHTML = '<p class="cl-loading">更新内容を読み込めませんでした。</p>'; });
     })();
 
-    // ===== 次のボス戦までの残り時間（data/raid.json の next_start） =====
+    // ===== 次のボス戦までの時計（開催時間：毎日 日本時間 0・4・18・21 時） =====
     (function () {
-      var box = document.getElementById('rb-countdown');
-      if (!box) return;
-      fetch('data/raid.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-        var end = d.next_start ? Date.parse(d.next_start) : NaN;
-        if (isNaN(end)) return;   // 開始日時が未設定なら表示しない
-        box.hidden = false;
-        box.innerHTML = '<span class="cd-label">⏳ 次のボス戦まで あと</span><span class="cd-time">' +
-          '<span class="cd-unit"><b translate="no" data-u="d">0</b><small>日</small></span>' +
-          '<span class="cd-unit"><b translate="no" data-u="h">0</b><small>時間</small></span>' +
-          '<span class="cd-unit"><b translate="no" data-u="m">0</b><small>分</small></span>' +
-          '<span class="cd-unit"><b translate="no" data-u="s">0</b><small>秒</small></span></span>';
-        var timer;
-        function tick() {
-          var ms = end - Date.now();
-          if (ms <= 0) { box.classList.add('cd-over'); box.innerHTML = '<span class="cd-label">🔥 ボス戦が始まりました</span>'; clearInterval(timer); return; }
-          var s = Math.floor(ms / 1000);
-          var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-          box.classList.toggle('cd-soon', ms < 86400000);
-          Object.keys(v).forEach(function (k) { var el = box.querySelector('[data-u="' + k + '"]'); if (el) el.textContent = String(v[k]); });
+      var HOURS = [0, 4, 18, 21];            // 開催時間（日本時間）。変えるときはここと index.html の表示を直す
+      var digits = document.getElementById('bc-digits'), nextEl = document.getElementById('bc-next'), slots = document.getElementById('bc-slots');
+      if (!digits || !nextEl) return;
+      var JST = 9 * 3600000, DAY = 86400000;
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function nextStart(now) {
+        var dayStart = Math.floor((now + JST) / DAY) * DAY - JST;      // 今日 0:00（日本時間）のUTCミリ秒
+        for (var d = 0; d < 3; d++) for (var i = 0; i < HOURS.length; i++) {
+          var t = dayStart + d * DAY + HOURS[i] * 3600000;
+          if (t > now) return { t: t, h: HOURS[i] };
         }
-        tick(); timer = setInterval(tick, 1000);
-      }).catch(function () {});
+      }
+      var shown = -1;
+      function tick() {
+        var now = Date.now(), n = nextStart(now), s = Math.max(0, Math.ceil((n.t - now) / 1000));
+        digits.textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60);
+        digits.parentNode.classList.toggle('bc-soon', s < 600);
+        if (shown !== n.t) {
+          shown = n.t;
+          nextEl.textContent = '次の開始：' + n.h + ':00（日本時間）';
+          if (slots) Array.prototype.forEach.call(slots.children, function (li) { li.classList.toggle('bc-on', Number(li.getAttribute('data-h')) === n.h); });
+        }
+      }
+      tick(); setInterval(tick, 1000);
     })();
 
     // ===== データ読み込み（data/characters.json） =====
