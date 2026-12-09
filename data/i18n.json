@@ -748,14 +748,56 @@
   "小数第3位までで丸めたずれは、いちばん割合の大きい色に足して、合計をぴったり100%にしています。": "Any rounding difference at the third decimal place is added to the largest color so the total is exactly 100%.",
   "この値はゲームの表示ではなく、この図鑑の計算値です。画面の説明にも書きました。": "These values are this database's calculation, not what the game shows. This is also stated in the on-screen note.",
   "🎅 ニャンタクロースをボス戦に編成して勝利すると、ゴールドが×1.2、レインボーが×1.5になります。下の色別の割合は「通常 → ニャンタクロース発動時」です。": "🎅 If you bring Nyantaclaus in your party and win a boss battle, Gold becomes ×1.2 and Rainbow becomes ×1.5. The color ratios below are shown as \"normal → with Nyantaclaus active\".",
-  "ブルー・グリーン・レッドの発動時の値は推定": " The Blue, Green and Red values with the ability active are estimates",
-  "で、今の割合の比率を保ったまま合計が100%になるように計算しました（ゲームの表示ではなく、この図鑑の計算値）。": ", calculated to keep their current proportions so that the total comes to 100% (this database's calculation, not a value shown in the game).",
   "推定": "est.",
   "ニャンタクロース発動時の青〜赤の値に「推定」を表示": "Marked the Blue-to-Red values with Nyantaclaus active as estimates",
   "ニャンタクロース発動時の、ブルー・グリーン・レッドの割合の横に「推定」の印を付けました。": "Added an \"est.\" tag next to the Blue, Green and Red ratios with Nyantaclaus active.",
-  "ボス戦タブの説明にも、「ブルー・グリーン・レッドの発動時の値は推定」と太字で書きました。ゴールドとレインボー（×1.2・×1.5）には付けていません。": "The note on the Boss tab now also says in bold that the Blue, Green and Red values with the ability active are estimates. Gold and Rainbow (×1.2 and ×1.5) are not tagged."
+  "ボス戦タブの説明にも、「ブルー・グリーン・レッドの発動時の値は推定」と太字で書きました。ゴールドとレインボー（×1.2・×1.5）には付けていません。": "The note on the Boss tab now also says in bold that the Blue, Green and Red values with the ability active are estimates. Gold and Rainbow (×1.2 and ×1.5) are not tagged.",
+  "最高の発動時の値はゲーム画面で確認した実際の値": "The Ultimate values with the ability active are the actual values confirmed on the game screen",
+  "（グリーンとレッドは変わらず、ブルーが減って合計100%）。": " (Green and Red stay the same; only Blue decreases so the total is 100%). ",
+  "初級・中級・上級の発動時の値は推定": "The Beginner, Intermediate and Advanced values with the ability active are estimates",
+  "で、最高と同じ形（ブルーだけが変わる）で計算しました。": ", calculated the same way as Ultimate (only Blue changes).",
+  "ニャンタクロース発動時の割合を、ゲーム画面の実際の値に合わせて修正": "Fixed the Nyantaclaus-active ratios to match the actual in-game values",
+  "最高の発動時の値が、ゲーム画面の実際の値（ブルー6.985%・グリーン25%・レッド50%・ゴールド17.94%・レインボー0.075%）と一致するようにしました。": "The Ultimate values with the ability active now match the actual in-game screen (Blue 6.985%, Green 25%, Red 50%, Gold 17.94%, Rainbow 0.075%).",
+  "実際は「ブルーだけが減る」仕組みだったため、グリーンとレッドは通常のまま変えず、ブルーで合計100%に合わせる計算に直しました（前の版は3色を比例で減らしていたので間違いでした）。": "In the game only Blue decreases, so Green and Red are kept as they are and Blue is adjusted to make the total 100%. (The previous version reduced all three proportionally, which was wrong.)",
+  "初級・中級・上級も同じ計算に変更。この3つの難易度は画面で未確認のため、引き続き「推定」の印を付けています。最高には「推定」を付けていません。": "Beginner, Intermediate and Advanced use the same calculation. They are not confirmed on the game screen, so they still carry the \"est.\" tag; Ultimate does not.",
+  "ボス戦時の通常キャラのステータス（No.1〜80）": "Normal characters' stats in boss battles (No.1–80)",
+  "（nは図鑑のNo.）": " (n is the dex No.)",
+  "下の表はLv1・ノーマルの値です。キャラカードの「⚔ ボス戦時」には、選んだレベルの倍率とシャイニー×2・漆黒×4・レインボー×8を掛けた値が出ます。": "The table below shows Lv1 Normal values. The \"⚔ In boss battles\" line on character cards shows the value multiplied by the chosen level multiplier and Shiny ×2, Jet-black ×4 or Rainbow ×8.",
+  "No.1〜80の一覧を開く": "Open the list for No.1–80",
+  "⚔ ボス戦時": "⚔ In boss battles",
+  "No.": "No.",
+  "ボス戦時の通常キャラ（No.1〜80）のステータスを追加": "Added boss-battle stats for normal characters (No.1–80)",
+  "ボス戦時の攻撃力＝250＋500×((n−1)÷79)＋1250×((n−1)÷79)^6、HP＝10000＋4000×((n−1)÷79)＋10000×((n−1)÷79)^6（nはNo.）を、全80キャラに当てはめました。": "Applied the boss-battle formulas to all 80 characters: Attack = 250 + 500×((n−1)÷79) + 1250×((n−1)÷79)^6, HP = 10000 + 4000×((n−1)÷79) + 10000×((n−1)÷79)^6 (n = No.).",
+  "ボス戦タブに計算式とNo.1〜80のLv1の値の一覧を追加しました（No.1は HP10,000・攻撃力250、No.80は HP24,000・攻撃力2,000）。": "Added the formulas and a list of Lv1 values for No.1–80 to the Boss tab (No.1: HP 10,000 / Attack 250; No.80: HP 24,000 / Attack 2,000).",
+  "通常キャラのカードに「⚔ ボス戦時」のHP・攻撃力を追加。選んだレベルの倍率と、シャイニー×2・漆黒×4・レインボー×8を掛けた値が出ます。": "Added \"⚔ In boss battles\" HP and Attack to normal-character cards, multiplied by the chosen level multiplier and Shiny ×2 / Jet-black ×4 / Rainbow ×8.",
+  "です（グリーンとレッドは変わらず、ブルーが減って合計100%）。": " (Green and Red stay the same; only Blue decreases so the total is 100%). ",
+  "攻撃力 ＝ 250 ＋ 500 × ((n − 1) ÷ 79) ＋ 1250 × ((n − 1) ÷ 79)": "Attack = 250 + 500 × ((n − 1) ÷ 79) + 1250 × ((n − 1) ÷ 79)",
+  "HP ＝ 10000 ＋ 4000 × ((n − 1) ÷ 79) ＋ 10000 × ((n − 1) ÷ 79)": "HP = 10000 + 4000 × ((n − 1) ÷ 79) + 10000 × ((n − 1) ÷ 79)",
+  "⚔ ボス戦時のステータス": "⚔ Stats in Boss Battles",
+  "ボス戦のLv倍率": "Boss battle level multiplier",
+  "ボス戦の変異倍率": "Boss battle variant multiplier",
+  "ボス戦のHP": "Boss battle HP",
+  "ボス戦の攻撃力": "Boss battle attack",
+  "ボス戦の凸": "Boss battle LB",
+  "Lv100未満は概算": "Approx. below Lv100",
+  "Lv100未満は概算です（70〜100のどこかで式が変わるため、正確なのはLv100以上）。": "Below Lv100 the values are approximate (the formula changes somewhere between Lv70 and 100, so only Lv100 and above is exact).",
+  "このキャラのボス戦の基準値は未判明のため、倍率だけ表示しています。": "The boss-battle base values for this character are unknown, so only multipliers are shown.",
+  "HP倍率": "HP multiplier",
+  "攻撃力倍率": "Attack multiplier"
  },
  "patterns": [
+  [
+   "^HP ×([\\d.]+) ／ 攻撃力 ×([\\d.]+)$",
+   "HP ×$1 / Attack ×$2"
+  ],
+  [
+   "^HP ×([\\d.]+) ／ 攻撃力は増えない ／ 回避率 \\+(\\d+)%$",
+   "HP ×$1 / Attack does not increase / Evasion +$2%"
+  ],
+  [
+   "^Lv\\.(\\d+)（概算）$",
+   "Lv.$1 (approx.)"
+  ],
   [
    "^次の開始：(\\d+:\\d+)（日本時間）$",
    "Next start: $1 (JST)"

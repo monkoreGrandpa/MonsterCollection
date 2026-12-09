@@ -84,17 +84,13 @@ for L in R['levels']:
     hprows=''.join(f'<li><span>{n}人</span>'+(f'<strong>{hp[str(n)]}</strong><small class="rb-time">{tm(hp[str(n)],L["dps"],int(n))}</small>' if str(n) in hp else '<em class="rb-na">未提供</em>')+'</li>' for n in R['players'])
     from decimal import Decimal
     NYAN={'ゴールド':Decimal('1.2'),'レインボー':Decimal('1.5')}   # ニャンタクロース発動時の倍率
-    # ゴールド・レインボーを倍率どおり増やし、残り（ブルー・グリーン・レッド）は比率を保ったまま減らして合計を100%にする
+    # ゴールド・レインボーは倍率どおり。グリーン・レッドは変わらず、ブルーが残りを吸収して合計100%（最高の実画面で確認）
     base={c:Decimal(p) for c,p in L['rates']}
-    up={c:base[c]*NYAN[c] for c in NYAN}
-    rest=[c for c in base if c not in NYAN]
-    k=(Decimal(100)-sum(up.values()))/sum(base[c] for c in rest)
-    Q=Decimal('0.001')
-    nv={c:(up[c] if c in NYAN else base[c]*k).quantize(Q) for c in base}
-    gap=Decimal(100)-sum(nv.values())                       # 丸めのずれは、いちばん大きい色で吸収して合計をぴったり100に
-    big=max(rest,key=lambda c:nv[c]); nv[big]+=gap
+    nv={c:(base[c]*NYAN[c] if c in NYAN else base[c]) for c in base}
+    nv['ブルー']=Decimal(100)-sum(v for c,v in nv.items() if c!='ブルー')
+    CONFIRMED=(L['n']==4)   # 最高はゲーム画面の実測値
     def nyan(c,p): return format(nv[c].normalize(),'f')
-    rows=''.join(f'<li class="rb-row rb-{CK[c]}"><span class="rb-name">{e(c)}</span><span class="rb-pct">{p}%<em class="rb-arrow" aria-hidden="true"> → </em><b class="rb-nyan{" rb-up" if c in NYAN else (" rb-down" if nv[c]!=base[c] else "")}">{nyan(c,p)}%</b>{"" if c in NYAN else '<small class="rb-est">推定</small>'}</span><i class="rb-bar" style="--w:{p}%"></i></li>' for c,p in L['rates'])
+    rows=''.join(f'<li class="rb-row rb-{CK[c]}"><span class="rb-name">{e(c)}</span><span class="rb-pct">{p}%<em class="rb-arrow" aria-hidden="true"> → </em><b class="rb-nyan{" rb-up" if c in NYAN else (" rb-down" if nv[c]!=base[c] else "")}">{nyan(c,p)}%</b>{"" if (c in NYAN or CONFIRMED) else '<small class="rb-est">推定</small>'}</span><i class="rb-bar" style="--w:{p}%"></i></li>' for c,p in L['rates'])
     cards+=f'''
         <article class="rb-card {L['cls']}">
           <div class="rb-head"><span class="rb-badge">{L['n']}</span><h3>{e(L['name'])}</h3></div>
@@ -119,15 +115,31 @@ lv=R['levels']; names='・'.join(L['name'] for L in lv)
 dps='、'.join(f"{L['name']}{L['dps']}" for L in lv)
 hpknown='、'.join(f"{L['name']}は"+'・'.join(f"{n}人{L['hp'][str(n)]}" for n in sorted(int(k) for k in L['hp'])) for L in lv if L.get('hp'))
 hptext=f"ボスHPは人数別に載せています。{hpknown}で、ほかの人数・難易度は未提供です。" if hpknown else "ボスHPは人数別の欄を用意していますが、現在はすべて未提供です。"
+_C=json.load(open(os.path.join(ROOT,'data','characters.json'),encoding='utf-8'))['normal_monsters']
+def _fl(x):
+    from decimal import Decimal,ROUND_FLOOR
+    q=Decimal(repr(x)).quantize(Decimal('0.1'),rounding=ROUND_FLOOR)
+    t=format(q,',f'); return t[:-2] if t.endswith('.0') else t
+def _bn(n):
+    t=(n-1)/79; return 10000+4000*t+10000*t**6, 250+500*t+1250*t**6
+bn_rows=''.join('<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(c['no'],e(c['name']),_fl(_bn(c['no'])[0]),_fl(_bn(c['no'])[1])) for c in _C)
 raid=f'''<!-- RAID-BOSS:START -->
     <section class="raid-boss" id="raid-boss" data-tab="boss" aria-labelledby="raid-boss-heading">
       <h2 id="raid-boss-heading">レイドボス（{e(R['opponent'])}）の難易度・推奨DPS・ボスHP・色別の割合</h2>
       <p>モンコレ（MONSTER COLLECTION）のレイドボスの相手は{e(R['opponent'])}です。初級・中級・上級・最高の{len(lv)}つの難易度から選べ、1人あたりの推奨DPSは{dps}。どの難易度も勝利するとチケットを1枚もらえます。{hptext}難易度ごとのブルー・グリーン・レッド・ゴールド・レインボーの割合は下のとおりです。</p>
-      <p class="rb-nyannote">🎅 ニャンタクロースをボス戦に編成して勝利すると、ゴールドが×1.2、レインボーが×1.5になります。下の色別の割合は「通常 → ニャンタクロース発動時」です。<strong>ブルー・グリーン・レッドの発動時の値は推定</strong>で、今の割合の比率を保ったまま合計が100%になるように計算しました（ゲームの表示ではなく、この図鑑の計算値）。</p>
+      <p class="rb-nyannote">🎅 ニャンタクロースをボス戦に編成して勝利すると、ゴールドが×1.2、レインボーが×1.5になります。下の色別の割合は「通常 → ニャンタクロース発動時」です。<strong>最高の発動時の値はゲーム画面で確認した実際の値</strong>です（グリーンとレッドは変わらず、ブルーが減って合計100%）。<strong>初級・中級・上級の発動時の値は推定</strong>で、最高と同じ形（ブルーだけが変わる）で計算しました。</p>
       <p class="rb-timenote">⏱ 倒すまでの目安は「ボスHP ÷（推奨DPS × 人数）」の計算値です。推奨DPSは1人分なので、人数をかけています。実際の戦闘時間とは異なります。</p>
       <div class="rb-grid">{cards}
       </div>{dice_html}
       <p class="rb-note">※ ゲームの「ボス戦の難易度を選択」画面の表示をそのまま転記しています。色別の割合は画面に見出しがなく、何の割合か（ドロップ対象など）は未確認です。数値が多少ずれている場合があります。</p>
+    </section>
+    <section class="bn-section" data-tab="boss" aria-labelledby="bn-heading">
+      <h2 id="bn-heading">ボス戦時の通常キャラのステータス（No.1〜80）</h2>
+      <p class="bn-formula">攻撃力 ＝ 250 ＋ 500 × ((n − 1) ÷ 79) ＋ 1250 × ((n − 1) ÷ 79)<sup>6</sup><br>HP ＝ 10000 ＋ 4000 × ((n − 1) ÷ 79) ＋ 10000 × ((n − 1) ÷ 79)<sup>6</sup>（nは図鑑のNo.）</p>
+      <p class="bn-note">下の表はLv1・ノーマルの値です。キャラカードの「⚔ ボス戦時」には、選んだレベルの倍率とシャイニー×2・漆黒×4・レインボー×8を掛けた値が出ます。</p>
+      <details class="bn-details"><summary>No.1〜80の一覧を開く</summary>
+      <div class="bn-wrap"><table class="bn-table"><thead><tr><th>No.</th><th>名前</th><th>HP</th><th>攻撃力</th></tr></thead><tbody>{bn_rows}</tbody></table></div>
+      </details>
     </section>
     <!-- RAID-BOSS:END -->'''
 

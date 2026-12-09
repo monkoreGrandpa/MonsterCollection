@@ -509,3 +509,30 @@ html[lang="en"] #compare-dialog .best::after{content:"Best"}
 .rb-nyan.rb-down{color:#9fd3ff}
 .rb-est{margin-left:5px;padding:0 6px;border-radius:999px;border:1px solid rgba(159,211,255,.5);color:#9fd3ff;font-size:.62rem;font-weight:800;vertical-align:middle;white-space:nowrap}
 .rb-nyannote strong{color:#fff}
+.bn-section{margin-top:18px;padding:16px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(10,18,30,.72)}
+.bn-section h2{margin:0 0 8px;font-size:1.1rem}
+.bn-formula{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:.9rem;line-height:1.8;overflow-wrap:anywhere}
+.bn-note{margin:0 0 10px;font-size:.85rem;opacity:.85}
+.bn-details summary{cursor:pointer;font-weight:800;padding:6px 0}
+.bn-wrap{max-height:420px;overflow:auto;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+.bn-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.bn-table th,.bn-table td{padding:6px 10px;text-align:right;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap}
+.bn-table th:nth-child(2),.bn-table td:nth-child(2){text-align:left}
+.bn-table thead th{position:sticky;top:0;background:#14233a}
+.card-boss-stats{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:6px;padding:5px 8px;border-radius:10px;background:rgba(255,200,90,.1);border:1px solid rgba(255,200,90,.3);font-size:.78rem}
+.card-boss-stats b{color:#ffd37a}
+
+/* ===== ボス戦時のステータス ===== */
+.card-boss-stats{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.boss-approx{flex-basis:100%;color:var(--gold);font-size:.72rem;font-weight:700}
+.boss-panel{margin:14px 0;padding:14px;border:1px solid rgba(255,217,138,.45);border-radius:16px;background:rgba(255,217,138,.06)}
+.boss-panel h3{margin:0 0 10px;font-size:1.05rem}
+.boss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.boss-grid>div{padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.28)}
+.boss-grid small{display:block;color:var(--muted);font-weight:700}
+.boss-grid b{display:block;margin-top:2px;font-size:1.05rem;line-height:1.5}
+.boss-approx-note{margin:10px 0 0;color:var(--gold);font-size:.85rem;font-weight:700;line-height:1.6}
+.boss-table{width:100%;min-width:0 !important;margin-top:10px;border-collapse:collapse}
+.boss-table th,.boss-table td{padding:8px 10px;text-align:right;white-space:nowrap}
+.boss-table th:first-child,.boss-table td:first-child{text-align:left}
+.boss-table tr.now td{background:rgba(61,232,222,.12)}

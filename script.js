@@ -349,6 +349,25 @@
     document.getElementById('hero-monster-2').src = getImageAsset('boss-1');
     document.getElementById('hero-monster-3').src = getImageAsset('legend-9');
 
+    // ===== ボス戦時の倍率（ユーザー検証値） =====
+    // Lv100：攻撃力×2・HP×1.4 ／ Lv150：攻撃力×3・HP×1.8。Lv100〜150は直線。
+    // Lv1〜70と100〜150で相関が違い、70〜100のどこかで式が変わる。正確なのはLv100以上で、100未満は直線の概算。
+    const BOSS_VARIANT_MULT = { 'ノーマル': 1, 'シャイニー': 1.25, '漆黒': 1.5, 'レインボー': 2 };
+    function bossLevelMultiplier(level, field){
+      if (level >= 100) return field === 'hp' ? 0.6 + 0.008 * level : level / 50;
+      const t = (level - 1) / 99;
+      return field === 'hp' ? 1 + 0.4 * t : 1 + t;
+    }
+    // 凸（ボス戦）：1凸ごとにHP+5%・回避率+2%。攻撃力は増えない。
+    function bossDupeMultiplier(dupes, field){ return field === 'hp' ? 1 + 0.05 * dupes : 1; }
+    function bossEvasionBonus(dupes){ return 2 * dupes; }
+    window.bossLevelMultiplier = bossLevelMultiplier;
+    // ボス戦時の通常キャラ（No.1〜80）の基礎ステータス。t = (n-1)/79
+    function bossBase(n){
+      const t = (Number(n) - 1) / 79, t6 = Math.pow(t, 6);
+      return { power: 250 + 500 * t + 1250 * t6, hp: 10000 + 4000 * t + 10000 * t6 };
+    }
+    window.bossBase = bossBase;
     const normalRows = DATA.normal_monsters.map(function (item) {
       return {
         key: 'normal-' + item.no,
@@ -384,7 +403,8 @@
       return normalBaseRows.map(function (row) {
         const scaledHp = multiplyStat(row.raw.base_hp, rule.multiplier);
         const scaledPower = multiplyStat(row.raw.base_power, rule.multiplier);
-        const raw = Object.assign({}, row.raw, { category: rule.category, captured_variant: rule.variant, base_hp: scaledHp, base_power: scaledPower });
+        const bb = bossBase(row.raw.no);
+        const raw = Object.assign({}, row.raw, { category: rule.category, captured_variant: rule.variant, base_hp: scaledHp, base_power: scaledPower, boss_hp: bb.hp * (BOSS_VARIANT_MULT[rule.variant] ?? 1), boss_power: bb.power * (BOSS_VARIANT_MULT[rule.variant] ?? 1) });
         return Object.assign({}, row, {
           key: row.key + '-' + rule.category,
           imageKey: row.imageKey,
@@ -683,6 +703,8 @@ function render() {
           const value = base * levelMultiplier(cardLevel) * (cardIsLegendOrPhantom ? duplicateMultiplier(cardDupes) : 1);
           return formatCompact(value);
         };
+        const bossLine = (row.raw && row.raw.boss_hp != null)
+          ? '<div class="card-boss-stats"><b>⚔ ボス戦時</b><span>HP ' + escapeHtml(formatCompact(row.raw.boss_hp * bossLevelMultiplier(cardLevel, 'hp'))) + '</span><span>攻撃力 ' + escapeHtml(formatCompact(row.raw.boss_power * bossLevelMultiplier(cardLevel, 'power'))) + '</span>' + (cardLevel > 1 && cardLevel < 100 ? '<small class="boss-approx">Lv100未満は概算</small>' : '') + '</div>' : '';
         const cardMultiplierText = 'Lv.' + cardLevel + ' · ×' + trim(levelMultiplier(cardLevel)) +
           (cardIsLegendOrPhantom ? ' · ' + cardDupes + '凸 ×' + trim(duplicateMultiplier(cardDupes)) : '');
         return '<article class="monster-card ' + categoryClass(row.category) + '" data-key="' + escapeHtml(row.key) + '">' +
@@ -694,6 +716,7 @@ function render() {
           (row.rainbowEquivalent != null ? '<div class="rainbow-equivalent-note">レインボー No.' + String(row.rainbowEquivalent).padStart(3, '0') + ' 相当（攻撃力基準・目安）</div>' : '') +
           '<h3>' + escapeHtml(row.name) + '</h3><p class="card-variant">' + escapeHtml(row.rarityVariant) + '</p>' +
           '<div class="card-level">' + escapeHtml(cardMultiplierText) + '</div><div class="card-stats"><span class="card-stat"><small>HP</small><strong>' + escapeHtml(cardStatText('hp')) + '</strong></span><span class="card-stat"><small>攻撃力</small><strong>' + escapeHtml(cardStatText('power')) + '</strong>' + (abilityActivatedPowerText(row, cardLevel, cardDupes) ? '<small class="card-ability-power">能力発動時 ' + escapeHtml(abilityActivatedPowerText(row, cardLevel, cardDupes).replace(/[（）]/g,'').replace(/^能力発動時/,'')) + '</small>' : '') + '</span></div>' +
+          bossLine +
           (shouldShowAbility(row) ? '<section class="card-ability"><small>固有能力・効果</small><p>' + escapeHtml(row.effect || '能力情報未提供') + '</p></section>' : '') +
           '<p class="card-chance"><small>確率</small>' + escapeHtml(row.chance) + '</p><div class="card-status"><span class="badge status ' + status.css + '">' + escapeHtml(status.label) + '</span><span class="card-index">詳細を見る →</span></div>' +
           '</div></button></article>';
@@ -802,6 +825,32 @@ function render() {
           updateDuoStats();
         });
       };
+      // ボス戦時のステータス（倍率とLv別の早見表）
+      const updateBossPanel = function(level, dupes){
+        const host = document.getElementById('boss-panel'); if (!host) return;
+        const special = hasDupe(row), hasBase = row.raw && row.raw.boss_hp != null;
+        const fm = function(n){ return trim(Math.round(n * 1000) / 1000); };
+        const lvHp = bossLevelMultiplier(level, 'hp'), lvAt = bossLevelMultiplier(level, 'power');
+        let g = '<div><small>ボス戦のLv倍率</small><b>HP ×' + fm(lvHp) + ' ／ 攻撃力 ×' + fm(lvAt) + '</b></div>';
+        const vm = BOSS_VARIANT_MULT[row.variant];
+        if (hasBase && vm && vm !== 1) g += '<div><small>ボス戦の変異倍率</small><b>×' + fm(vm) + '</b></div>';
+        if (hasBase) {
+          g += '<div><small>ボス戦のHP</small><b>' + escapeHtml(formatCompact(row.raw.boss_hp * lvHp)) + '</b></div>';
+          g += '<div><small>ボス戦の攻撃力</small><b>' + escapeHtml(formatCompact(row.raw.boss_power * lvAt)) + '</b></div>';
+        }
+        if (special) g += '<div><small>ボス戦の凸</small><b>HP ×' + fm(bossDupeMultiplier(dupes, 'hp')) + ' ／ 攻撃力は増えない ／ 回避率 +' + bossEvasionBonus(dupes) + '%</b></div>';
+        const lvs = [1, 50, 100, 125, 150];
+        let t = '<table class="boss-table"><thead><tr><th>Lv</th><th>HP倍率</th><th>攻撃力倍率</th>' + (hasBase ? '<th>HP</th><th>攻撃力</th>' : '') + '</tr></thead><tbody>';
+        lvs.forEach(function(l){
+          t += '<tr' + (l === level ? ' class="now"' : '') + '><td>Lv.' + l + (l > 1 && l < 100 ? '（概算）' : '') + '</td><td>×' + fm(bossLevelMultiplier(l, 'hp')) + '</td><td>×' + fm(bossLevelMultiplier(l, 'power')) + '</td>' +
+            (hasBase ? '<td>' + escapeHtml(formatCompact(row.raw.boss_hp * bossLevelMultiplier(l, 'hp') * (special ? bossDupeMultiplier(dupes, 'hp') : 1))) + '</td><td>' + escapeHtml(formatCompact(row.raw.boss_power * bossLevelMultiplier(l, 'power'))) + '</td>' : '') + '</tr>';
+        });
+        t += '</tbody></table>';
+        host.innerHTML = '<h3>⚔ ボス戦時のステータス</h3><div class="boss-grid">' + g + '</div>' +
+          (level > 1 && level < 100 ? '<p class="boss-approx-note">Lv100未満は概算です（70〜100のどこかで式が変わるため、正確なのはLv100以上）。</p>' : '') +
+          (hasBase ? '' : '<p class="boss-approx-note">このキャラのボス戦の基準値は未判明のため、倍率だけ表示しています。</p>') +
+          '<div class="up-scroll">' + t + '</div>';
+      };
       const updateDetailStats = function(level, dupes){
         const levelLabel = document.getElementById('level-multiplier-label');
         const dupeLabel = document.getElementById('dupe-multiplier-label');
@@ -812,8 +861,11 @@ function render() {
         if (hp) hp.textContent = statText('hp', level, dupes);
         if (power) power.textContent = statText('power', level, dupes) + (isMiconPonja ? '（' + abilityPowerText(level, dupes) + '）' : abilityActivatedPowerText(row, level, dupes));
         updateDuoStats();
+        updateBossPanel(level, dupes);
       };
       elements.levelPanelHost.innerHTML = '<section class="level-panel"><div><label for="monster-level-input">個体レベル設定</label><div class="level-controls"><input id="monster-level-input" type="number" min="1" max="150" step="1" value="' + currentLevel + '" inputmode="numeric"><button type="button" class="input-clear" id="clear-monster-level" aria-label="レベル入力をクリア" title="入力をクリア">×</button><span class="level-multiplier" id="level-multiplier-label">Lv倍率 ×' + trim(levelMultiplier(currentLevel)) + '</span></div></div><div class="level-multiplier" id="level-current-label">Lv.' + currentLevel + '</div>' + (isLegendOrPhantom ? '<div><label for="monster-dupe-input">凸数設定（0〜10凸）</label><div class="level-controls"><input id="monster-dupe-input" type="number" min="0" max="10" step="1" value="' + currentDupes + '" inputmode="numeric"><button type="button" class="input-clear" id="clear-monster-dupe" aria-label="凸数入力をクリア" title="入力をクリア">×</button><span class="level-multiplier" id="dupe-multiplier-label">凸倍率 ×' + trim(duplicateMultiplier(currentDupes)) + '</span></div><small class="muted">計算式：1＋0.05×凸数（0凸＝1倍／10凸＝1.5倍）</small></div>' : '') + '<div class="level-result"><div><small>適用後 HP</small><strong id="level-hp-result">' + escapeHtml(statText('hp',currentLevel,currentDupes)) + '</strong></div><div><small>適用後 攻撃力</small><strong id="level-power-result">' + escapeHtml(statText('power',currentLevel,currentDupes) + (isMiconPonja ? '（' + abilityPowerText(currentLevel,currentDupes) + '）' : abilityActivatedPowerText(row,currentLevel,currentDupes))) + '</strong></div></div></section>';
+      elements.levelPanelHost.insertAdjacentHTML('beforeend', '<section class="boss-panel" id="boss-panel"></section>');
+      updateBossPanel(currentLevel, currentDupes);
       const bindInputClear = function(buttonId, inputId, resetValue){
         const button = document.getElementById(buttonId);
         const input = document.getElementById(inputId);
