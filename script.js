@@ -250,15 +250,39 @@
       var body = document.getElementById('changelog-body');
       if (!body) return;
       function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      var SEEN_KEY = 'monkore-changelog-seen';
+      function getSeen() { try { return localStorage.getItem(SEEN_KEY); } catch (_) { return null; } }
+      function setSeen(v) { try { localStorage.setItem(SEEN_KEY, v); } catch (_) {} }
       fetch('data/changelog.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
         var list = (d.entries || []);
         var head = document.getElementById('changelog-heading');
-        if (head && list[0] && list[0].version) head.insertAdjacentHTML('beforeend', ' <small class="cl-latest">最新 <span translate="no">' + esc(list[0].version) + '</span></small>');
+        var latest = list[0] && list[0].version ? list[0].version : '';
+        // まだ見ていない更新の数（初めての人は最新の1件だけNEW）
+        var seen = getSeen(), newCount = 0;
+        if (list.length) {
+          if (seen === null) newCount = 1;
+          else { var si = list.findIndex(function (e) { return e.version === seen; }); newCount = si === -1 ? 1 : si; }
+        }
+        var unseen = newCount > 0;
+        if (head) {
+          if (latest) head.insertAdjacentHTML('beforeend', ' <small class="cl-latest">最新 <span translate="no">' + esc(latest) + '</span></small>');
+          head.insertAdjacentHTML('beforeend', '<span class="cl-new cl-head-new"' + (unseen ? '' : ' hidden') + '>NEW</span><button type="button" class="cl-toggle" id="cl-toggle" aria-expanded="false" aria-controls="changelog-body">▼ 開く</button>');
+        }
         body.innerHTML = list.map(function (e, i) {
           var items = (e.items || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
           return '<details class="cl-entry"' + (i === 0 ? ' open' : '') + '><summary>' + (e.version ? '<span class="cl-ver" translate="no">' + esc(e.version) + '</span>' : '') + '<span class="cl-date">' + esc(e.date) + '</span>' +
-            (i === 0 ? '<span class="cl-new">NEW</span>' : '') + '<span class="cl-title">' + esc(e.title) + '</span></summary><ul>' + items + '</ul></details>';
+            (i < newCount ? '<span class="cl-new cl-entry-new">NEW</span>' : '') + '<span class="cl-title">' + esc(e.title) + '</span></summary><ul>' + items + '</ul></details>';
         }).join('');
+        body.hidden = true;
+        var btn = document.getElementById('cl-toggle'), headNew = head && head.querySelector('.cl-head-new');
+        function setOpen(open) {
+          body.hidden = !open;
+          btn.setAttribute('aria-expanded', String(open));
+          btn.textContent = open ? '▲ 閉じる' : '▼ 開く';
+          if (open) { if (latest) setSeen(latest); if (headNew) headNew.hidden = true; }
+          else { body.querySelectorAll('.cl-entry-new').forEach(function (n) { n.remove(); }); }   // 見終わったらNEWを消す
+        }
+        if (btn) btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
       }).catch(function () { body.innerHTML = '<p class="cl-loading">更新内容を読み込めませんでした。</p>'; });
     })();
 
@@ -345,9 +369,9 @@
     document.getElementById('legend-count').textContent = DATA.totals.legends;
     document.getElementById('phantom-count').textContent = DATA.totals.phantom_records;
     document.getElementById('boss-count').textContent = DATA.totals.bosses || DATA.bosses.length;
-    document.getElementById('hero-monster-1').src = getImageAsset('legend-10');
+    document.getElementById('hero-monster-1').src = getImageAsset('normal-76');
     document.getElementById('hero-monster-2').src = getImageAsset('boss-1');
-    document.getElementById('hero-monster-3').src = getImageAsset('legend-9');
+    document.getElementById('hero-monster-3').src = getImageAsset('legend-11');
 
     // ===== ボス戦時の倍率（ユーザー検証値） =====
     // Lv100：攻撃力×2・HP×1.4 ／ Lv150：攻撃力×3・HP×1.8。Lv100〜150は直線。
@@ -359,6 +383,15 @@
       return field === 'hp' ? 1 + 0.4 * t : 1 + t;
     }
     // 凸（ボス戦）：1凸ごとにHP+5%・回避率+2%。攻撃力は増えない。
+    // ボス戦時の基準値。通常キャラはそのまま、伝説・幻・ボスは「レインボー No.xx 相当」のキャラの値（目安）を使う。
+    function bossBaseFor(row){
+      if (!row) return null;
+      if (row.raw && row.raw.boss_hp != null) return { hp: row.raw.boss_hp, power: row.raw.boss_power, estimated: false };
+      if (row.rainbowEquivalent != null) { const b = bossBase(row.rainbowEquivalent); const m = BOSS_VARIANT_MULT['レインボー']; return { hp: b.hp * m, power: b.power * m, estimated: true, no: row.rainbowEquivalent }; }
+      return null;
+    }
+    // 攻撃力に倍率がかかる能力を持つキャラの、能力発動時の倍率（なければ null）
+    function abilityMultFor(row){ const m = window.ABILITY_POWER_MULTIPLIERS && row ? window.ABILITY_POWER_MULTIPLIERS[row.name] : null; return (m === undefined || m === null) ? null : m; }
     function bossDupeMultiplier(dupes, field){ return field === 'hp' ? 1 + 0.05 * dupes : 1; }
     function bossEvasionBonus(dupes){ return 2 * dupes; }
     window.bossLevelMultiplier = bossLevelMultiplier;
@@ -703,8 +736,15 @@ function render() {
           const value = base * levelMultiplier(cardLevel) * (cardIsLegendOrPhantom ? duplicateMultiplier(cardDupes) : 1);
           return formatCompact(value);
         };
-        const bossLine = (row.raw && row.raw.boss_hp != null)
-          ? '<div class="card-boss-stats"><b>⚔ ボス戦時</b><span>HP ' + escapeHtml(formatCompact(row.raw.boss_hp * bossLevelMultiplier(cardLevel, 'hp'))) + '</span><span>攻撃力 ' + escapeHtml(formatCompact(row.raw.boss_power * bossLevelMultiplier(cardLevel, 'power'))) + '</span>' + (cardLevel > 1 && cardLevel < 100 ? '<small class="boss-approx">Lv100未満は概算</small>' : '') + '</div>' : '';
+        const bbCard = bossBaseFor(row);
+        const bossLine = bbCard ? (function(){
+          const hpV = bbCard.hp * bossLevelMultiplier(cardLevel, 'hp') * (cardIsLegendOrPhantom ? bossDupeMultiplier(cardDupes, 'hp') : 1);
+          const atV = bbCard.power * bossLevelMultiplier(cardLevel, 'power');
+          return '<div class="card-boss-stats"><b class="boss-title">⚔ ボス戦時' + (bbCard.estimated ? ' <em>目安</em>' : '') + '</b>' +
+            '<div class="boss-stat-row"><span class="boss-stat"><small>HP</small><strong>' + escapeHtml(formatCompact(hpV)) + '</strong></span><span class="boss-stat"><small>攻撃力</small><strong>' + escapeHtml(formatCompact(atV)) + '</strong>' + (abilityMultFor(row) !== null ? '<span class="boss-ability">能力発動時 ' + escapeHtml(formatCompact(atV * abilityMultFor(row))) + '</span>' : '') + '</span></div>' +
+            (cardIsLegendOrPhantom && cardDupes > 0 ? '<small class="boss-approx">回避率 +' + bossEvasionBonus(cardDupes) + '%</small>' : '') +
+            (cardLevel > 1 && cardLevel < 100 ? '<small class="boss-approx">Lv100未満は概算</small>' : '') + '</div>';
+        })() : '';
         const cardMultiplierText = 'Lv.' + cardLevel + ' · ×' + trim(levelMultiplier(cardLevel)) +
           (cardIsLegendOrPhantom ? ' · ' + cardDupes + '凸 ×' + trim(duplicateMultiplier(cardDupes)) : '');
         return '<article class="monster-card ' + categoryClass(row.category) + '" data-key="' + escapeHtml(row.key) + '">' +
@@ -787,6 +827,12 @@ function render() {
         duoSettings[member].level = Math.max(1,Math.min(150,Math.floor(Number(duoSettings[member].level)||duoDefaults.level)));
         duoSettings[member].dupes = Math.max(0,Math.min(10,Math.floor(Number(duoSettings[member].dupes)||0)));
       });
+      // ミコン・ポンジャのボス戦時：基準値は「真の力」から、他の伝説・幻と同じ方法（レインボー No.xx 相当）で出した目安
+      const duoBossStats = function(level, dupes){
+        const eq = getRainbowEquivalent(DUO_TRUE_ATTACK), b = bossBase(eq), m = BOSS_VARIANT_MULT['レインボー'];
+        const lvHp = bossLevelMultiplier(level, 'hp'), lvAt = bossLevelMultiplier(level, 'power');
+        return { hp: b.hp * m * lvHp * bossDupeMultiplier(dupes, 'hp'), power: b.power * m * lvAt, lvHp: lvHp, lvAt: lvAt, no: eq };
+      };
       const updateDuoStats = function(){
         const panel = document.getElementById('micon-ponja-duo-panel');
         if (!panel) return;
@@ -802,6 +848,18 @@ function render() {
           const multiplier = document.getElementById('duo-' + member + '-multiplier');
           if (hp) hp.innerHTML = formatCompact(DUO_TRUE_HP * levelMultiplier(setting.level) * duplicateMultiplier(setting.dupes)) + ' <span class="duo-estimated-label">(推定)</span>';
           if (power) power.textContent = value;
+          const bhp = document.getElementById('duo-' + member + '-boss-hp'), bpw = document.getElementById('duo-' + member + '-boss-power'), bnote = document.getElementById('duo-' + member + '-boss-note');
+          if (bhp && bpw) {
+            const bd = duoBossStats(setting.level, setting.dupes);
+            bhp.textContent = formatCompact(bd.hp); bpw.textContent = formatCompact(bd.power);
+            if (bnote) {
+              const fm3 = function(n){ return trim(Math.round(n * 1000) / 1000); };
+              const parts = ['Lv倍率 HP ×' + fm3(bd.lvHp) + ' ／ 攻撃力 ×' + fm3(bd.lvAt), '凸 HP ×' + fm3(bossDupeMultiplier(setting.dupes, 'hp')) + '（攻撃力は増えない）'];
+              if (setting.dupes > 0) parts.push('回避率 +' + bossEvasionBonus(setting.dupes) + '%');
+              if (setting.level > 1 && setting.level < 100) parts.push('Lv100未満は概算');
+              bnote.innerHTML = parts.map(function(t){ return '<span>' + escapeHtml(t) + '</span>'; }).join('');
+            }
+          }
           if (multiplier) multiplier.textContent = 'Lv倍率 ×' + trim(levelMultiplier(setting.level)) + ' ／ 凸倍率 ×' + trim(duplicateMultiplier(setting.dupes));
         });
       };
@@ -825,31 +883,33 @@ function render() {
           updateDuoStats();
         });
       };
-      // ボス戦時のステータス（倍率とLv別の早見表）
+      // ボス戦時のステータス（大きな数値＋倍率＋Lv別の早見表）
       const updateBossPanel = function(level, dupes){
         const host = document.getElementById('boss-panel'); if (!host) return;
-        const special = hasDupe(row), hasBase = row.raw && row.raw.boss_hp != null;
+        const special = hasDupe(row), bb = bossBaseFor(row);
         const fm = function(n){ return trim(Math.round(n * 1000) / 1000); };
         const lvHp = bossLevelMultiplier(level, 'hp'), lvAt = bossLevelMultiplier(level, 'power');
+        const dHp = special ? bossDupeMultiplier(dupes, 'hp') : 1;
+        let html = '<h3>⚔ ボス戦時のステータス' + (bb && bb.estimated ? ' <em>目安</em>' : '') + '</h3>';
+        if (bb) {
+          html += '<div class="boss-tiles"><div><small>ボス戦のHP</small><strong>' + escapeHtml(formatCompact(bb.hp * lvHp * dHp)) + '</strong></div><div><small>ボス戦の攻撃力</small><strong>' + escapeHtml(formatCompact(bb.power * lvAt)) + '</strong>' + (abilityMultFor(row) !== null ? '<span class="boss-ability">能力発動時 ' + escapeHtml(formatCompact(bb.power * lvAt * abilityMultFor(row))) + '</span>' : '') + '</div></div>';
+          if (bb.estimated) html += '<p class="boss-approx-note">ボス戦の基準値は、レインボー No.' + String(bb.no).padStart(3, '0') + ' 相当のキャラの値から計算した目安です。</p>';
+        }
         let g = '<div><small>ボス戦のLv倍率</small><b>HP ×' + fm(lvHp) + ' ／ 攻撃力 ×' + fm(lvAt) + '</b></div>';
         const vm = BOSS_VARIANT_MULT[row.variant];
-        if (hasBase && vm && vm !== 1) g += '<div><small>ボス戦の変異倍率</small><b>×' + fm(vm) + '</b></div>';
-        if (hasBase) {
-          g += '<div><small>ボス戦のHP</small><b>' + escapeHtml(formatCompact(row.raw.boss_hp * lvHp)) + '</b></div>';
-          g += '<div><small>ボス戦の攻撃力</small><b>' + escapeHtml(formatCompact(row.raw.boss_power * lvAt)) + '</b></div>';
-        }
-        if (special) g += '<div><small>ボス戦の凸</small><b>HP ×' + fm(bossDupeMultiplier(dupes, 'hp')) + ' ／ 攻撃力は増えない ／ 回避率 +' + bossEvasionBonus(dupes) + '%</b></div>';
+        if (bb && !bb.estimated && vm && vm !== 1) g += '<div><small>ボス戦の変異倍率</small><b>×' + fm(vm) + '</b></div>';
+        if (special) g += '<div><small>ボス戦の凸</small><b>HP ×' + fm(dHp) + ' ／ 攻撃力は増えない ／ 回避率 +' + bossEvasionBonus(dupes) + '%</b></div>';
+        html += '<div class="boss-grid">' + g + '</div>';
+        if (level > 1 && level < 100) html += '<p class="boss-approx-note">Lv100未満は概算です（70〜100のどこかで式が変わるため、正確なのはLv100以上）。</p>';
+        if (!bb) html += '<p class="boss-approx-note">このキャラのボス戦の基準値は未判明のため、倍率だけ表示しています。</p>';
         const lvs = [1, 50, 100, 125, 150];
-        let t = '<table class="boss-table"><thead><tr><th>Lv</th><th>HP倍率</th><th>攻撃力倍率</th>' + (hasBase ? '<th>HP</th><th>攻撃力</th>' : '') + '</tr></thead><tbody>';
+        let t = '<table class="boss-table' + (bb ? ' has-base' : '') + '"><thead><tr><th>Lv</th><th>HP倍率</th><th>攻撃力倍率</th>' + (bb ? '<th>HP</th><th>攻撃力</th>' + (abilityMultFor(row) !== null ? '<th>能力発動時</th>' : '') : '') + '</tr></thead><tbody>';
         lvs.forEach(function(l){
           t += '<tr' + (l === level ? ' class="now"' : '') + '><td>Lv.' + l + (l > 1 && l < 100 ? '（概算）' : '') + '</td><td>×' + fm(bossLevelMultiplier(l, 'hp')) + '</td><td>×' + fm(bossLevelMultiplier(l, 'power')) + '</td>' +
-            (hasBase ? '<td>' + escapeHtml(formatCompact(row.raw.boss_hp * bossLevelMultiplier(l, 'hp') * (special ? bossDupeMultiplier(dupes, 'hp') : 1))) + '</td><td>' + escapeHtml(formatCompact(row.raw.boss_power * bossLevelMultiplier(l, 'power'))) + '</td>' : '') + '</tr>';
+            (bb ? '<td>' + escapeHtml(formatCompact(bb.hp * bossLevelMultiplier(l, 'hp') * dHp)) + '</td><td>' + escapeHtml(formatCompact(bb.power * bossLevelMultiplier(l, 'power'))) + '</td>' + (abilityMultFor(row) !== null ? '<td>' + escapeHtml(formatCompact(bb.power * bossLevelMultiplier(l, 'power') * abilityMultFor(row))) + '</td>' : '') : '') + '</tr>';
         });
         t += '</tbody></table>';
-        host.innerHTML = '<h3>⚔ ボス戦時のステータス</h3><div class="boss-grid">' + g + '</div>' +
-          (level > 1 && level < 100 ? '<p class="boss-approx-note">Lv100未満は概算です（70〜100のどこかで式が変わるため、正確なのはLv100以上）。</p>' : '') +
-          (hasBase ? '' : '<p class="boss-approx-note">このキャラのボス戦の基準値は未判明のため、倍率だけ表示しています。</p>') +
-          '<div class="up-scroll">' + t + '</div>';
+        host.innerHTML = html + '<div class="up-scroll">' + t + '</div>';
       };
       const updateDetailStats = function(level, dupes){
         const levelLabel = document.getElementById('level-multiplier-label');
@@ -883,7 +943,7 @@ function render() {
       if (isMiconPonja) {
         elements.levelPanelHost.insertAdjacentHTML('beforeend',
           '<section class="duo-feature"><button type="button" id="micon-ponja-duo-toggle" class="duo-toggle" aria-expanded="false" aria-controls="micon-ponja-duo-panel">二人そろった時のステータスを見る</button>' +
-          '<div id="micon-ponja-duo-panel" class="duo-panel" hidden><p class="duo-caption">二人を同時に編成した場合の個別ステータス</p><div class="duo-stats-grid"><article class="duo-member" data-duo-member="micon"><b>ミコン</b><label for="duo-micon-level">レベル（1〜150）</label><div class="duo-input-row"><input id="duo-micon-level" class="duo-number" type="number" min="1" max="150" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-micon-level" aria-label="miconのレベル入力をクリア" title="入力をクリア">×</button></div><label for="duo-micon-dupes">凸数（0〜10）</label><div class="duo-input-row"><input id="duo-micon-dupes" class="duo-number" type="number" min="0" max="10" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-micon-dupes" aria-label="miconの凸数入力をクリア" title="入力をクリア">×</button></div><div class="duo-result"><span>HP</span><strong id="duo-micon-hp">200.9M <span class="duo-estimated-label">(推定)</span></strong><span>攻撃力</span><strong id="duo-micon-power">10M</strong></div><small id="duo-micon-multiplier"></small></article><article class="duo-member" data-duo-member="ponja"><b>ポンジャ</b><label for="duo-ponja-level">レベル（1〜150）</label><div class="duo-input-row"><input id="duo-ponja-level" class="duo-number" type="number" min="1" max="150" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-ponja-level" aria-label="ponjaのレベル入力をクリア" title="入力をクリア">×</button></div><label for="duo-ponja-dupes">凸数（0〜10）</label><div class="duo-input-row"><input id="duo-ponja-dupes" class="duo-number" type="number" min="0" max="10" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-ponja-dupes" aria-label="ponjaの凸数入力をクリア" title="入力をクリア">×</button></div><div class="duo-result"><span>HP</span><strong id="duo-ponja-hp">200.9M <span class="duo-estimated-label">(推定)</span></strong><span>攻撃力</span><strong id="duo-ponja-power">10M</strong></div><small id="duo-ponja-multiplier"></small></article></div><small>HPはアヤツリッチと同じ200.9Mを基準にした推定値です。攻撃力の基準値は二人とも10.049M。レベル倍率と凸倍率は各キャラ別に計算します。</small></div></section>');
+          '<div id="micon-ponja-duo-panel" class="duo-panel" hidden><p class="duo-caption">二人を同時に編成した場合の個別ステータス</p><div class="duo-stats-grid"><article class="duo-member" data-duo-member="micon"><b>ミコン</b><label for="duo-micon-level">レベル（1〜150）</label><div class="duo-input-row"><input id="duo-micon-level" class="duo-number" type="number" min="1" max="150" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-micon-level" aria-label="miconのレベル入力をクリア" title="入力をクリア">×</button></div><label for="duo-micon-dupes">凸数（0〜10）</label><div class="duo-input-row"><input id="duo-micon-dupes" class="duo-number" type="number" min="0" max="10" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-micon-dupes" aria-label="miconの凸数入力をクリア" title="入力をクリア">×</button></div><div class="duo-result"><span>HP</span><strong id="duo-micon-hp">200.9M <span class="duo-estimated-label">(推定)</span></strong><span>攻撃力</span><strong id="duo-micon-power">10M</strong></div><small id="duo-micon-multiplier"></small><div class="duo-boss"><b>⚔ ボス戦時 <em>目安</em></b><div class="duo-boss-row"><span><small>HP</small><strong id="duo-micon-boss-hp"></strong></span><span><small>攻撃力</small><strong id="duo-micon-boss-power"></strong></span></div><div class="duo-boss-note" id="duo-micon-boss-note"></div></div></article><article class="duo-member" data-duo-member="ponja"><b>ポンジャ</b><label for="duo-ponja-level">レベル（1〜150）</label><div class="duo-input-row"><input id="duo-ponja-level" class="duo-number" type="number" min="1" max="150" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-ponja-level" aria-label="ponjaのレベル入力をクリア" title="入力をクリア">×</button></div><label for="duo-ponja-dupes">凸数（0〜10）</label><div class="duo-input-row"><input id="duo-ponja-dupes" class="duo-number" type="number" min="0" max="10" step="1" inputmode="numeric"><button type="button" class="input-clear" id="clear-duo-ponja-dupes" aria-label="ponjaの凸数入力をクリア" title="入力をクリア">×</button></div><div class="duo-result"><span>HP</span><strong id="duo-ponja-hp">200.9M <span class="duo-estimated-label">(推定)</span></strong><span>攻撃力</span><strong id="duo-ponja-power">10M</strong></div><small id="duo-ponja-multiplier"></small><div class="duo-boss"><b>⚔ ボス戦時 <em>目安</em></b><div class="duo-boss-row"><span><small>HP</small><strong id="duo-ponja-boss-hp"></strong></span><span><small>攻撃力</small><strong id="duo-ponja-boss-power"></strong></span></div><div class="duo-boss-note" id="duo-ponja-boss-note"></div></div></article></div><small>HPはアヤツリッチと同じ200.9Mを基準にした推定値です。攻撃力の基準値は二人とも10.049M。レベル倍率と凸倍率は各キャラ別に計算します。</small></div></section>');
         const duoToggle = document.getElementById('micon-ponja-duo-toggle');
         const duoPanel = document.getElementById('micon-ponja-duo-panel');
         duoToggle.addEventListener('click', function(){
@@ -1350,9 +1410,22 @@ function render() {
       const row = rows.find(r => r.key === currentDetailKey);
       const dupes = row && hasDupe(row) ? getDupes(row) : null;
       const levelLabel = t('level-current-label') + (dupes === null ? '' : isEn ? ' / ' + dupes + ' LB' : '・' + dupes + '凸');
-      const text = isEn
-        ? elements.dialogTitle.textContent + ' (' + elements.dialogCategory.textContent + ') ' + levelLabel + ' HP ' + t('level-hp-result') + ' / ATK ' + t('level-power-result')
-        : elements.dialogTitle.textContent + '（' + elements.dialogCategory.textContent + '）' + levelLabel + ' HP ' + t('level-hp-result') + ' / 攻撃力 ' + t('level-power-result');
+      const textRaw = isEn
+        ? elements.dialogTitle.textContent + ' (' + elements.dialogCategory.textContent + ') ' + levelLabel + ' HP ' + t('level-hp-result') + ' / ATK ' + t('level-power-result') + '__BOSS__'
+        : elements.dialogTitle.textContent + '（' + elements.dialogCategory.textContent + '）' + levelLabel + ' HP ' + t('level-hp-result') + ' / 攻撃力 ' + t('level-power-result') + '__BOSS__';
+      // ボス戦時のHP・攻撃力も一緒にコピーする
+      let bossText = '';
+      if (row) {
+        const bbC = bossBaseFor(row);
+        if (bbC) {
+          const lv = getLevel(row), dp = dupes === null ? 0 : dupes;
+          const bh = formatCompact(bbC.hp * bossLevelMultiplier(lv, 'hp') * bossDupeMultiplier(dp, 'hp')), ba = formatCompact(bbC.power * bossLevelMultiplier(lv, 'power'));
+          const approx = (bbC.estimated || (lv > 1 && lv < 100));
+          bossText = isEn ? ' | Boss battle: HP ' + bh + ' / ATK ' + ba + (dp > 0 ? ' / Evasion +' + bossEvasionBonus(dp) + '%' : '') + (approx ? ' (estimate)' : '')
+            : ' ／ ボス戦時：HP ' + bh + ' / 攻撃力 ' + ba + (dp > 0 ? ' / 回避率+' + bossEvasionBonus(dp) + '%' : '') + (approx ? '（目安）' : '');
+        }
+      }
+      const text = textRaw.replace('__BOSS__', function(){ return bossText; });
       const done = ok => { btn.textContent = ok ? '✓ コピー済' : '失敗'; setTimeout(() => { btn.textContent = '数値コピー'; }, 1300); };
       const fallback = () => { try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); done(ok); } catch (_) { done(false); } };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), fallback); else fallback();

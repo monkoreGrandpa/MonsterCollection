@@ -536,3 +536,52 @@ html[lang="en"] #compare-dialog .best::after{content:"Best"}
 .boss-table th,.boss-table td{padding:8px 10px;text-align:right;white-space:nowrap}
 .boss-table th:first-child,.boss-table td:first-child{text-align:left}
 .boss-table tr.now td{background:rgba(61,232,222,.12)}
+
+/* ===== ボス戦時のHP・攻撃力を見やすく ===== */
+.card-boss-stats{display:block !important;margin-top:8px !important;padding:8px 10px !important;border:2px solid rgba(255,200,90,.55) !important;border-radius:14px !important;background:rgba(255,200,90,.1) !important}
+.boss-title{display:block;color:#ffd37a;font-size:.8rem;letter-spacing:.04em}
+.boss-title em,.boss-panel h3 em{margin-left:6px;padding:1px 8px;border-radius:999px;background:rgba(255,200,90,.25);font-style:normal;font-size:.7rem;font-weight:800}
+.boss-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.boss-stat{padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.35)}
+.boss-stat small{display:block;color:var(--muted);font-size:.7rem;font-weight:700}
+.boss-stat strong{display:block;color:#fff;font-size:1.3rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.boss-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 6px}
+.boss-tiles>div{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.38);border:1px solid rgba(255,200,90,.4)}
+.boss-tiles small{display:block;color:var(--muted);font-weight:800}
+.boss-tiles strong{display:block;margin-top:2px;color:#fff;font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;font-variant-numeric:tabular-nums}
+.boss-grid{margin-top:10px}
+@media(max-width:560px){.boss-stat strong{font-size:1.15rem}.boss-tiles{gap:8px}.boss-tiles>div{padding:10px 12px}}
+
+/* ボス戦の早見表：スマホでは倍率の列を隠して、HP・攻撃力まで画面内に収める */
+@media(max-width:560px){.boss-table.has-base th:nth-child(2),.boss-table.has-base td:nth-child(2),.boss-table.has-base th:nth-child(3),.boss-table.has-base td:nth-child(3){display:none}.boss-table th,.boss-table td{padding:8px 6px}}
+
+/* ===== 詳細画面：表の見出しが貼り付いて他の要素に重なるのを修正／能力発動時の攻撃力 ===== */
+.boss-panel .boss-table thead,.boss-panel .boss-table th{position:static !important;top:auto !important}
+.boss-panel .up-scroll{margin-top:14px;overflow-x:auto;position:static}
+.boss-panel .boss-tiles{margin-bottom:10px}
+.boss-ability{display:block;margin-top:4px;color:#8ee9d8;font-weight:800;font-size:.8rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.boss-tiles .boss-ability{font-size:1rem}
+.duo-boss{margin-top:10px;padding:10px 12px;border:2px solid rgba(255,200,90,.5);border-radius:14px;background:rgba(255,200,90,.07)}
+.duo-boss>b{display:block;color:#ffd37a;font-size:.85rem}
+.duo-boss em{margin-left:6px;padding:1px 8px;border-radius:999px;background:rgba(255,200,90,.25);font-style:normal;font-size:.7rem;font-weight:800}
+.duo-boss-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.duo-boss-row span{padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.35);min-width:0}
+.duo-boss-row small{display:block;color:var(--muted);font-size:.7rem;font-weight:700}
+.duo-boss-row strong{display:block;color:#fff;font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere}
+.duo-boss>small{display:block;margin-top:6px;color:var(--muted);font-size:.72rem;line-height:1.5}
+.duo-boss-note{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:6px;color:var(--muted);font-size:.72rem;line-height:1.5}
+.duo-boss-note span{white-space:normal}
+/* 更新内容：開閉ボタンとNEW */
+#changelog-heading{display:flex !important;flex-wrap:wrap;align-items:center;gap:6px 8px}
+#changelog-heading .cl-latest{margin-left:0}
+#changelog-heading .cl-head-new{margin-left:2px;animation:clpulse 1.6s ease-in-out infinite}
+#changelog-heading .cl-head-new[hidden]{display:none}
+.cl-toggle{margin-left:auto;padding:6px 14px;border-radius:999px;border:1px solid rgba(66,234,255,.5);background:rgba(66,234,255,.12);color:#9ff3ff;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer;-webkit-text-fill-color:currentColor;text-shadow:none;white-space:nowrap}
+.cl-toggle:hover{background:rgba(66,234,255,.22)}
+#changelog-body[hidden]{display:none}
+.changelog:has(#changelog-body[hidden]) #changelog-heading{margin-bottom:6px !important}
+@keyframes clpulse{50%{box-shadow:0 0 0 5px rgba(255,217,138,.25)}}
+@media (prefers-reduced-motion:reduce){#changelog-heading .cl-head-new{animation:none}}
+
+/* 見出しの3体：金色の角の飾りが画像に重なっていたので消す */
+.hero-monster::before{display:none !important;content:none !important}

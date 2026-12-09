@@ -762,7 +762,6 @@
   "初級・中級・上級も同じ計算に変更。この3つの難易度は画面で未確認のため、引き続き「推定」の印を付けています。最高には「推定」を付けていません。": "Beginner, Intermediate and Advanced use the same calculation. They are not confirmed on the game screen, so they still carry the \"est.\" tag; Ultimate does not.",
   "ボス戦時の通常キャラのステータス（No.1〜80）": "Normal characters' stats in boss battles (No.1–80)",
   "（nは図鑑のNo.）": " (n is the dex No.)",
-  "下の表はLv1・ノーマルの値です。キャラカードの「⚔ ボス戦時」には、選んだレベルの倍率とシャイニー×2・漆黒×4・レインボー×8を掛けた値が出ます。": "The table below shows Lv1 Normal values. The \"⚔ In boss battles\" line on character cards shows the value multiplied by the chosen level multiplier and Shiny ×2, Jet-black ×4 or Rainbow ×8.",
   "No.1〜80の一覧を開く": "Open the list for No.1–80",
   "⚔ ボス戦時": "⚔ In boss battles",
   "No.": "No.",
@@ -779,13 +778,56 @@
   "ボス戦のHP": "Boss battle HP",
   "ボス戦の攻撃力": "Boss battle attack",
   "ボス戦の凸": "Boss battle LB",
-  "Lv100未満は概算": "Approx. below Lv100",
+  "Lv100未満は概算": "Approximate below Lv100",
   "Lv100未満は概算です（70〜100のどこかで式が変わるため、正確なのはLv100以上）。": "Below Lv100 the values are approximate (the formula changes somewhere between Lv70 and 100, so only Lv100 and above is exact).",
   "このキャラのボス戦の基準値は未判明のため、倍率だけ表示しています。": "The boss-battle base values for this character are unknown, so only multipliers are shown.",
   "HP倍率": "HP multiplier",
-  "攻撃力倍率": "Attack multiplier"
+  "攻撃力倍率": "Attack multiplier",
+  "目安": "Estimate",
+  "ボス戦時のLv・凸・変異の倍率を追加／伝説・幻・ボスもボス戦時の値を表示": "Added boss-battle level, LB and variant multipliers / Legend, Phantom and Boss now show boss-battle values",
+  "ボス戦のLv倍率を追加：Lv100で攻撃力×2・HP×1.4、Lv150で攻撃力×3・HP×1.8（100〜150は直線）。正確なのはLv100以上で、100未満は概算です。": "Added the boss-battle level multiplier: at Lv100 Attack x2 and HP x1.4, at Lv150 Attack x3 and HP x1.8 (linear between 100 and 150). Only Lv100 and above is exact; below 100 is approximate.",
+  "ボス戦の凸は1凸ごとにHP+5%・回避率+2%（攻撃力は増えません）。ボス戦の変異はシャイニー×1.25・漆黒×1.5・レインボー×2に変更しました。": "In boss battles each LB gives HP +5% and Evasion +2% (Attack does not increase). Boss-battle variants changed to Shiny x1.25, Jet Black x1.5 and Rainbow x2.",
+  "伝説・幻・ボスは、「レインボー No.xx 相当」のキャラのHP・攻撃力をボス戦時の基準値にして計算します（目安）。": "Legend, Phantom and Boss use the HP and Attack of the character marked \"Rainbow No.xx equivalent\" as their boss-battle base (a rough guide).",
+  "カードと詳細画面のボス戦時のHP・攻撃力を、大きく見やすい表示にしました。": "Boss-battle HP and Attack on cards and the detail screen are now larger and easier to read.",
+  "ボス戦タブの初級・中級・上級にあった「推定」の表示を削除しました。": "Removed the \"estimated\" labels from Beginner, Intermediate and Advanced on the Boss tab.",
+  "🎅 ニャンタクロースをボス戦に編成して勝利すると、ゴールドが×1.2、レインボーが×1.5になります。下の色別の割合は「通常 → ニャンタクロース発動時」です（グリーンとレッドは変わらず、ブルーが減って合計100%）。": "🎅 Win a boss battle with Nyantaclaus in your party and Gold becomes x1.2 and Rainbow x1.5. The color rates below are \"normal → with Nyantaclaus active\" (Green and Red do not change; Blue decreases so the total stays 100%).",
+  "下の表はLv1・ノーマルの値です。キャラカードの「⚔ ボス戦時」には、ボス戦のLv倍率（Lv100で攻撃力×2・HP×1.4、Lv150で攻撃力×3・HP×1.8）と、変異（シャイニー×1.25・漆黒×1.5・レインボー×2）を掛けた値が出ます。": "The table below shows Lv1 Normal values. The \"⚔ In boss battles\" line on character cards shows the value multiplied by the boss-battle level multiplier (Lv100: Attack ×2 / HP ×1.4; Lv150: Attack ×3 / HP ×1.8) and the variant multiplier (Shiny ×1.25, Jet-black ×1.5, Rainbow ×2).",
+  "ミコン・ポンジャ2人編成時のボス戦ステータスを追加／数値コピーにボス戦時を追加": "Added boss-battle stats for Micon + Ponja as a pair / added boss-battle values to the stats copy",
+  "ミコンとポンジャを2人編成したときの欄に、それぞれの「⚔ ボス戦時」のHP・攻撃力を追加しました。2人別々のレベル・凸の設定に合わせて変わります。": "Added \"⚔ In boss battles\" HP and Attack for each of Micon and Ponja in the both-on-the-team section. They follow each one's own level and LB settings.",
+  "基準値は「真の力」（HP200.9M・攻撃力10.049M）から、他の伝説・幻と同じ方法（レインボーNo.xx相当）で出した目安です。ボス戦のLv倍率、凸（HP+5%・回避率+2%、攻撃力は増えない）を反映しています。": "The base comes from their true power (HP 200.9M / Attack 10.049M), converted the same way as other Legends and Phantoms (Rainbow No.xx equivalent), so it is an estimate. The boss-battle level multiplier and LB (HP +5%, evasion +2%, no Attack gain) are applied.",
+  "詳細画面の「数値コピー」に、ボス戦時のHP・攻撃力（凸があれば回避率も）が一緒に付くようにしました。目安の値には「（目安）」が付きます。": "\"Copy stats\" in the detail view now includes the boss-battle HP and Attack (and evasion if there are LBs). Estimated values get \"(estimate)\".",
+  "ボス戦タブの説明文が古い倍率（×2・×4・×8）のままだったので、今のボス戦の倍率（Lv倍率とシャイニー×1.25・漆黒×1.5・レインボー×2）に直しました。": "The note on the Boss tab still showed the old multipliers (×2, ×4, ×8); it now shows the current boss-battle multipliers (level multiplier and Shiny ×1.25 / Jet-black ×1.5 / Rainbow ×2).",
+  "▼ 開く": "▼ Open",
+  "▲ 閉じる": "▲ Close",
+  "更新内容を開閉式に／新しい更新は見るまでNEW表示": "The update log can now be opened and closed; new updates show NEW until you view them",
+  "「📢 更新内容」を、右上のボタンで開いたり閉じたりできるようにしました。ふだんは閉じていて、場所を取りません。": "The \"📢 Updates\" section can now be opened and closed with the button at the top right. It stays closed by default to save space.",
+  "新しい更新があると、見出しに「NEW」が出ます。更新内容を開いて見ると、NEWが消えます（次に開いたときに出るのは、その後に追加された更新だけです）。": "When there is a new update, a \"NEW\" tag appears in the heading. Once you open and view the log, the NEW tag disappears (next time, only updates added afterwards will show it).",
+  "開いている間は、まだ見ていなかった更新の横にも「NEW」を付けます。閉じると消えます。見たかどうかは、使っているブラウザに記録します。": "While it is open, updates you had not seen yet also carry a \"NEW\" tag. Closing it removes them. Whether you have seen them is remembered in your browser.",
+  "見出しの3体を入れ替え／画像に重なっていた枠の飾りを削除": "Swapped the three heading characters / removed the frame decoration that overlapped the images",
+  "見出しの3体を、左＝ルミドラ、中央＝タイプ・ゼロ、右＝ニャンタクロースに変更しました。": "The three characters in the heading are now Rumidora on the left, Type Zero in the center and Nyantaclaus on the right.",
+  "3体の画像の右上に重なっていた金色の枠の飾りを消しました。": "Removed the gold corner decoration that overlapped the top-right of the three images."
  },
  "patterns": [
+  [
+   "^Lv倍率 HP ×([\\d.]+) ／ 攻撃力 ×([\\d.]+)$",
+   "Level multiplier: HP ×$1 / Attack ×$2"
+  ],
+  [
+   "^凸 HP ×([\\d.]+)（攻撃力は増えない）$",
+   "LB: HP ×$1 (Attack does not increase)"
+  ],
+  [
+   "^能力発動時 (.+)$",
+   "Ability active: $1"
+  ],
+  [
+   "^ボス戦の基準値は、レインボー No\\.(\\d+) 相当のキャラの値から計算した目安です。$",
+   "The boss-battle base values are an estimate calculated from the Rainbow No.$1 equivalent character."
+  ],
+  [
+   "^回避率 \\+(\\d+)%$",
+   "Evasion +$1%"
+  ],
   [
    "^HP ×([\\d.]+) ／ 攻撃力 ×([\\d.]+)$",
    "HP ×$1 / Attack ×$2"
